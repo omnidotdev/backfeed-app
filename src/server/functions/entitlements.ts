@@ -3,9 +3,13 @@ import { z } from "zod";
 
 import MAX_NUMBER_OF_PROJECTS from "@/lib/constants/numberOfProjects.constant";
 import billing from "@/lib/providers/billing";
+import parseEntitlementLimit from "@/lib/util/parseEntitlementLimit";
 import { authMiddleware } from "@/server/middleware";
 
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 /** Feature keys for Backfeed entitlements */
 export const FeatureKey = {
@@ -71,7 +75,7 @@ export const getEntitlements = createServerFn({ method: "POST" })
 export const checkEntitlement = createServerFn({ method: "POST" })
   .inputValidator((data) => checkEntitlementSchema.parse(data))
   .middleware([authMiddleware])
-  .handler(async ({ data, context }): Promise<string | null> => {
+  .handler(async ({ data, context }): Promise<EntitlementValue> => {
     return billing.checkEntitlement(
       data.entityType,
       data.entityId,
@@ -104,7 +108,10 @@ export const checkLimit = createServerFn({ method: "POST" })
           featureKey,
         );
 
-        limit = value ? Number(value) : (FALLBACK_LIMITS[featureKey] ?? 0);
+        // an explicit numeric 0 is a real cap, so only absent or unparseable
+        // values fall back
+        limit =
+          parseEntitlementLimit(value) ?? FALLBACK_LIMITS[featureKey] ?? 0;
       } catch {
         // FALLBACK ONLY -- use hardcoded limit when Aether is unreachable
         limit = FALLBACK_LIMITS[featureKey] ?? 0;
