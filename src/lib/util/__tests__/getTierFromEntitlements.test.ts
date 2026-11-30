@@ -2,7 +2,10 @@ import { describe, expect, it } from "bun:test";
 
 import getTierFromEntitlements from "../getTierFromEntitlements";
 
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 const makeResponse = (
   entitlements: EntitlementsResponse["entitlements"],
@@ -14,7 +17,7 @@ const makeResponse = (
   entitlements,
 });
 
-const tierEntitlement = (value: string | null) => ({
+const tierEntitlement = (value: EntitlementValue) => ({
   id: "ent_tier",
   productId: "backfeed",
   featureKey: "tier",
@@ -64,7 +67,7 @@ describe("getTierFromEntitlements", () => {
             id: "ent_projects",
             productId: "backfeed",
             featureKey: "max_projects",
-            value: "10",
+            value: 10,
             source: "plan",
             validFrom: "2026-01-01T00:00:00.000Z",
             validUntil: null,
@@ -80,6 +83,15 @@ describe("getTierFromEntitlements", () => {
     ).toBeNull();
     expect(
       getTierFromEntitlements(makeResponse([tierEntitlement("")])),
+    ).toBeNull();
+  });
+
+  it("returns null for a non-string tier value", () => {
+    expect(
+      getTierFromEntitlements(makeResponse([tierEntitlement(1)])),
+    ).toBeNull();
+    expect(
+      getTierFromEntitlements(makeResponse([tierEntitlement(true)])),
     ).toBeNull();
   });
 
