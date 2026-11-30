@@ -10,7 +10,16 @@ import app from "@/lib/config/app.config";
 const NotFound = () => (
   <NotFoundPage
     appName={app.name}
-    appLogo={<img src="/img/logo.png" alt="" width={48} height={24} />}
+    appLogo={
+      // Synced catalog mark (`bun brand:sync`), cropped to the wide mark's box
+      <img
+        src="/brand/mark.svg"
+        alt=""
+        width={48}
+        height={24}
+        className="object-cover"
+      />
+    }
   />
 );
 
