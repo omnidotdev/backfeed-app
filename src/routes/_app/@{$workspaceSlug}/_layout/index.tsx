@@ -97,7 +97,7 @@ function WorkspacePage() {
 
   const projectCount = metrics?.projects?.totalCount ?? 0;
 
-  const { data: subscription } = useQuery({
+  const { data: subscription, isPending: isSubscriptionPending } = useQuery({
     ...subscriptionOptions(organizationId),
     enabled: isAuthenticated,
   });
@@ -132,9 +132,12 @@ function WorkspacePage() {
             <h1 className="font-semibold text-3xl leading-[1.3]">
               {workspaceName}
             </h1>
-            <Badge className="rounded-lg">
-              {capitalizeFirstLetter(hasPaidSubscription ? "paid" : "free")}
-            </Badge>
+            {/* Shown once the plan is known, never "Free" before "Paid" */}
+            {!(isAuthenticated && isSubscriptionPending) && (
+              <Badge className="rounded-lg">
+                {capitalizeFirstLetter(hasPaidSubscription ? "paid" : "free")}
+              </Badge>
+            )}
             <WorkspaceLinks links={workspaceLinks} />
             {hasAdminPrivileges && ACCOUNT_URL && (
               <a

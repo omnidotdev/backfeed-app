@@ -26,14 +26,16 @@ const UserWorkspaces = () => {
   });
 
   // Create a map of organization ID to project count
-  const projectCountsByOrgId = organizations.reduce<Record<string, number>>(
-    (acc, org, index) => {
-      const data = metricsQueries[index]?.data;
-      acc[org.id] = data?.projects?.totalCount ?? 0;
-      return acc;
-    },
-    {},
-  );
+  // Undefined until a workspace's count has loaded, so it never reads 0 first
+  const projectCountsByOrgId = organizations.reduce<
+    Record<string, number | undefined>
+  >((acc, org, index) => {
+    const query = metricsQueries[index];
+    acc[org.id] = query?.isPending
+      ? undefined
+      : (query?.data?.projects?.totalCount ?? 0);
+    return acc;
+  }, {});
 
   if (!organizations.length) {
     return (
