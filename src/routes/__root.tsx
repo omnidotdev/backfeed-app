@@ -148,7 +148,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             <Header />
           </div>
 
-          <div className="relative flex h-dvh w-full flex-col">
+          {/* at least the viewport tall, never capped to it: a capped shell
+              collapses the page's scroll height while an overlay locks the
+              page, which jumps it back to the top */}
+          <div className="relative flex min-h-dvh w-full flex-col">
             <main className="mt-[var(--sizes-header)] w-full flex-1">
               {children}
             </main>
