@@ -6,6 +6,7 @@ import {
 import { HiOutlineFolder } from "react-icons/hi2";
 import { LuBuilding2, LuChevronRight, LuUser } from "react-icons/lu";
 
+import { Skeleton } from "@/components/ui/skeleton";
 import cn from "@/lib/utils";
 
 import type { ComponentProps } from "react";
@@ -35,7 +36,8 @@ interface Props extends ComponentProps<"div"> {
  * Workspace card.
  */
 const WorkspaceCard = ({ workspace, className, ...rest }: Props) => {
-  const projectCount = workspace?.projects?.totalCount ?? 0;
+  // Undefined while the count loads
+  const projectCount = workspace?.projects?.totalCount;
   const isPersonal = workspace?.type === "personal";
 
   return (
@@ -84,7 +86,13 @@ const WorkspaceCard = ({ workspace, className, ...rest }: Props) => {
 
           <span className="inline-flex items-center gap-1.5">
             <HiOutlineFolder className="size-4 shrink-0" />
-            {projectCount} {projectCount === 1 ? "project" : "projects"}
+            {projectCount === undefined ? (
+              <Skeleton className="h-4 w-16" />
+            ) : (
+              <>
+                {projectCount} {projectCount === 1 ? "project" : "projects"}
+              </>
+            )}
           </span>
         </div>
       </div>

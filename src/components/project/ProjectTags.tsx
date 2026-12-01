@@ -40,7 +40,7 @@ interface Props {
 const ProjectTags = ({ projectId }: Props) => {
   const queryClient = useQueryClient();
 
-  const { data: tags } = useQuery(projectTagsOptions(projectId));
+  const { data: tags, isLoading } = useQuery(projectTagsOptions(projectId));
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingTag, setEditingTag] = useState<Tag | null>(null);
@@ -113,7 +113,9 @@ const ProjectTags = ({ projectId }: Props) => {
         </Button>
       }
     >
-      {tags?.length ? (
+      {isLoading ? (
+        <p className="text-foreground-subtle text-sm">Loading tags...</p>
+      ) : tags?.length ? (
         <ul className="flex flex-col divide-y divide-border">
           {tags.map((tag) => (
             <li
