@@ -4,7 +4,6 @@ import { join } from "node:path";
 import satori from "satori";
 import sharp from "sharp";
 
-import gatekeeperOrg from "@/lib/config/gatekeeper";
 import stripHtml from "@/lib/util/stripHtml";
 
 import type { ReactNode } from "react";
@@ -54,22 +53,16 @@ const getLogo = (): { dataUri: string; width: number; height: number } => {
   return logoCache;
 };
 
-/**
- * Resolve an organization id from its workspace slug, or null when unknown.
- */
-export const resolveOrganizationId = async (
-  slug: string,
-): Promise<string | null> => {
-  try {
-    const org = await gatekeeperOrg.fetchOrganizationBySlug(slug);
-    return org?.id ?? null;
-  } catch {
-    return null;
-  }
-};
-
 const truncate = (value: string, max: number): string =>
   value.length > max ? `${value.slice(0, max)}...` : value;
+
+/** Everything a card renders, before any rendering: what its version hashes */
+export interface OgCardInput {
+  title: string;
+  description?: string | null;
+  workspaceSlug: string;
+  eyebrow?: string | null;
+}
 
 /**
  * Render a branded OpenGraph card (1200x630 PNG). Used for both project and
@@ -81,12 +74,7 @@ export const renderOgImage = async ({
   description,
   workspaceSlug,
   eyebrow,
-}: {
-  title: string;
-  description?: string | null;
-  workspaceSlug: string;
-  eyebrow?: string | null;
-}): Promise<Uint8Array> => {
+}: OgCardInput): Promise<Uint8Array> => {
   const fontData = await fetchFont();
   const logo = getLogo();
   // preserve the logo's aspect ratio at a fixed cap height so a non-square

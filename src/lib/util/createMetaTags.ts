@@ -1,3 +1,4 @@
+import ogImage from "@/assets/og/og.png?url";
 import app from "@/lib/config/app.config";
 import { BASE_URL } from "@/lib/config/env.config";
 
@@ -11,6 +12,14 @@ interface Params {
 }
 
 // TODO improve type safety
+
+/**
+ * Absolute URL of the site's share image. Imported so Vite fingerprints it
+ * (`/assets/og-<hash>.png`): link previews cache an image by URL for days, so
+ * a changed image must get a new URL. The unversioned `public/og.png` keeps
+ * serving links already shared
+ */
+const STATIC_OG_IMAGE = new URL(ogImage, BASE_URL).toString();
 
 /**
  * Create meta tags.
@@ -47,21 +56,11 @@ const createMetaTags = ({
       content: description,
     },
     { property: "og:url", content: url },
-    ...(image
-      ? [
-          { name: "twitter:image", content: image },
-          { name: "twitter:card", content: "summary_large_image" },
-          { property: "og:image", content: image },
-          { property: "og:image:width", content: "1200" },
-          { property: "og:image:height", content: "630" },
-        ]
-      : [
-          { name: "twitter:image", content: `${BASE_URL}/og.png` },
-          { name: "twitter:card", content: "summary_large_image" },
-          { property: "og:image", content: `${BASE_URL}/og.png` },
-          { property: "og:image:width", content: "1200" },
-          { property: "og:image:height", content: "630" },
-        ]),
+    { name: "twitter:image", content: image ?? STATIC_OG_IMAGE },
+    { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:image", content: image ?? STATIC_OG_IMAGE },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
   ];
 
   return tags;
