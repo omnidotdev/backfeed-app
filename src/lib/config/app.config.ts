@@ -644,7 +644,7 @@ const app = {
         "Start for free. As your business grows, upgrade to fit your needs.",
       monthly: "Monthly",
       annual: "Annual",
-      savings: "save 25%",
+      savings: "save 17%",
     },
     pricingCard: {
       user: "user",
