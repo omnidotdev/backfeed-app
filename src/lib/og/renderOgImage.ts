@@ -78,6 +78,9 @@ export const renderOgImage = async ({
         style: {
           width: "100%",
           height: "100%",
+          // keep the padding inside the card; satori 0.64+ lays boxes out as
+          // content-box, which pushed the footer off the canvas
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
