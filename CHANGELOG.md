@@ -1,5 +1,17 @@
 # @omnidotdev/backfeed-app
 
+## 0.2.1
+
+### Patch Changes
+
+- [#258](https://github.com/omnidotdev/backfeed-app/pull/258) [`d013b20`](https://github.com/omnidotdev/backfeed-app/commit/d013b20e87ea5324abd91eb1777f28a6f009ce37) Thanks [@coopbri](https://github.com/coopbri)! - Scrollbars are thin and muted, with the same look as every other Omni app, in light and dark.
+
+- [#258](https://github.com/omnidotdev/backfeed-app/pull/258) [`d013b20`](https://github.com/omnidotdev/backfeed-app/commit/d013b20e87ea5324abd91eb1777f28a6f009ce37) Thanks [@coopbri](https://github.com/coopbri)! - Dialogs, menus, cards, the roadmap board, pagination, and form controls now use the shared Omni components, so they match the rest of Omni: long menus scroll instead of clipping, dialogs keep a gutter on phones, delete confirmations name what they remove, and the menu and profile drawers close with a swipe toward their edge.
+
+  Press `?` anywhere, or pick "Keyboard shortcuts" in the command palette, to see every keyboard shortcut.
+
+- [#261](https://github.com/omnidotdev/backfeed-app/pull/261) [`16dcc67`](https://github.com/omnidotdev/backfeed-app/commit/16dcc67bf2ecf867da73e7450013c663473399bf) Thanks [@coopbri](https://github.com/coopbri)! - The comments list and the Recent Feedback panel show a scrollbar like the rest of the app, so you can tell when there is more to scroll.
+
 ## 0.2.0
 
 ### Minor Changes
