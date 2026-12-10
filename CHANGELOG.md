@@ -1,5 +1,15 @@
 # @omnidotdev/backfeed-app
 
+## 0.2.0
+
+### Minor Changes
+
+- [#286](https://github.com/omnidotdev/backfeed-app/pull/286) [`fa07494`](https://github.com/omnidotdev/backfeed-app/commit/fa07494317d0385fc8b7d2fb15b4812393928666) Thanks [@coopbri](https://github.com/coopbri)! - Tags can now be picked while writing a post, and admins can choose the post's status up front (for example, filing it straight into Planned). New posts now start in the project's own default status
+
+### Patch Changes
+
+- [#288](https://github.com/omnidotdev/backfeed-app/pull/288) [`e1af7e5`](https://github.com/omnidotdev/backfeed-app/commit/e1af7e5a24af444ded988c581e0e7624ef4d97c6) Thanks [@coopbri](https://github.com/coopbri)! - People suggested while typing `@` in the new-post and edit-post windows can now be picked with a click, not only with the keyboard, and long links in posts, comments, and status updates now wrap instead of running off the screen on phones
+
 ## 0.1.0
 
 ### Minor Changes
