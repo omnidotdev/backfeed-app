@@ -4,6 +4,9 @@
  * Application configuration.
  */
 const app = {
+  // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`).
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
+  productId: "backfeed",
   name: "Backfeed",
   // Product symbol, mirrors the omni-api catalog SSOT (`catalog/products.ts`
   // backfeed `icon`). Used in the "Made with <symbol> by Omni" footer credit.
@@ -641,7 +644,7 @@ const app = {
         "Start for free. As your business grows, upgrade to fit your needs.",
       monthly: "Monthly",
       annual: "Annual",
-      savings: "save 25%",
+      savings: "save 17%",
     },
     pricingCard: {
       user: "user",
@@ -653,28 +656,26 @@ const app = {
     },
     pricingMatrix: {
       feature: "Feature",
+      // labels mirror the catalog SSOT feature lines (omni-api planConfigs, backfeed block)
       features: {
-        gdpr: "GDPR Compliance",
-        communitySupport: "Community Support",
-        unlimitedFeedback: "Unlimited Feedback",
-        unlimitedWorkspaces: "Unlimited Workspaces",
-        unlimitedProjects: "Unlimited Projects",
-        webhooks: "Webhooks",
-        apiAccess: "API Access",
-        customTags: "Custom Tags",
-        customCategories: "Custom Categories",
-        customAnalytics: "Custom Analytics",
-        internalCollaborationTools: "Internal Collaboration Tools",
-        customBranding: "Custom Branding",
-        thirdPartyIntegrations: "Third-Party Integrations",
-        customSso: "Custom SSO (SAML, OpenID Connect)",
-        customData: "Data Retention Policies",
-        customOnboardingTraining: "Custom Onboarding & Training",
-        slaBackedSupport: "SLA-backed Support",
-        selfHostingAssistance: "Self-hosting Assistance",
-        integrationSupportForInternalTools:
-          "Integration Support for Internal Tools",
-        customAiBasedFeedbackAnalysis: "Custom AI-based Feedback Analysis",
+        projects: "Projects",
+        unlimitedFeedback: "Unlimited feedback submissions",
+        feedbackCapture: "In-app & email feedback capture",
+        members: "Members",
+        aiTriage: "AI feedback triage: auto-tag, sentiment & dedupe",
+        multiSourceIngestion:
+          "Multi-source ingestion: social, app store & chat",
+        themeClustering: "Theme clustering & summaries",
+        productReviews: "Product reviews",
+        teamCollaboration: "Team comments & collaboration tools",
+        apiAccess: "API access",
+        customBranding: "Custom branding",
+      },
+      values: {
+        upToTwo: "Up to 2",
+        upToTen: "Up to 10",
+        unlimited: "Unlimited",
+        largerAllowance: "Larger allowance",
       },
     },
     pricingTiers: {

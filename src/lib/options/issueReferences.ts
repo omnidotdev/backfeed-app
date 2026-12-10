@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
+import { fetchAllPages } from "@/lib/graphql/fetchAllPages";
 import { graphqlFetch } from "@/lib/graphql/graphqlFetch";
 
 import type { IssueReferenceItem } from "@omnidotdev/thornberry/rich-text-editor";
@@ -14,6 +15,7 @@ interface ProjectIssueRefsData {
           number: number;
           title: string | null;
         }>;
+        pageInfo: { hasNextPage: boolean; endCursor: string | null };
       };
     }>;
   } | null;
@@ -24,20 +26,31 @@ interface ProjectIssueRefsVars {
   organizationId: string;
 }
 
+/** Most recent posts offered for `#` references, read 100 per request */
+const MAX_ISSUE_REFS = 200;
+
 // raw document (no codegen needed); offers the project's posts for the `#` typeahead
 const PROJECT_ISSUE_REFS_QUERY = `
-  query ProjectIssueRefs($projectSlug: String!, $organizationId: UUID!) {
+  query ProjectIssueRefs(
+    $projectSlug: String!
+    $organizationId: UUID!
+    $after: Cursor
+  ) {
     projects(
       condition: { slug: $projectSlug, organizationId: $organizationId }
       first: 1
     ) {
       nodes {
         rowId
-        posts(orderBy: NUMBER_DESC, first: 200) {
+        posts(orderBy: NUMBER_DESC, first: 100, after: $after) {
           nodes {
             rowId
             number
             title
+          }
+          pageInfo {
+            hasNextPage
+            endCursor
           }
         }
       }
@@ -61,13 +74,20 @@ export const projectIssueRefsOptions = (params: ProjectIssueRefsVars) =>
       params.projectSlug,
       params.organizationId,
     ),
-    queryFn: graphqlFetch<ProjectIssueRefsData, ProjectIssueRefsVars>(
-      PROJECT_ISSUE_REFS_QUERY,
-      params,
-    ),
+    queryFn: () =>
+      fetchAllPages(
+        async (after) =>
+          (
+            await graphqlFetch<
+              ProjectIssueRefsData,
+              ProjectIssueRefsVars & { after: string | null }
+            >(PROJECT_ISSUE_REFS_QUERY, { ...params, after })()
+          ).projects?.nodes?.[0]?.posts,
+        MAX_ISSUE_REFS,
+      ),
     enabled: Boolean(params.projectSlug && params.organizationId),
-    select: (data): IssueReferenceItem[] =>
-      (data.projects?.nodes?.[0]?.posts?.nodes ?? []).map((post) => ({
+    select: (posts): IssueReferenceItem[] =>
+      posts.map((post) => ({
         id: post.rowId,
         number: post.number,
         title: post.title ?? "",

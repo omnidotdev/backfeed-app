@@ -37,7 +37,7 @@ const ProfileSidebar = ({ children }: PropsWithChildren) => {
           <SheetPositioner>
             <SheetContent
               side="left"
-              className="flex flex-col items-center justify-between gap-4 overflow-hidden pb-6"
+              className="flex flex-col items-center justify-between gap-4 pb-6"
             >
               <ProfileNavigation
                 isOpen={isDrawerOpen}

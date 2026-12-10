@@ -17,6 +17,8 @@ import app from "@/lib/config/app.config";
 import { BASE_URL } from "@/lib/config/env.config";
 import { isStatusOnBoard } from "@/lib/constants/board.constant";
 import { feedOrderBy } from "@/lib/constants/sort.constant";
+import loadOgVersion from "@/lib/og/loadOgVersion";
+import ogImageUrl from "@/lib/og/ogImageUrl";
 import {
   freeTierFeedbackOptions,
   infiniteFeedbackOptions,
@@ -65,6 +67,8 @@ export const Route = createFileRoute(
     location,
     preload,
   }) => {
+    // started now so the API round trip overlaps the page's own queries
+    const ogVersion = loadOgVersion(["project", workspaceSlug, projectSlug]);
     const { search, excludedStatuses, tags, orderBy } =
       projectSearchSchema.parse(location.search);
 
@@ -151,14 +155,17 @@ export const Route = createFileRoute(
       }),
     ]);
 
-    return { projectId, projectName };
+    return { projectId, projectName, ogVersion: await ogVersion };
   },
   head: ({ loaderData, params }) => ({
     meta: loaderData
       ? createMetaTags({
           title: loaderData.projectName,
           url: `${BASE_URL}/@${params.workspaceSlug}/${params.projectSlug}`,
-          image: `${BASE_URL}/api/og/project/${params.workspaceSlug}/${params.projectSlug}`,
+          image: ogImageUrl(
+            ["project", params.workspaceSlug, params.projectSlug],
+            loaderData.ogVersion,
+          ),
         })
       : undefined,
   }),

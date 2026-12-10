@@ -3,6 +3,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import Page from "@/components/layout/Page";
 import Changelog from "@/components/project/Changelog";
 import { BASE_URL } from "@/lib/config/env.config";
+import loadOgVersion from "@/lib/og/loadOgVersion";
+import ogImageUrl from "@/lib/og/ogImageUrl";
 import { changelogOptions } from "@/lib/options/changelog";
 import { projectOptions } from "@/lib/options/projects";
 import createMetaTags from "@/lib/util/createMetaTags";
@@ -12,8 +14,10 @@ export const Route = createFileRoute(
 )({
   loader: async ({
     context: { session, queryClient, organizationId },
-    params: { projectSlug },
+    params: { workspaceSlug, projectSlug },
   }) => {
+    // started now so the API round trip overlaps the page's own queries
+    const ogVersion = loadOgVersion(["project", workspaceSlug, projectSlug]);
     const { projects } = await queryClient.ensureQueryData({
       ...projectOptions({ organizationId, projectSlug }),
       revalidateIfStale: true,
@@ -34,14 +38,21 @@ export const Route = createFileRoute(
       revalidateIfStale: true,
     });
 
-    return { projectName: project.name, projectId: project.rowId };
+    return {
+      projectName: project.name,
+      projectId: project.rowId,
+      ogVersion: await ogVersion,
+    };
   },
   head: ({ loaderData, params }) => ({
     meta: loaderData
       ? createMetaTags({
           title: `${loaderData.projectName} Changelog`,
           url: `${BASE_URL}/@${params.workspaceSlug}/${params.projectSlug}/changelog`,
-          image: `${BASE_URL}/api/og/project/${params.workspaceSlug}/${params.projectSlug}`,
+          image: ogImageUrl(
+            ["project", params.workspaceSlug, params.projectSlug],
+            loaderData.ogVersion,
+          ),
         })
       : undefined,
   }),

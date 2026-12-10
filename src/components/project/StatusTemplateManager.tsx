@@ -82,7 +82,7 @@ const StatusTemplateManager = () => {
 
   const statusesOptions = projectStatusesOptions({ organizationId });
 
-  const { data: statuses } = useQuery({
+  const { data: statuses, isLoading } = useQuery({
     ...statusesOptions,
     select: (data): Status[] =>
       (data?.statusTemplates?.nodes ?? []).filter(
@@ -309,7 +309,9 @@ const StatusTemplateManager = () => {
         </Button>
       }
     >
-      {statuses?.length ? (
+      {isLoading ? (
+        <p className="text-foreground-subtle text-sm">Loading statuses...</p>
+      ) : statuses?.length ? (
         <ul className="flex flex-col divide-y divide-border">
           {statuses.map((status, index) => (
             <li

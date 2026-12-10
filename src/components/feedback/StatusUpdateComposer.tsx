@@ -4,14 +4,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 
 import CharacterLimit from "@/components/core/CharacterLimit";
+import StatusPills from "@/components/feedback/StatusPills";
 import { useChangePostStatusMutation } from "@/generated/graphql";
 import { statusBreakdownOptions } from "@/lib/options/projects";
 import { statusTimelineQueryKey } from "@/lib/options/statusTimeline";
 import toaster from "@/lib/util/toaster";
-import cn from "@/lib/utils";
 
 import type { EditorApi } from "@omnidotdev/thornberry/rich-text-editor";
 import type { QueryKey } from "@tanstack/react-query";
+import type { StatusPillOption } from "@/components/feedback/StatusPills";
 import type { FeedbackByIdQuery } from "@/generated/graphql";
 import type { StatusTimelineData } from "@/lib/options/statusTimeline";
 
@@ -21,12 +22,6 @@ const MAX_NOTE_LENGTH = 500;
 /** Prefix for every cached feedback detail (holds the status badge). */
 const FEEDBACK_KEY: QueryKey = ["FeedbackById"];
 
-interface StatusOption {
-  rowId: string | undefined;
-  displayName: string | null | undefined;
-  color: string | null | undefined;
-}
-
 interface Props {
   /** Post being updated. */
   postId: string;
@@ -35,7 +30,7 @@ interface Props {
   /** Currently selected status, preselected as the target. */
   currentStatusId: string | undefined;
   /** Status options to move between. */
-  statuses: StatusOption[] | undefined;
+  statuses: StatusPillOption[] | undefined;
   /** Current user, used to attribute the optimistic timeline entry. */
   currentUser?: { username: string | null; avatarUrl: string | null };
 }
@@ -178,33 +173,11 @@ const StatusUpdateComposer = ({
         Post an update
       </h2>
 
-      <div className="flex flex-wrap gap-1.5">
-        {statuses.map((status) => {
-          const isSelected = status.rowId === targetStatusId;
-
-          return (
-            <button
-              key={status.rowId}
-              type="button"
-              onClick={() => setTargetStatusId(status.rowId)}
-              className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-sm transition-colors",
-                isSelected
-                  ? "border-transparent bg-muted font-medium"
-                  : "border-border-subtle text-muted-foreground hover:bg-muted/60",
-              )}
-            >
-              <span
-                className="size-2.5 shrink-0 rounded-full"
-                style={{
-                  backgroundColor: status.color ?? "var(--colors-neutral-400)",
-                }}
-              />
-              {status.displayName}
-            </button>
-          );
-        })}
-      </div>
+      <StatusPills
+        statuses={statuses}
+        value={targetStatusId}
+        onValueChange={setTargetStatusId}
+      />
 
       <RichTextEditor
         editorApi={noteEditorApi}

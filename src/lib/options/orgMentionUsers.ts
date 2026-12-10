@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
+import { fetchAllPages } from "@/lib/graphql/fetchAllPages";
 import { graphqlFetch } from "@/lib/graphql/graphqlFetch";
 import { listOrganizationMembers } from "@/server/functions/organizations";
 
@@ -12,24 +13,33 @@ interface OrgMentionUsersData {
       username: string | null;
       identityProviderId: string;
     }>;
+    pageInfo: { hasNextPage: boolean; endCursor: string | null };
   } | null;
 }
+
+/** Most members offered as mentions, read 100 per request */
+const MAX_ORG_MENTION_USERS = 500;
 
 // resolve the org roster's IDP identities to their backfeed accounts; the
 // mention link must carry the backfeed user rowId so the server-side parser can
 // resolve and notify the mentioned user. `identityProviderId` is the OIDC `sub`,
 // which equals the IDP member's `userId`
 const ORG_MENTION_USERS_QUERY = `
-  query OrgMentionUsers($ids: [UUID!]!) {
+  query OrgMentionUsers($ids: [UUID!]!, $after: Cursor) {
     users(
       filter: { identityProviderId: { in: $ids } }
       orderBy: USERNAME_ASC
-      first: 500
+      first: 100
+      after: $after
     ) {
       nodes {
         rowId
         username
         identityProviderId
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
       }
     }
   }
@@ -68,12 +78,18 @@ export const orgMentionUsersOptions = (params: {
       const ids = [...nameBySub.keys()];
       if (!ids.length) return [];
 
-      const data = await graphqlFetch<OrgMentionUsersData, { ids: string[] }>(
-        ORG_MENTION_USERS_QUERY,
-        { ids },
-      )();
+      const users = await fetchAllPages(
+        async (after) =>
+          (
+            await graphqlFetch<
+              OrgMentionUsersData,
+              { ids: string[]; after: string | null }
+            >(ORG_MENTION_USERS_QUERY, { ids, after })()
+          ).users,
+        MAX_ORG_MENTION_USERS,
+      );
 
-      return (data.users?.nodes ?? []).map((user) => ({
+      return users.map((user) => ({
         rowId: user.rowId,
         username: user.username ?? nameBySub.get(user.identityProviderId),
       }));

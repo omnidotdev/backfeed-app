@@ -60,6 +60,7 @@ import useDialogStore, { DialogType } from "@/lib/store/useDialogStore";
 import useProjectViewStore, {
   ViewState,
 } from "@/lib/store/useProjectViewStore";
+import resolveDefaultStatus from "@/lib/util/defaultStatus";
 import { buildFeedbackKey } from "@/lib/util/feedbackUrl";
 import cn from "@/lib/utils";
 
@@ -141,26 +142,20 @@ const ProjectFeedback = () => {
     }),
   );
 
-  const { data: defaultStatus } = useQuery({
+  const projectId = project?.rowId;
+
+  const { data: statusData } = useQuery({
     ...projectStatusesOptions({
       organizationId,
     }),
     enabled: !!organizationId,
-    select: (data) => {
-      // find the default status from project status configs, or fall back to first template
-      const templates = data?.statusTemplates?.nodes;
-      const configs = data?.projectStatusConfigs?.nodes;
-      const defaultConfig = configs?.find((c) => c?.isDefault);
-      if (defaultConfig) {
-        return templates?.find(
-          (t) => t?.rowId === defaultConfig.statusTemplateId,
-        );
-      }
-      return templates?.[0];
-    },
+    select: (data) => ({
+      templates: data?.statusTemplates?.nodes ?? [],
+      defaultStatus: resolveDefaultStatus(data, projectId),
+    }),
   });
 
-  const projectId = project?.rowId;
+  const defaultStatus = statusData?.defaultStatus;
 
   const {
     data: posts,
@@ -217,7 +212,12 @@ const ProjectFeedback = () => {
         statusUpdatedAt: now,
         createdAt: now,
         updatedAt: now,
-        statusTemplate: defaultStatus,
+        // admins may file a post into another status from the composer
+        statusTemplate:
+          statusData?.templates.find(
+            (template) =>
+              template?.rowId === variables.input.post.statusTemplateId,
+          ) ?? defaultStatus,
         project: {
           rowId: variables.input.post.projectId,
           name: project?.name ?? "pending",
@@ -256,7 +256,14 @@ const ProjectFeedback = () => {
         },
       } as FeedbackFragment;
     });
-  }, [pendingMutations, defaultStatus, project, session, organizationId]);
+  }, [
+    pendingMutations,
+    statusData,
+    defaultStatus,
+    project,
+    session,
+    organizationId,
+  ]);
 
   const { setIsOpen: setIsCreateFeedbackOpen } = useDialogStore({
     type: DialogType.CreatePost,

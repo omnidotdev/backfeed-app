@@ -40,6 +40,7 @@ export function renderWithRouter(
     ...routerOptions,
   });
 
+  // biome-ignore lint/correctness/noComponentHookFactories: the wrapper closes over this render's router, so it is created per call by design
   function Wrapper() {
     return <RouterProvider router={router} />;
   }
