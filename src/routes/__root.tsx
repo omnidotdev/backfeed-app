@@ -19,12 +19,12 @@ import DefaultCatchBoundary from "@/components/layout/DefaultCatchBoundary";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import NotFound from "@/components/layout/NotFound";
+import { getSession } from "@/lib/auth/sessionCache";
 import app from "@/lib/config/app.config";
 import { isDevEnv } from "@/lib/config/env.config";
 import appCss from "@/lib/styles/app.css?url";
 import createMetaTags from "@/lib/util/createMetaTags";
 import ThemeProvider from "@/providers/ThemeProvider";
-import { fetchSession } from "@/server/functions/auth";
 import { getTheme } from "@/server/functions/theme";
 
 import type { QueryClient } from "@tanstack/react-query";
@@ -42,7 +42,7 @@ interface ExtendedUser {
 
 import type { OrganizationClaim } from "@/lib/auth/getAuth";
 
-/** The browser-safe session shape returned by `fetchSession` */
+/** The browser-safe session shape returned by `fetchSession` (via `getSession`) */
 interface ExtendedSession {
   user: ExtendedUser;
   accessToken?: string;
@@ -58,7 +58,7 @@ export const Route = createRootRouteWithContext<{
   authDegraded: boolean;
 }>()({
   beforeLoad: async () => {
-    const { session, authDegraded, authBaseUrl } = await fetchSession();
+    const { session, authDegraded, authBaseUrl } = await getSession();
 
     return { session, authDegraded, authBaseUrl };
   },
@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{
 
 function RootComponent() {
   // Keep the OAuth access token fresh while the user is idle
-  useSessionRefresh(fetchSession);
+  useSessionRefresh(() => getSession({ fresh: true }));
 
   return (
     <RootDocument>

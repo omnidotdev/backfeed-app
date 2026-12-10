@@ -1,5 +1,5 @@
+import { getSession } from "@/lib/auth/sessionCache";
 import { API_BASE_URL } from "@/lib/config/env.config";
-import { fetchSession } from "@/server/functions/auth";
 
 import type { MediaKind } from "./mediaConfig";
 
@@ -27,7 +27,7 @@ export interface AttachmentUploadResult {
 export const uploadAttachment = async (
   file: File,
 ): Promise<AttachmentUploadResult> => {
-  const { session } = await fetchSession();
+  const { session } = await getSession();
   const accessToken = session?.accessToken;
 
   const formData = new FormData();

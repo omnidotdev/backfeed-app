@@ -10,8 +10,14 @@ import {
 
 import type { IdpRole } from "@/lib/permissions";
 
+/** How long a workspace or member-role lookup is reused across navigations. */
+const LOOKUP_STALE_TIME = 60 * 1000;
+
 export const Route = createFileRoute("/_app/@{$workspaceSlug}/_layout")({
-  beforeLoad: async ({ context: { session }, params: { workspaceSlug } }) => {
+  beforeLoad: async ({
+    context: { session, queryClient },
+    params: { workspaceSlug },
+  }) => {
     const isAuthenticated = !!session;
     // The IDP user id; equals a Gatekeeper member row's `userId`.
     const userIdpId = session?.user?.identityProviderId;
@@ -46,11 +52,22 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/_layout")({
             : null;
     }
 
+    // beforeLoad runs on every navigation (and filter change) under the
+    // workspace, so reuse recent lookups instead of a server round trip each time
     if (!org && isAuthenticated) {
-      org = await getOrganizationBySlug({ data: { slug: workspaceSlug } });
+      org = await queryClient.fetchQuery({
+        queryKey: ["WorkspaceLayout.org", workspaceSlug, "authenticated"],
+        queryFn: () => getOrganizationBySlug({ data: { slug: workspaceSlug } }),
+        staleTime: LOOKUP_STALE_TIME,
+      });
     }
     if (!org) {
-      org = await fetchOrganizationBySlug({ data: { slug: workspaceSlug } });
+      org = await queryClient.fetchQuery({
+        queryKey: ["WorkspaceLayout.org", workspaceSlug, "public"],
+        queryFn: () =>
+          fetchOrganizationBySlug({ data: { slug: workspaceSlug } }),
+        staleTime: LOOKUP_STALE_TIME,
+      });
     }
     if (!org) throw notFound();
 
@@ -61,8 +78,12 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/_layout")({
     // member lookup so owners/admins are never locked out of their own
     // workspace. Skipped for anonymous visitors and already-privileged users.
     if (isAuthenticated && userIdpId && !isAdminOrOwner(role)) {
-      const { data: privilegedRoles } = await fetchOrganizationMemberRoles({
-        data: { organizationId: org.id },
+      const organizationId = org.id;
+      const { data: privilegedRoles } = await queryClient.fetchQuery({
+        queryKey: ["WorkspaceLayout.memberRoles", organizationId],
+        queryFn: () =>
+          fetchOrganizationMemberRoles({ data: { organizationId } }),
+        staleTime: LOOKUP_STALE_TIME,
       });
       const mine = privilegedRoles.find(
         (member) => member.userId === userIdpId,

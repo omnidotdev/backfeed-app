@@ -1,6 +1,7 @@
 import { formOptions } from "@tanstack/react-form";
 import { z } from "zod";
 
+import { getSession } from "@/lib/auth/sessionCache";
 import app from "@/lib/config/app.config";
 import {
   projectDescriptionSchema,
@@ -12,7 +13,6 @@ import {
 } from "@/lib/constants/schema.constant";
 import getSdk from "@/lib/graphql/getSdk";
 import generateSlug from "@/lib/util/generateSlug";
-import { fetchSession } from "@/server/functions/auth";
 
 const updateProjectDetails = app.projectSettingsPage.cta.updateProject;
 
@@ -65,7 +65,7 @@ const updateProjectSchema = z
         }
       }
 
-      const { session } = await fetchSession();
+      const { session } = await getSession();
 
       const updatedSlug = generateSlug(name);
 

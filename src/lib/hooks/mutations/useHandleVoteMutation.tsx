@@ -35,8 +35,6 @@ interface Options {
   userVote: Partial<Vote> | null | undefined;
   /** The type of vote to cast */
   voteType: VoteType;
-  /** Whether voting is being handled from the dynamic feedback route */
-  isFeedbackRoute: boolean;
   /** Current user's rowId for vote ownership */
   userId?: string;
   /** Mutation options */
@@ -65,7 +63,6 @@ const useHandleVoteMutation = ({
   projectId,
   userVote,
   voteType,
-  isFeedbackRoute,
   userId,
   mutationOptions,
 }: Options) => {
@@ -83,28 +80,34 @@ const useHandleVoteMutation = ({
 
   return useMutation({
     mutationKey: ["handleVote", feedbackId, voteType],
-    mutationFn: async () => {
+    // resolves to the vote's rowId (null once removed)
+    mutationFn: async (): Promise<string | null> => {
       if (hasSameVote) {
         // toggle off - remove the vote
         await deleteVote({ rowId: userVote.rowId! });
-      } else if (hasDifferentVote) {
+        return null;
+      }
+
+      if (hasDifferentVote) {
         // change vote type
-        await updateVote({
+        const data = await updateVote({
           rowId: userVote.rowId!,
           patch: { voteType },
         });
-      } else {
-        // create new vote
-        await createVote({
-          input: {
-            vote: {
-              postId: feedbackId,
-              userId: userId!,
-              voteType,
-            },
-          },
-        });
+        return data.updateVote?.vote?.rowId ?? userVote.rowId ?? null;
       }
+
+      // create new vote
+      const data = await createVote({
+        input: {
+          vote: {
+            postId: feedbackId,
+            userId: userId!,
+            voteType,
+          },
+        },
+      });
+      return data.createVote?.vote?.rowId ?? null;
     },
     onMutate: async (): Promise<VoteRollbackContext> => {
       // stop in-flight refetches so they cannot clobber the optimistic write
@@ -243,36 +246,71 @@ const useHandleVoteMutation = ({
       for (const [key, data] of ctx?.previousFeedback ?? [])
         queryClient.setQueryData(key, data);
     },
-    onSettled: async () => {
-      if (isFeedbackRoute) {
-        await Promise.all([
-          queryClient.invalidateQueries({ queryKey: POSTS_KEY }),
-          queryClient.invalidateQueries({
-            queryKey: projectMetricsOptions({ projectId }).queryKey,
-          }),
-        ]);
+    onSuccess: (voteRowId) => {
+      // swap the optimistic "pending" vote id for the real one right away, so
+      // the buttons unlock without waiting for a refetch
+      if (!voteRowId) return;
 
-        return queryClient.invalidateQueries({
-          queryKey: feedbackByIdOptions({
-            rowId: feedbackId,
-            userId: userId,
-          }).queryKey,
-        });
-      }
+      const withRealId = <
+        T extends {
+          rowId?: string | null;
+          userUpvotes?: { nodes: Array<{ rowId: string } | null> };
+          userDownvotes?: { nodes: Array<{ rowId: string } | null> };
+        },
+      >(
+        post: T,
+      ): T => {
+        if (post.rowId !== feedbackId) return post;
+        const swap = (nodes: Array<{ rowId: string } | null> = []) =>
+          nodes.map((node) =>
+            node?.rowId === "pending" ? { ...node, rowId: voteRowId } : node,
+          );
+        return {
+          ...post,
+          userUpvotes: { nodes: swap(post.userUpvotes?.nodes) },
+          userDownvotes: { nodes: swap(post.userDownvotes?.nodes) },
+        };
+      };
 
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: feedbackByIdOptions({
-            rowId: feedbackId,
-            userId: userId,
-          }).queryKey,
-        }),
-        queryClient.invalidateQueries({
-          queryKey: projectMetricsOptions({ projectId }).queryKey,
-        }),
-      ]);
-
-      return queryClient.invalidateQueries({ queryKey: POSTS_KEY });
+      queryClient.setQueriesData<FeedbackByIdQuery>(
+        { queryKey: FEEDBACK_KEY },
+        (old) => (old?.post ? { ...old, post: withRealId(old.post) } : old),
+      );
+      queryClient.setQueriesData<InfiniteData<PostsQuery>>(
+        { queryKey: POSTS_KEY },
+        (old) =>
+          old
+            ? ({
+                ...old,
+                pages: old.pages.map((page) => ({
+                  ...page,
+                  posts: page.posts
+                    ? {
+                        ...page.posts,
+                        nodes: page.posts.nodes.map((post) =>
+                          post ? withRealId(post) : post,
+                        ),
+                      }
+                    : page.posts,
+                })),
+              } as InfiniteData<PostsQuery>)
+            : old,
+      );
+    },
+    onSettled: () => {
+      // reconcile in the background without holding the mutation (and the vote
+      // buttons) pending. Lists already show the optimistic vote, so only mark
+      // them stale rather than refetching every cached page of every board
+      queryClient.invalidateQueries({
+        queryKey: feedbackByIdOptions({ rowId: feedbackId, userId }).queryKey,
+      });
+      queryClient.invalidateQueries({
+        queryKey: projectMetricsOptions({ projectId }).queryKey,
+      });
+      queryClient.invalidateQueries({
+        queryKey: POSTS_KEY,
+        refetchType: "none",
+      });
     },
     ...mutationOptions,
   });
