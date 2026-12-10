@@ -1,5 +1,13 @@
 # @omnidotdev/backfeed-app
 
+## 0.2.2
+
+### Patch Changes
+
+- [#293](https://github.com/omnidotdev/backfeed-app/pull/293) [`f655dda`](https://github.com/omnidotdev/backfeed-app/commit/f655dda09dd26e848b1d06e94a4f4638df5f728c) Thanks [@coopbri](https://github.com/coopbri)! - Votes, filters, and opening a post are faster: votes no longer lock the buttons while the board refreshes, a post opened from a list shows right away, and pages no longer re-check your sign-in with the server on every click
+
+- [#291](https://github.com/omnidotdev/backfeed-app/pull/291) [`605127f`](https://github.com/omnidotdev/backfeed-app/commit/605127fa53164c812f6a8157eb92a8d7e1386c3d) Thanks [@coopbri](https://github.com/coopbri)! - Fix the app failing to start after the latest image-processing update, which left every page returning an error on the new deploys
+
 ## 0.2.1
 
 ### Patch Changes
