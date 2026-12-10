@@ -15,6 +15,7 @@ import { HiOutlineFolder } from "react-icons/hi2";
 import { LuLayers, LuPlus, LuRefreshCw, LuTriangleAlert } from "react-icons/lu";
 
 import authClient from "@/lib/auth/authClient";
+import { setCachedSession } from "@/lib/auth/sessionCache";
 import useHubLoginHint from "@/lib/auth/useHubLoginHint";
 import { ACCOUNT_URL, BASE_URL } from "@/lib/config/env.config";
 import { workspaceMetricsOptions } from "@/lib/options/workspaces";
@@ -58,7 +59,10 @@ export const Route = createFileRoute("/_app/workspaces/")({
   // created in the account portal shows on arrival, rather than waiting out
   // getAuth's org cache TTL. Invalidating the route re-runs this.
   loader: async () => {
-    const { session, authDegraded } = await fetchFreshSession();
+    const fresh = await fetchFreshSession();
+    // keep the browser's session cache in step with the live re-hydration
+    setCachedSession(fresh);
+    const { session, authDegraded } = fresh;
     return { organizations: session?.organizations ?? [], authDegraded };
   },
   head: () => ({

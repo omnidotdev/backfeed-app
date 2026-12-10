@@ -25,8 +25,41 @@ import createMetaTags from "@/lib/util/createMetaTags";
 import { buildFeedbackKey, parseFeedbackParam } from "@/lib/util/feedbackUrl";
 import stripHtml from "@/lib/util/stripHtml";
 
-import type { FeedbackFragment } from "@/generated/graphql";
+import type { InfiniteData, QueryClient } from "@tanstack/react-query";
+import type {
+  FeedbackFragment,
+  PostsQuery,
+  PostsQueryVariables,
+} from "@/generated/graphql";
 import type { OgCardTarget } from "@/server/functions/og";
+
+/**
+ * A post already loaded by a feedback list (board, roadmap) under the same
+ * viewer, so opening it can render without waiting on a fetch.
+ */
+const findListedPost = (
+  queryClient: QueryClient,
+  {
+    projectId,
+    number,
+    userId,
+  }: { projectId: string; number: number; userId: string | undefined },
+): FeedbackFragment | undefined => {
+  for (const [key, data] of queryClient.getQueriesData<
+    InfiniteData<PostsQuery>
+  >({ queryKey: ["Posts.infinite"] })) {
+    // vote state is per viewer, so only reuse a list fetched for this user
+    const variables = key[1] as PostsQueryVariables | undefined;
+    if ((variables?.userId ?? undefined) !== userId) continue;
+
+    for (const page of data?.pages ?? [])
+      for (const post of page.posts?.nodes ?? [])
+        if (post?.project?.rowId === projectId && post.number === number)
+          return post;
+  }
+
+  return undefined;
+};
 
 export const Route = createFileRoute(
   "/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId",
@@ -52,6 +85,28 @@ export const Route = createFileRoute(
 
     const parsed = parseFeedbackParam(feedbackParam);
     if (parsed.type === "invalid") throw notFound();
+
+    // opening a post from a list: show the list's copy at once (same fragment)
+    // and refresh it in the background, instead of blocking on a fetch
+    if (parsed.type === "number") {
+      const key = feedbackByNumberOptions({
+        projectId: project.rowId,
+        number: parsed.number,
+        userId,
+      }).queryKey;
+      const cached = findListedPost(queryClient, {
+        projectId: project.rowId,
+        number: parsed.number,
+        userId,
+      });
+      if (cached && !queryClient.getQueryData(key))
+        queryClient.setQueryData(
+          key,
+          { postByProjectIdAndNumber: cached },
+          // stale on arrival, so ensureQueryData below revalidates it
+          { updatedAt: 0 },
+        );
+    }
 
     // resolve the post (and its canonical rowId) from either the legacy UUID
     // permalink or the vanity {number}-{slug} key
@@ -110,7 +165,7 @@ export const Route = createFileRoute(
       String(feedback.number),
     ];
 
-    const [, , ogVersion] = await Promise.all([
+    const comments = Promise.all([
       queryClient.ensureInfiniteQueryData({
         ...infiniteCommentsOptions({ feedbackId }),
         revalidateIfStale: true,
@@ -123,8 +178,14 @@ export const Route = createFileRoute(
         }),
         revalidateIfStale: true,
       }),
-      loadOgVersion(ogTarget),
     ]);
+
+    // the server awaits comments so the SSR page is complete; in the browser the
+    // post renders right away and the comments fill in as they arrive
+    if (import.meta.env.SSR) await comments;
+    else comments.catch(() => {});
+
+    const ogVersion = await loadOgVersion(ogTarget);
 
     return {
       projectName: project.name,

@@ -19,8 +19,6 @@ interface Props {
   totalUpvotes: number;
   /** Total number of downvotes. */
   totalDownvotes: number;
-  /** Whether voting is being handled from the dynamic feedback route. */
-  isFeedbackRoute: boolean;
   /** Whether the user is authenticated. */
   isAuthenticated?: boolean;
   /** Current user's rowId for vote ownership. */
@@ -33,7 +31,6 @@ const VotingButtons = ({
   userVote,
   totalUpvotes,
   totalDownvotes,
-  isFeedbackRoute,
   isAuthenticated = true,
   userId,
 }: Props) => {
@@ -43,7 +40,6 @@ const VotingButtons = ({
       projectId,
       userVote,
       voteType: VoteType.Up,
-      isFeedbackRoute,
       userId,
     });
 
@@ -53,7 +49,6 @@ const VotingButtons = ({
       projectId,
       userVote,
       voteType: VoteType.Down,
-      isFeedbackRoute,
       userId,
     });
 
@@ -68,6 +63,11 @@ const VotingButtons = ({
 
   const isVotePending = isUpvotePending || isDownvotePending;
   const isMissingUserId = isAuthenticated && !userId;
+
+  // the vote shows instantly (optimistic), so while it is in flight extra
+  // clicks are ignored rather than greying the buttons out, which made every
+  // vote look slow. They only disable when voting cannot work at all
+  const isBusy = isVotePending || isOptimistic;
 
   const netTotalVotes = totalUpvotes - totalDownvotes;
 
@@ -116,9 +116,9 @@ const VotingButtons = ({
         className={voteButtonCls(hasUpvote)}
         onClick={(e) => {
           e.stopPropagation();
-          handleUpvote();
+          if (!isBusy) handleUpvote();
         }}
-        disabled={isVotePending || isOptimistic || isMissingUserId}
+        disabled={isMissingUserId}
       >
         <LuArrowUp className="size-4" strokeWidth={hasUpvote ? 3 : 2} />
       </Button>
@@ -140,9 +140,9 @@ const VotingButtons = ({
         className={voteButtonCls(hasDownvote)}
         onClick={(e) => {
           e.stopPropagation();
-          handleDownvote();
+          if (!isBusy) handleDownvote();
         }}
-        disabled={isVotePending || isOptimistic || isMissingUserId}
+        disabled={isMissingUserId}
       >
         <LuArrowDown className="size-4" strokeWidth={hasDownvote ? 3 : 2} />
       </Button>

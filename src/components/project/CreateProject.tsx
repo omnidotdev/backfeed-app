@@ -13,6 +13,7 @@ import { useIsClient } from "usehooks-ts";
 import { z } from "zod";
 
 import { useCreateProjectMutation } from "@/generated/graphql";
+import { getSession } from "@/lib/auth/sessionCache";
 import app from "@/lib/config/app.config";
 import DEBOUNCE_TIME from "@/lib/constants/debounceTime.constant";
 import {
@@ -27,7 +28,6 @@ import useDialogStore, { DialogType } from "@/lib/store/useDialogStore";
 import generateSlug from "@/lib/util/generateSlug";
 import extractGraphqlErrorMessage from "@/lib/util/graphqlError";
 import toaster from "@/lib/util/toaster";
-import { fetchSession } from "@/server/functions/auth";
 
 // TODO adjust schemas in this file after closure on https://linear.app/omnidev/issue/OMNI-166/strategize-runtime-and-server-side-validation-approach and https://linear.app/omnidev/issue/OMNI-167/refine-validation-schemas
 
@@ -43,7 +43,7 @@ const createProjectSchema = z
     description: projectDescriptionSchema,
   })
   .superRefine(async ({ organizationId, name }, ctx) => {
-    const { session } = await fetchSession();
+    const { session } = await getSession();
 
     const slug = generateSlug(name);
 

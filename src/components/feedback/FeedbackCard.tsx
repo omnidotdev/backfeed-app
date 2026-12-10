@@ -358,7 +358,6 @@ const FeedbackCard = ({
         userVote={userVote}
         totalUpvotes={totalUpvotes}
         totalDownvotes={totalDownvotes}
-        isFeedbackRoute={!!isFeedbackRoute}
         isAuthenticated={isAuthenticated}
         userId={session?.user?.rowId ?? undefined}
       />
