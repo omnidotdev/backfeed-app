@@ -88,6 +88,7 @@ const SelectItemText = ({
 );
 
 export {
+  Portal as SelectPortal,
   SelectContent,
   SelectControl,
   SelectIndicator,
@@ -97,5 +98,4 @@ export {
   SelectRoot,
   SelectTrigger,
   SelectValueText,
-  Portal as SelectPortal,
 };

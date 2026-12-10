@@ -16,6 +16,13 @@ const viteConfig = defineConfig(({ command }) => ({
     strictPort: true,
     host: "0.0.0.0",
   },
+  ssr: {
+    // TanStack Start's server code needs cookie-es 3 (installed nested), but
+    // a bare import left in the SSR output is resolved by Nitro from the app
+    // root, where nitropack keeps cookie-es 2. Bundling it here resolves each
+    // import from its own package
+    noExternal: ["cookie-es"],
+  },
   plugins: [
     // Build id an open tab compares with the deployed one (AppUpdateNotice)
     appBuildId(),

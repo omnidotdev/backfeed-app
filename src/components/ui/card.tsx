@@ -102,11 +102,11 @@ const Card = ({
 
 export {
   Card,
-  CardRoot,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-  CardDescription,
   CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
   type CardProps,
+  CardRoot,
+  CardTitle,
 };

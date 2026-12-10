@@ -9,7 +9,7 @@ export const getLastWorkspaceCookie = createServerFn({
 }).handler(async () => getCookie(COOKIE_NAME) ?? null);
 
 export const setLastWorkspaceCookie = createServerFn({ method: "POST" })
-  .inputValidator((data: string) => data)
+  .validator((data: string) => data)
   .handler(async ({ data: slug }) => {
     setCookie(COOKIE_NAME, slug, {
       maxAge: COOKIE_TTL,

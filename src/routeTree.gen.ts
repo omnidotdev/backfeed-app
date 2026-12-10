@@ -9,55 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiFaviconRouteImport } from './routes/api/favicon'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as ApiFaviconRouteImport } from './routes/api/favicon'
+import { Route as AppAtChar123workspaceSlugChar125LayoutRouteImport } from './routes/_app/@{$workspaceSlug}/_layout'
 import { Route as AppWorkspacesIndexRouteImport } from './routes/_app/workspaces/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AppAtChar123workspaceSlugChar125LayoutRouteImport } from './routes/_app/@{$workspaceSlug}/_layout'
-import { Route as AppWorkspacesWorkspaceSlugIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/index'
 import { Route as AppAtChar123workspaceSlugChar125LayoutIndexRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/index'
-import { Route as AppWorkspacesWorkspaceSlugSettingsRouteImport } from './routes/_app/workspaces/$workspaceSlug/settings'
-import { Route as AppWorkspacesWorkspaceSlugMembersRouteImport } from './routes/_app/workspaces/$workspaceSlug/members'
 import { Route as AppProfileUserIdLayoutRouteImport } from './routes/_app/profile/$userId/_layout'
-import { Route as AppWorkspacesWorkspaceSlugProjectsIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/index'
+import { Route as AppWorkspacesWorkspaceSlugIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/index'
+import { Route as AppWorkspacesWorkspaceSlugMembersRouteImport } from './routes/_app/workspaces/$workspaceSlug/members'
+import { Route as AppWorkspacesWorkspaceSlugSettingsRouteImport } from './routes/_app/workspaces/$workspaceSlug/settings'
 import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/index'
-import { Route as ApiOgProjectWorkspaceSlugProjectSlugRouteImport } from './routes/api/og/project.$workspaceSlug.$projectSlug'
-import { Route as AppProfileUserIdLayoutWorkspacesRouteImport } from './routes/_app/profile/$userId/_layout/workspaces'
-import { Route as AppProfileUserIdLayoutAccountRouteImport } from './routes/_app/profile/$userId/_layout/account'
-import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage'
-import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/roadmap'
-import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/changelog'
 import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugFeedbackIdRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId'
-import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/index'
-import { Route as ApiOgFeedbackWorkspaceSlugProjectSlugNumberRouteImport } from './routes/api/og/feedback.$workspaceSlug.$projectSlug.$number'
-import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/settings'
-import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
-import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
-import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId'
-import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage/settings'
-import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage/members'
+import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/changelog'
+import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/roadmap'
+import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage'
+import { Route as AppProfileUserIdLayoutAccountRouteImport } from './routes/_app/profile/$userId/_layout/account'
+import { Route as AppProfileUserIdLayoutWorkspacesRouteImport } from './routes/_app/profile/$userId/_layout/workspaces'
+import { Route as AppWorkspacesWorkspaceSlugProjectsIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/index'
+import { Route as ApiOgProjectWorkspaceSlugProjectSlugRouteImport } from './routes/api/og/project.$workspaceSlug.$projectSlug'
 import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings'
+import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage/members'
+import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage/settings'
+import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/index'
+import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId'
+import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
+import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
+import { Route as AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/$projectSlug/settings'
+import { Route as ApiOgFeedbackWorkspaceSlugProjectSlugNumberRouteImport } from './routes/api/og/feedback.$workspaceSlug.$projectSlug.$number'
 
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiFaviconRoute = ApiFaviconRouteImport.update({
-  id: '/api/favicon',
-  path: '/api/favicon',
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -65,6 +60,17 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiFaviconRoute = ApiFaviconRouteImport.update({
+  id: '/api/favicon',
+  path: '/api/favicon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAtChar123workspaceSlugChar125LayoutRoute =
+  AppAtChar123workspaceSlugChar125LayoutRouteImport.update({
+    id: '/@{$workspaceSlug}/_layout',
+    path: '/@{$workspaceSlug}',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppWorkspacesIndexRoute = AppWorkspacesIndexRouteImport.update({
   id: '/workspaces/',
   path: '/workspaces/',
@@ -75,28 +81,21 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAtChar123workspaceSlugChar125LayoutRoute =
-  AppAtChar123workspaceSlugChar125LayoutRouteImport.update({
-    id: '/@{$workspaceSlug}/_layout',
-    path: '/@{$workspaceSlug}',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppWorkspacesWorkspaceSlugIndexRoute =
-  AppWorkspacesWorkspaceSlugIndexRouteImport.update({
-    id: '/workspaces/$workspaceSlug/',
-    path: '/workspaces/$workspaceSlug/',
-    getParentRoute: () => AppRoute,
-  } as any)
 const AppAtChar123workspaceSlugChar125LayoutIndexRoute =
   AppAtChar123workspaceSlugChar125LayoutIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
   } as any)
-const AppWorkspacesWorkspaceSlugSettingsRoute =
-  AppWorkspacesWorkspaceSlugSettingsRouteImport.update({
-    id: '/workspaces/$workspaceSlug/settings',
-    path: '/workspaces/$workspaceSlug/settings',
+const AppProfileUserIdLayoutRoute = AppProfileUserIdLayoutRouteImport.update({
+  id: '/profile/$userId/_layout',
+  path: '/profile/$userId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWorkspacesWorkspaceSlugIndexRoute =
+  AppWorkspacesWorkspaceSlugIndexRouteImport.update({
+    id: '/workspaces/$workspaceSlug/',
+    path: '/workspaces/$workspaceSlug/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppWorkspacesWorkspaceSlugMembersRoute =
@@ -105,57 +104,16 @@ const AppWorkspacesWorkspaceSlugMembersRoute =
     path: '/workspaces/$workspaceSlug/members',
     getParentRoute: () => AppRoute,
   } as any)
-const AppProfileUserIdLayoutRoute = AppProfileUserIdLayoutRouteImport.update({
-  id: '/profile/$userId/_layout',
-  path: '/profile/$userId',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppWorkspacesWorkspaceSlugProjectsIndexRoute =
-  AppWorkspacesWorkspaceSlugProjectsIndexRouteImport.update({
-    id: '/workspaces/$workspaceSlug/projects/',
-    path: '/workspaces/$workspaceSlug/projects/',
+const AppWorkspacesWorkspaceSlugSettingsRoute =
+  AppWorkspacesWorkspaceSlugSettingsRouteImport.update({
+    id: '/workspaces/$workspaceSlug/settings',
+    path: '/workspaces/$workspaceSlug/settings',
     getParentRoute: () => AppRoute,
   } as any)
 const AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute =
   AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRouteImport.update({
     id: '/$projectSlug/',
     path: '/$projectSlug/',
-    getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
-  } as any)
-const ApiOgProjectWorkspaceSlugProjectSlugRoute =
-  ApiOgProjectWorkspaceSlugProjectSlugRouteImport.update({
-    id: '/api/og/project/$workspaceSlug/$projectSlug',
-    path: '/api/og/project/$workspaceSlug/$projectSlug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AppProfileUserIdLayoutWorkspacesRoute =
-  AppProfileUserIdLayoutWorkspacesRouteImport.update({
-    id: '/workspaces',
-    path: '/workspaces',
-    getParentRoute: () => AppProfileUserIdLayoutRoute,
-  } as any)
-const AppProfileUserIdLayoutAccountRoute =
-  AppProfileUserIdLayoutAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
-    getParentRoute: () => AppProfileUserIdLayoutRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute =
-  AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteImport.update({
-    id: '/~/_manage',
-    path: '/~',
-    getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRoute =
-  AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRouteImport.update({
-    id: '/$projectSlug/roadmap',
-    path: '/$projectSlug/roadmap',
-    getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRoute =
-  AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRouteImport.update({
-    id: '/$projectSlug/changelog',
-    path: '/$projectSlug/changelog',
     getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
   } as any)
 const AppAtChar123workspaceSlugChar125LayoutProjectSlugFeedbackIdRoute =
@@ -166,41 +124,62 @@ const AppAtChar123workspaceSlugChar125LayoutProjectSlugFeedbackIdRoute =
       getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
     } as any,
   )
-const AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRoute =
-  AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRouteImport.update({
-    id: '/workspaces/$workspaceSlug/projects/$projectSlug/',
-    path: '/workspaces/$workspaceSlug/projects/$projectSlug/',
+const AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRoute =
+  AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRouteImport.update({
+    id: '/$projectSlug/changelog',
+    path: '/$projectSlug/changelog',
+    getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRoute =
+  AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRouteImport.update({
+    id: '/$projectSlug/roadmap',
+    path: '/$projectSlug/roadmap',
+    getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute =
+  AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteImport.update({
+    id: '/~/_manage',
+    path: '/~',
+    getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
+  } as any)
+const AppProfileUserIdLayoutAccountRoute =
+  AppProfileUserIdLayoutAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
+    getParentRoute: () => AppProfileUserIdLayoutRoute,
+  } as any)
+const AppProfileUserIdLayoutWorkspacesRoute =
+  AppProfileUserIdLayoutWorkspacesRouteImport.update({
+    id: '/workspaces',
+    path: '/workspaces',
+    getParentRoute: () => AppProfileUserIdLayoutRoute,
+  } as any)
+const AppWorkspacesWorkspaceSlugProjectsIndexRoute =
+  AppWorkspacesWorkspaceSlugProjectsIndexRouteImport.update({
+    id: '/workspaces/$workspaceSlug/projects/',
+    path: '/workspaces/$workspaceSlug/projects/',
     getParentRoute: () => AppRoute,
   } as any)
-const ApiOgFeedbackWorkspaceSlugProjectSlugNumberRoute =
-  ApiOgFeedbackWorkspaceSlugProjectSlugNumberRouteImport.update({
-    id: '/api/og/feedback/$workspaceSlug/$projectSlug/$number',
-    path: '/api/og/feedback/$workspaceSlug/$projectSlug/$number',
+const ApiOgProjectWorkspaceSlugProjectSlugRoute =
+  ApiOgProjectWorkspaceSlugProjectSlugRouteImport.update({
+    id: '/api/og/project/$workspaceSlug/$projectSlug',
+    path: '/api/og/project/$workspaceSlug/$projectSlug',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRoute =
-  AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRouteImport.update({
-    id: '/workspaces/$workspaceSlug/projects/$projectSlug/settings',
-    path: '/workspaces/$workspaceSlug/projects/$projectSlug/settings',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRoute =
-  AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRouteImport.update({
-    id: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap',
-    path: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRoute =
-  AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRouteImport.update({
-    id: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog',
-    path: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRoute =
-  AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRouteImport.update({
-    id: '/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId',
-    path: '/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId',
-    getParentRoute: () => AppRoute,
+const AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute =
+  AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport.update(
+    {
+      id: '/$projectSlug/~/settings',
+      path: '/$projectSlug/~/settings',
+      getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
+    } as any,
+  )
+const AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRoute =
+  AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport.update({
+    id: '/members',
+    path: '/members',
+    getParentRoute: () =>
+      AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute,
   } as any)
 const AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRoute =
   AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRouteImport.update(
@@ -211,21 +190,42 @@ const AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRoute =
         AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute,
     } as any,
   )
-const AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRoute =
-  AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport.update({
-    id: '/members',
-    path: '/members',
-    getParentRoute: () =>
-      AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute,
+const AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRoute =
+  AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRouteImport.update({
+    id: '/workspaces/$workspaceSlug/projects/$projectSlug/',
+    path: '/workspaces/$workspaceSlug/projects/$projectSlug/',
+    getParentRoute: () => AppRoute,
   } as any)
-const AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute =
-  AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport.update(
-    {
-      id: '/$projectSlug/~/settings',
-      path: '/$projectSlug/~/settings',
-      getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
-    } as any,
-  )
+const AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRoute =
+  AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRouteImport.update({
+    id: '/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId',
+    path: '/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRoute =
+  AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRouteImport.update({
+    id: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog',
+    path: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRoute =
+  AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRouteImport.update({
+    id: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap',
+    path: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRoute =
+  AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRouteImport.update({
+    id: '/workspaces/$workspaceSlug/projects/$projectSlug/settings',
+    path: '/workspaces/$workspaceSlug/projects/$projectSlug/settings',
+    getParentRoute: () => AppRoute,
+  } as any)
+const ApiOgFeedbackWorkspaceSlugProjectSlugNumberRoute =
+  ApiOgFeedbackWorkspaceSlugProjectSlugNumberRouteImport.update({
+    id: '/api/og/feedback/$workspaceSlug/$projectSlug/$number',
+    path: '/api/og/feedback/$workspaceSlug/$projectSlug/$number',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -435,11 +435,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app': {
@@ -449,12 +449,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
     }
     '/api/favicon': {
       id: '/api/favicon'
@@ -463,11 +470,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFaviconRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/dashboard': {
-      id: '/_app/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
+    '/_app/@{$workspaceSlug}/_layout': {
+      id: '/_app/@{$workspaceSlug}/_layout'
+      path: '/@{$workspaceSlug}'
+      fullPath: '/@{$workspaceSlug}'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/workspaces/': {
@@ -484,11 +491,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/@{$workspaceSlug}/_layout': {
-      id: '/_app/@{$workspaceSlug}/_layout'
-      path: '/@{$workspaceSlug}'
-      fullPath: '/@{$workspaceSlug}'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutRouteImport
+    '/_app/@{$workspaceSlug}/_layout/': {
+      id: '/_app/@{$workspaceSlug}/_layout/'
+      path: '/'
+      fullPath: '/@{$workspaceSlug}/'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutIndexRouteImport
+      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
+    }
+    '/_app/profile/$userId/_layout': {
+      id: '/_app/profile/$userId/_layout'
+      path: '/profile/$userId'
+      fullPath: '/profile/$userId'
+      preLoaderRoute: typeof AppProfileUserIdLayoutRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/workspaces/$workspaceSlug/': {
@@ -498,20 +512,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWorkspacesWorkspaceSlugIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/@{$workspaceSlug}/_layout/': {
-      id: '/_app/@{$workspaceSlug}/_layout/'
-      path: '/'
-      fullPath: '/@{$workspaceSlug}/'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutIndexRouteImport
-      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
-    }
-    '/_app/workspaces/$workspaceSlug/settings': {
-      id: '/_app/workspaces/$workspaceSlug/settings'
-      path: '/workspaces/$workspaceSlug/settings'
-      fullPath: '/workspaces/$workspaceSlug/settings'
-      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugSettingsRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/_app/workspaces/$workspaceSlug/members': {
       id: '/_app/workspaces/$workspaceSlug/members'
       path: '/workspaces/$workspaceSlug/members'
@@ -519,18 +519,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWorkspacesWorkspaceSlugMembersRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/profile/$userId/_layout': {
-      id: '/_app/profile/$userId/_layout'
-      path: '/profile/$userId'
-      fullPath: '/profile/$userId'
-      preLoaderRoute: typeof AppProfileUserIdLayoutRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/workspaces/$workspaceSlug/projects/': {
-      id: '/_app/workspaces/$workspaceSlug/projects/'
-      path: '/workspaces/$workspaceSlug/projects'
-      fullPath: '/workspaces/$workspaceSlug/projects/'
-      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsIndexRouteImport
+    '/_app/workspaces/$workspaceSlug/settings': {
+      id: '/_app/workspaces/$workspaceSlug/settings'
+      path: '/workspaces/$workspaceSlug/settings'
+      fullPath: '/workspaces/$workspaceSlug/settings'
+      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugSettingsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/@{$workspaceSlug}/_layout/$projectSlug/': {
@@ -540,39 +533,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRouteImport
       parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
     }
-    '/api/og/project/$workspaceSlug/$projectSlug': {
-      id: '/api/og/project/$workspaceSlug/$projectSlug'
-      path: '/api/og/project/$workspaceSlug/$projectSlug'
-      fullPath: '/api/og/project/$workspaceSlug/$projectSlug'
-      preLoaderRoute: typeof ApiOgProjectWorkspaceSlugProjectSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/profile/$userId/_layout/workspaces': {
-      id: '/_app/profile/$userId/_layout/workspaces'
-      path: '/workspaces'
-      fullPath: '/profile/$userId/workspaces'
-      preLoaderRoute: typeof AppProfileUserIdLayoutWorkspacesRouteImport
-      parentRoute: typeof AppProfileUserIdLayoutRoute
-    }
-    '/_app/profile/$userId/_layout/account': {
-      id: '/_app/profile/$userId/_layout/account'
-      path: '/account'
-      fullPath: '/profile/$userId/account'
-      preLoaderRoute: typeof AppProfileUserIdLayoutAccountRouteImport
-      parentRoute: typeof AppProfileUserIdLayoutRoute
-    }
-    '/_app/@{$workspaceSlug}/_layout/~/_manage': {
-      id: '/_app/@{$workspaceSlug}/_layout/~/_manage'
-      path: '/~'
-      fullPath: '/@{$workspaceSlug}/~'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteImport
-      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
-    }
-    '/_app/@{$workspaceSlug}/_layout/$projectSlug/roadmap': {
-      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/roadmap'
-      path: '/$projectSlug/roadmap'
-      fullPath: '/@{$workspaceSlug}/$projectSlug/roadmap'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRouteImport
+    '/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId': {
+      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId'
+      path: '/$projectSlug/$feedbackId'
+      fullPath: '/@{$workspaceSlug}/$projectSlug/$feedbackId'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugFeedbackIdRouteImport
       parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
     }
     '/_app/@{$workspaceSlug}/_layout/$projectSlug/changelog': {
@@ -582,46 +547,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChangelogRouteImport
       parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
     }
-    '/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId': {
-      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId'
-      path: '/$projectSlug/$feedbackId'
-      fullPath: '/@{$workspaceSlug}/$projectSlug/$feedbackId'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugFeedbackIdRouteImport
+    '/_app/@{$workspaceSlug}/_layout/$projectSlug/roadmap': {
+      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/roadmap'
+      path: '/$projectSlug/roadmap'
+      fullPath: '/@{$workspaceSlug}/$projectSlug/roadmap'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRouteImport
       parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
+    }
+    '/_app/@{$workspaceSlug}/_layout/~/_manage': {
+      id: '/_app/@{$workspaceSlug}/_layout/~/_manage'
+      path: '/~'
+      fullPath: '/@{$workspaceSlug}/~'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteImport
+      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
+    }
+    '/_app/profile/$userId/_layout/account': {
+      id: '/_app/profile/$userId/_layout/account'
+      path: '/account'
+      fullPath: '/profile/$userId/account'
+      preLoaderRoute: typeof AppProfileUserIdLayoutAccountRouteImport
+      parentRoute: typeof AppProfileUserIdLayoutRoute
+    }
+    '/_app/profile/$userId/_layout/workspaces': {
+      id: '/_app/profile/$userId/_layout/workspaces'
+      path: '/workspaces'
+      fullPath: '/profile/$userId/workspaces'
+      preLoaderRoute: typeof AppProfileUserIdLayoutWorkspacesRouteImport
+      parentRoute: typeof AppProfileUserIdLayoutRoute
+    }
+    '/_app/workspaces/$workspaceSlug/projects/': {
+      id: '/_app/workspaces/$workspaceSlug/projects/'
+      path: '/workspaces/$workspaceSlug/projects'
+      fullPath: '/workspaces/$workspaceSlug/projects/'
+      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/og/project/$workspaceSlug/$projectSlug': {
+      id: '/api/og/project/$workspaceSlug/$projectSlug'
+      path: '/api/og/project/$workspaceSlug/$projectSlug'
+      fullPath: '/api/og/project/$workspaceSlug/$projectSlug'
+      preLoaderRoute: typeof ApiOgProjectWorkspaceSlugProjectSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings': {
+      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings'
+      path: '/$projectSlug/~/settings'
+      fullPath: '/@{$workspaceSlug}/$projectSlug/~/settings'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport
+      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
+    }
+    '/_app/@{$workspaceSlug}/_layout/~/_manage/members': {
+      id: '/_app/@{$workspaceSlug}/_layout/~/_manage/members'
+      path: '/members'
+      fullPath: '/@{$workspaceSlug}/~/members'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport
+      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute
+    }
+    '/_app/@{$workspaceSlug}/_layout/~/_manage/settings': {
+      id: '/_app/@{$workspaceSlug}/_layout/~/_manage/settings'
+      path: '/settings'
+      fullPath: '/@{$workspaceSlug}/~/settings'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRouteImport
+      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute
     }
     '/_app/workspaces/$workspaceSlug/projects/$projectSlug/': {
       id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/'
       path: '/workspaces/$workspaceSlug/projects/$projectSlug'
       fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/'
       preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/api/og/feedback/$workspaceSlug/$projectSlug/$number': {
-      id: '/api/og/feedback/$workspaceSlug/$projectSlug/$number'
-      path: '/api/og/feedback/$workspaceSlug/$projectSlug/$number'
-      fullPath: '/api/og/feedback/$workspaceSlug/$projectSlug/$number'
-      preLoaderRoute: typeof ApiOgFeedbackWorkspaceSlugProjectSlugNumberRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/workspaces/$workspaceSlug/projects/$projectSlug/settings': {
-      id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/settings'
-      path: '/workspaces/$workspaceSlug/projects/$projectSlug/settings'
-      fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/settings'
-      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/workspaces/$workspaceSlug/projects/$projectSlug/roadmap': {
-      id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
-      path: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
-      fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
-      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/workspaces/$workspaceSlug/projects/$projectSlug/changelog': {
-      id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
-      path: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
-      fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
-      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/workspaces/$workspaceSlug/projects/$projectSlug/$feedbackId': {
@@ -631,26 +624,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugFeedbackIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/@{$workspaceSlug}/_layout/~/_manage/settings': {
-      id: '/_app/@{$workspaceSlug}/_layout/~/_manage/settings'
-      path: '/settings'
-      fullPath: '/@{$workspaceSlug}/~/settings'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRouteImport
-      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute
+    '/_app/workspaces/$workspaceSlug/projects/$projectSlug/changelog': {
+      id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
+      path: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
+      fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/changelog'
+      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugChangelogRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_app/@{$workspaceSlug}/_layout/~/_manage/members': {
-      id: '/_app/@{$workspaceSlug}/_layout/~/_manage/members'
-      path: '/members'
-      fullPath: '/@{$workspaceSlug}/~/members'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport
-      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute
+    '/_app/workspaces/$workspaceSlug/projects/$projectSlug/roadmap': {
+      id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
+      path: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
+      fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/roadmap'
+      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugRoadmapRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings': {
-      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings'
-      path: '/$projectSlug/~/settings'
-      fullPath: '/@{$workspaceSlug}/$projectSlug/~/settings'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport
-      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
+    '/_app/workspaces/$workspaceSlug/projects/$projectSlug/settings': {
+      id: '/_app/workspaces/$workspaceSlug/projects/$projectSlug/settings'
+      path: '/workspaces/$workspaceSlug/projects/$projectSlug/settings'
+      fullPath: '/workspaces/$workspaceSlug/projects/$projectSlug/settings'
+      preLoaderRoute: typeof AppWorkspacesWorkspaceSlugProjectsProjectSlugSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/og/feedback/$workspaceSlug/$projectSlug/$number': {
+      id: '/api/og/feedback/$workspaceSlug/$projectSlug/$number'
+      path: '/api/og/feedback/$workspaceSlug/$projectSlug/$number'
+      fullPath: '/api/og/feedback/$workspaceSlug/$projectSlug/$number'
+      preLoaderRoute: typeof ApiOgFeedbackWorkspaceSlugProjectSlugNumberRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }

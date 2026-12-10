@@ -30,7 +30,7 @@ export type OgCardTarget = z.infer<typeof ogCardTargetSchema>;
  * caching). Public: share cards describe public pages only.
  */
 export const getOgCardVersion = createServerFn({ method: "POST" })
-  .inputValidator((data) => ogCardTargetSchema.parse(data))
+  .validator((data) => ogCardTargetSchema.parse(data))
   .handler(async ({ data }) => {
     const input =
       data[0] === "project"
