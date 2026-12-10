@@ -16,7 +16,10 @@ RUN bun run build
 # Bun doesn't properly resolve externalized Nitro packages (srvx, react-dom/server)
 # Error: Cannot find package 'srvx' from '/app/.output/server/chunks/virtual/entry.mjs'
 # Error: Cannot find module 'react-dom/server'
-FROM node:22-alpine AS runner
+# Runtime must share the builder's libc (glibc): native deps such as sharp only
+# install the binary for the build platform, so a musl (Alpine) runtime cannot
+# load them and every request fails
+FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
