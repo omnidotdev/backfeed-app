@@ -51,7 +51,7 @@
   },
   "linter": {
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": {
         // NB: turned off to use `role` attribute to extend conditions such as `groupHover`
         "useSemanticElements": "off"

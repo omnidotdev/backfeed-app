@@ -114,7 +114,7 @@ export function getIdpLogoutUrl(
  * which accounts that URL signs out of (see `getIdpLogoutUrl`)
  */
 export const signOutLocal = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     (data?: { accounts?: unknown }): Pick<IdpLogoutConfig, "accounts"> => ({
       accounts:
         data?.accounts === "current" || data?.accounts === "all"

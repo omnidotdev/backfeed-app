@@ -50,4 +50,4 @@ const TabsContent = ({
   />
 );
 
-export { TabsRoot, TabsList, TabsTrigger, TabsContent };
+export { TabsContent, TabsList, TabsRoot, TabsTrigger };

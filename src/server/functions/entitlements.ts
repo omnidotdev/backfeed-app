@@ -57,7 +57,7 @@ const checkLimitSchema = z.object({
  * Get all entitlements for an entity.
  */
 export const getEntitlements = createServerFn({ method: "POST" })
-  .inputValidator((data) => entitySchema.parse(data))
+  .validator((data) => entitySchema.parse(data))
   .middleware([authMiddleware])
   .handler(async ({ data, context }): Promise<EntitlementsResponse | null> => {
     return billing.getEntitlements(
@@ -73,7 +73,7 @@ export const getEntitlements = createServerFn({ method: "POST" })
  * Returns the entitlement value if found, null otherwise.
  */
 export const checkEntitlement = createServerFn({ method: "POST" })
-  .inputValidator((data) => checkEntitlementSchema.parse(data))
+  .validator((data) => checkEntitlementSchema.parse(data))
   .middleware([authMiddleware])
   .handler(async ({ data, context }): Promise<EntitlementValue> => {
     return billing.checkEntitlement(
@@ -90,7 +90,7 @@ export const checkEntitlement = createServerFn({ method: "POST" })
  * Falls back to hardcoded constants if Aether is unreachable.
  */
 export const checkLimit = createServerFn({ method: "POST" })
-  .inputValidator((data) => checkLimitSchema.parse(data))
+  .validator((data) => checkLimitSchema.parse(data))
   .middleware([authMiddleware])
   .handler(
     async ({
