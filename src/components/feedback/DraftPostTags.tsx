@@ -1,10 +1,10 @@
+import { Button } from "@omnidotdev/thornberry/button";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { LuX } from "react-icons/lu";
 
 import TagBadge from "@/components/feedback/TagBadge";
 import TagCombobox from "@/components/feedback/TagCombobox";
-import { Button } from "@/components/ui/button";
 import {
   createTag,
   pickTagColor,

@@ -1,3 +1,4 @@
+import { Button } from "@omnidotdev/thornberry/button";
 import {
   SheetBackdrop,
   SheetContent,
@@ -10,7 +11,6 @@ import { LuMenu } from "react-icons/lu";
 import { useIsClient } from "usehooks-ts";
 
 import ProfileNavigation from "@/components/profile/ProfileNavigation";
-import { Button } from "@/components/ui/button";
 
 import type { PropsWithChildren } from "react";
 

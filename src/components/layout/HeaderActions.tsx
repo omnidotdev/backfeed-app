@@ -1,3 +1,4 @@
+import { Button } from "@omnidotdev/thornberry/button";
 import {
   SheetBackdrop,
   SheetCloseTrigger,
@@ -19,7 +20,6 @@ import NotificationBell from "@/components/layout/NotificationBell";
 import SidebarNavigation from "@/components/layout/SidebarNavigation";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import WorkspaceSwitcher from "@/components/layout/WorkspaceSwitcher";
-import { Button } from "@/components/ui/button";
 import signIn from "@/lib/auth/signIn";
 import app from "@/lib/config/app.config";
 import useViewportSize from "@/lib/hooks/useViewportSize";

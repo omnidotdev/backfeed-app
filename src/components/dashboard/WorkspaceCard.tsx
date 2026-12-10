@@ -3,10 +3,10 @@ import {
   AvatarImage,
   AvatarRoot,
 } from "@omnidotdev/thornberry/avatar";
+import { Skeleton } from "@omnidotdev/thornberry/skeleton";
 import { HiOutlineFolder } from "react-icons/hi2";
 import { LuBuilding2, LuChevronRight, LuUser } from "react-icons/lu";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import cn from "@/lib/utils";
 
 import type { ComponentProps } from "react";

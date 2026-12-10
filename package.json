@@ -43,7 +43,6 @@
     "@tanstack/react-router-ssr-query": "^1.167.0",
     "@tanstack/react-start": "1.170.1",
     "better-auth": "1.7.29",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "colorjs.io": "^0.7.0",

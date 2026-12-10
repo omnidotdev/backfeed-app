@@ -7,7 +7,13 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!!**/generated", "!!public", "!!src/routeTree.gen.ts"]
+    "includes": [
+      "**",
+      "!!**/generated",
+      "!!public",
+      "!!src/routeTree.gen.ts",
+      "!!.changeset"
+    ]
   },
   "assist": {
     "actions": {

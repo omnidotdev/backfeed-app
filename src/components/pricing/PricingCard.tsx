@@ -1,5 +1,7 @@
 import { workspacesUrl } from "@omnidotdev/providers/react";
 import { Badge } from "@omnidotdev/thornberry/badge";
+import { Button } from "@omnidotdev/thornberry/button";
+import { Card } from "@omnidotdev/thornberry/card";
 import {
   WorkspaceMenu,
   toWorkspaceOption,
@@ -14,8 +16,6 @@ import { HiLockOpen, HiSparkles } from "react-icons/hi2";
 import { LuCheck, LuClockAlert, LuPlus } from "react-icons/lu";
 import { match } from "ts-pattern";
 
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import signIn from "@/lib/auth/signIn";
 import { upgradePlanUrl } from "@/lib/billing/hubLinks";
 import app from "@/lib/config/app.config";

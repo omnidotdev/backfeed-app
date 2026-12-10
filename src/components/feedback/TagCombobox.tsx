@@ -3,10 +3,9 @@ import {
   createListCollection,
 } from "@ark-ui/react/combobox";
 import { Portal } from "@ark-ui/react/portal";
+import { Button } from "@omnidotdev/thornberry/button";
 import { useMemo, useState } from "react";
 import { LuCheck, LuPlus } from "react-icons/lu";
-
-import { Button } from "@/components/ui/button";
 
 import type { ComponentProps } from "react";
 import type { Tag } from "@/lib/options/tags";
