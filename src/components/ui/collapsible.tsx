@@ -23,4 +23,4 @@ const CollapsibleContent = ({
   />
 );
 
-export { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent };
+export { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger };

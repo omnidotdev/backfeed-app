@@ -3,23 +3,33 @@ import { z } from "zod";
 
 import MAX_NUMBER_OF_PROJECTS from "@/lib/constants/numberOfProjects.constant";
 import billing from "@/lib/providers/billing";
+import parseEntitlementLimit from "@/lib/util/parseEntitlementLimit";
 import { authMiddleware } from "@/server/middleware";
 
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 /** Feature keys for Backfeed entitlements */
 export const FeatureKey = {
   MaxProjects: "max_projects",
-  MaxUniqueUsers: "max_unique_users",
+  // catalog SSOT key; previously "max_unique_users", which never resolved, so
+  // the form fell back to a stale cap and hid after 15 unique submitters
+  MaxFeedbackUsers: "max_feedback_users",
   // must match the catalog SSOT key (omni-api planConfigs) and the backfeed-api
   // entitlement check; previously "max_comments", which never resolved
   MaxComments: "max_comments_per_post",
 } as const;
 
-/** FALLBACK ONLY -- source of truth is Omni API plan_feature */
+/**
+ * FALLBACK ONLY -- source of truth is Omni API plan_feature. Each value mirrors
+ * the catalog free tier (omni-api planConfigs, backfeed block)
+ */
 const FALLBACK_LIMITS: Record<string, number> = {
   [FeatureKey.MaxProjects]: MAX_NUMBER_OF_PROJECTS,
-  [FeatureKey.MaxUniqueUsers]: 15,
+  // feedback is unlimited on every tier (-1)
+  [FeatureKey.MaxFeedbackUsers]: -1,
   // catalog free tier = 50; paid tiers are unlimited (-1) via entitlements
   [FeatureKey.MaxComments]: 50,
 };
@@ -47,7 +57,7 @@ const checkLimitSchema = z.object({
  * Get all entitlements for an entity.
  */
 export const getEntitlements = createServerFn({ method: "POST" })
-  .inputValidator((data) => entitySchema.parse(data))
+  .validator((data) => entitySchema.parse(data))
   .middleware([authMiddleware])
   .handler(async ({ data, context }): Promise<EntitlementsResponse | null> => {
     return billing.getEntitlements(
@@ -63,9 +73,9 @@ export const getEntitlements = createServerFn({ method: "POST" })
  * Returns the entitlement value if found, null otherwise.
  */
 export const checkEntitlement = createServerFn({ method: "POST" })
-  .inputValidator((data) => checkEntitlementSchema.parse(data))
+  .validator((data) => checkEntitlementSchema.parse(data))
   .middleware([authMiddleware])
-  .handler(async ({ data, context }): Promise<string | null> => {
+  .handler(async ({ data, context }): Promise<EntitlementValue> => {
     return billing.checkEntitlement(
       data.entityType,
       data.entityId,
@@ -80,7 +90,7 @@ export const checkEntitlement = createServerFn({ method: "POST" })
  * Falls back to hardcoded constants if Aether is unreachable.
  */
 export const checkLimit = createServerFn({ method: "POST" })
-  .inputValidator((data) => checkLimitSchema.parse(data))
+  .validator((data) => checkLimitSchema.parse(data))
   .middleware([authMiddleware])
   .handler(
     async ({
@@ -98,7 +108,10 @@ export const checkLimit = createServerFn({ method: "POST" })
           featureKey,
         );
 
-        limit = value ? Number(value) : (FALLBACK_LIMITS[featureKey] ?? 0);
+        // an explicit numeric 0 is a real cap, so only absent or unparseable
+        // values fall back
+        limit =
+          parseEntitlementLimit(value) ?? FALLBACK_LIMITS[featureKey] ?? 0;
       } catch {
         // FALLBACK ONLY -- use hardcoded limit when Aether is unreachable
         limit = FALLBACK_LIMITS[featureKey] ?? 0;

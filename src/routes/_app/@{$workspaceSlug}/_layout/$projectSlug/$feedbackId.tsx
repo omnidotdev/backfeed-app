@@ -10,6 +10,8 @@ import StatusTimeline from "@/components/feedback/StatusTimeline";
 import StatusUpdateComposer from "@/components/feedback/StatusUpdateComposer";
 import Page from "@/components/layout/Page";
 import { BASE_URL } from "@/lib/config/env.config";
+import loadOgVersion from "@/lib/og/loadOgVersion";
+import ogImageUrl from "@/lib/og/ogImageUrl";
 import {
   freeTierCommentsOptions,
   infiniteCommentsOptions,
@@ -24,6 +26,7 @@ import { buildFeedbackKey, parseFeedbackParam } from "@/lib/util/feedbackUrl";
 import stripHtml from "@/lib/util/stripHtml";
 
 import type { FeedbackFragment } from "@/generated/graphql";
+import type { OgCardTarget } from "@/server/functions/og";
 
 export const Route = createFileRoute(
   "/_app/@{$workspaceSlug}/_layout/$projectSlug/$feedbackId",
@@ -100,8 +103,14 @@ export const Route = createFileRoute(
     }
 
     const feedbackId = feedback.rowId;
+    const ogTarget: OgCardTarget = [
+      "feedback",
+      workspaceSlug,
+      projectSlug,
+      String(feedback.number),
+    ];
 
-    await Promise.all([
+    const [, , ogVersion] = await Promise.all([
       queryClient.ensureInfiniteQueryData({
         ...infiniteCommentsOptions({ feedbackId }),
         revalidateIfStale: true,
@@ -114,6 +123,7 @@ export const Route = createFileRoute(
         }),
         revalidateIfStale: true,
       }),
+      loadOgVersion(ogTarget),
     ]);
 
     return {
@@ -121,7 +131,7 @@ export const Route = createFileRoute(
       feedbackId,
       feedbackTitle: feedback.title,
       feedbackDescription: stripHtml(feedback.description) || undefined,
-      ogImageUrl: `${BASE_URL}/api/og/feedback/${workspaceSlug}/${projectSlug}/${feedback.number}`,
+      ogImageUrl: ogImageUrl(ogTarget, ogVersion),
     };
   },
   head: ({ loaderData, params }) => {

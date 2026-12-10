@@ -92,12 +92,12 @@ const DialogDescription = ({
 );
 
 export {
-  DialogRoot,
-  DialogTrigger,
   DialogBackdrop,
-  DialogPositioner,
-  DialogContent,
   DialogCloseTrigger,
-  DialogTitle,
+  DialogContent,
   DialogDescription,
+  DialogPositioner,
+  DialogRoot,
+  DialogTitle,
+  DialogTrigger,
 };

@@ -17,9 +17,10 @@ const getTierFromEntitlements = (
     (e) => e.featureKey === "tier",
   )?.value;
 
-  if (!raw) return null;
+  // the tier is the one string-valued entitlement; anything else is not a tier
+  if (typeof raw !== "string" || !raw) return null;
 
-  const stripped = String(raw).replace(/^"|"$/g, "");
+  const stripped = raw.replace(/^"|"$/g, "");
 
   return capitalizeFirstLetter(stripped) ?? null;
 };

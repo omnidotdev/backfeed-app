@@ -252,8 +252,8 @@ const BoardColumnEmpty = ({ className, ...rest }: ComponentProps<"p">) => (
 export {
   Board,
   BoardColumn,
-  BoardColumnHeader,
   BoardColumnBody,
   BoardColumnEmpty,
+  BoardColumnHeader,
   useInertialScroll,
 };

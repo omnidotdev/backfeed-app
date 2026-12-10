@@ -1,4 +1,5 @@
 import { useSessionRefresh } from "@omnidotdev/providers/react";
+import { AppUpdateNotice } from "@omnidotdev/thornberry/app-update";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import {
@@ -27,7 +28,6 @@ import { fetchSession } from "@/server/functions/auth";
 import { getTheme } from "@/server/functions/theme";
 
 import type { QueryClient } from "@tanstack/react-query";
-import type { Session } from "better-auth/types";
 import type { ReactNode } from "react";
 
 interface ExtendedUser {
@@ -42,7 +42,8 @@ interface ExtendedUser {
 
 import type { OrganizationClaim } from "@/lib/auth/getAuth";
 
-interface ExtendedSession extends Omit<Session, "user"> {
+/** The browser-safe session shape returned by `fetchSession` */
+interface ExtendedSession {
   user: ExtendedUser;
   accessToken?: string;
   organizations?: OrganizationClaim[];
@@ -57,9 +58,9 @@ export const Route = createRootRouteWithContext<{
   authDegraded: boolean;
 }>()({
   beforeLoad: async () => {
-    const { session, authDegraded } = await fetchSession();
+    const { session, authDegraded, authBaseUrl } = await fetchSession();
 
-    return { session, authDegraded };
+    return { session, authDegraded, authBaseUrl };
   },
   loader: () => getTheme(),
   head: () => ({
@@ -80,26 +81,21 @@ export const Route = createRootRouteWithContext<{
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "canonical", href: app.productionUrl },
+      // Icons come from the synced catalog brand kit (`bun brand:sync`)
       {
         rel: "icon",
-        href: "/favicon.ico",
+        type: "image/svg+xml",
+        href: "/brand/mark.svg",
       },
+      // .ico fallback for surfaces that don't read SVG favicons (link previews, iMessage)
       {
         rel: "icon",
-        type: "image/png",
-        sizes: "32x32",
-        href: "/favicon-32x32.png",
-      },
-      {
-        rel: "icon",
-        type: "image/png",
-        sizes: "16x16",
-        href: "/favicon-16x16.png",
+        href: "/brand/favicon.ico",
+        sizes: "any",
       },
       {
         rel: "apple-touch-icon",
-        sizes: "180x180",
-        href: "/apple-touch-icon.png",
+        href: "/brand/apple-touch-icon.png",
       },
     ],
     scripts: [
@@ -152,7 +148,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             <Header />
           </div>
 
-          <div className="relative flex h-dvh w-full flex-col">
+          {/* at least the viewport tall, never capped to it: a capped shell
+              collapses the page's scroll height while an overlay locks the
+              page, which jumps it back to the top */}
+          <div className="relative flex min-h-dvh w-full flex-col">
             <main className="mt-[var(--sizes-header)] w-full flex-1">
               {children}
             </main>
@@ -166,6 +165,11 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
               position="bottom-right"
               richColors
               closeButton
+            />
+            {/* Pick up a new deploy in a tab left open across it */}
+            <AppUpdateNotice
+              product="Backfeed"
+              build={import.meta.env.VITE_BUILD_ID}
             />
           </div>
         </ThemeProvider>

@@ -22,11 +22,14 @@ const LogoLink = ({ width, className, ...rest }: Props) => {
         className={className}
         name={app.name}
         logo={
+          // Synced catalog mark (`bun brand:sync`). The kit's square canvas
+          // pads the wide mark, so crop it to the mark's 2:1 box
           <img
-            src="/img/logo.png"
+            src="/brand/mark.svg"
             alt={`${app.name} logo`}
             width={width}
             height={width / 2}
+            className="object-cover"
           />
         }
         {...rest}
