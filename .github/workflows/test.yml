@@ -47,6 +47,8 @@ jobs:
         run: bun install
       - name: Install Playwright
         run: bunx playwright install --with-deps
+      - name: Install mkcert
+        run: sudo apt-get install -y mkcert
       - name: Load test environment variables
         uses: falti/dotenv-action@v1.1.5
         with:
@@ -56,6 +58,7 @@ jobs:
         # run: bun test:e2e --shard ${{ matrix.shard }}
         run: bun test:e2e
         env:
+          MKCERT_PATH: /usr/bin/mkcert
           TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
           AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
