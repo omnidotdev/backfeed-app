@@ -119,11 +119,11 @@
 
   /* Autofill handling - Light mode */
   :is(input, textarea, select):-webkit-autofill:is(
-      :hover,
-      :focus,
-      :active,
-      :not(:hover):not(:focus):not(:active)
-    ) {
+    :hover,
+    :focus,
+    :active,
+    :not(:hover):not(:focus):not(:active)
+  ) {
     -webkit-box-shadow: 0 0 0px 1000px white inset;
     box-shadow: 0 0 0px 1000px white inset;
     -webkit-text-fill-color: var(--colors-foreground-default);
@@ -134,12 +134,12 @@
 
   /* Autofill handling - Dark mode */
   .dark
-  :is(input, textarea, select):-webkit-autofill:is(
-    :hover,
-    :focus,
-    :active,
-    :not(:hover):not(:focus):not(:active)
-  ) {
+    :is(input, textarea, select):-webkit-autofill:is(
+      :hover,
+      :focus,
+      :active,
+      :not(:hover):not(:focus):not(:active)
+    ) {
     -webkit-box-shadow: 0 0 0px 1000px var(--colors-neutral-950) inset;
     box-shadow: 0 0 0px 1000px var(--colors-neutral-950) inset;
     -webkit-text-fill-color: var(--colors-foreground-default);

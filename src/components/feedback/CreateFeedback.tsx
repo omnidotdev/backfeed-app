@@ -9,8 +9,10 @@ import { z } from "zod";
 
 import CharacterLimit from "@/components/core/CharacterLimit";
 import AttachmentUploader from "@/components/feedback/AttachmentUploader";
+import DraftPostTags from "@/components/feedback/DraftPostTags";
 import EditorHints from "@/components/feedback/EditorHints";
 import PossibleDuplicates from "@/components/feedback/PossibleDuplicates";
+import StatusPills from "@/components/feedback/StatusPills";
 import {
   DialogBackdrop,
   DialogCloseTrigger,
@@ -37,7 +39,9 @@ import {
   projectStatusesOptions,
   statusBreakdownOptions,
 } from "@/lib/options/projects";
+import { createPostTag, projectTagsQueryKey } from "@/lib/options/tags";
 import useDialogStore, { DialogType } from "@/lib/store/useDialogStore";
+import resolveDefaultStatus from "@/lib/util/defaultStatus";
 import toaster from "@/lib/util/toaster";
 
 import type { EditorApi } from "@omnidotdev/thornberry/rich-text-editor";
@@ -68,7 +72,7 @@ const createFeedbackSchema = z.object({
  * Create feedback form.
  */
 const CreateFeedback = () => {
-  const { session, queryClient, organizationId } =
+  const { session, queryClient, organizationId, hasAdminPrivileges } =
     projectRoute.useRouteContext();
   const { workspaceSlug, projectSlug } = projectRoute.useParams();
   const navigate = useNavigate();
@@ -128,16 +132,32 @@ const CreateFeedback = () => {
     participants: projectParticipants,
   });
 
-  const { data: defaultStatusTemplateId } = useQuery({
+  const { data: statusData } = useQuery({
     ...projectStatusesOptions({ organizationId: organizationId! }),
     enabled: !!organizationId,
-    select: (data) => {
-      const nodes = data?.statusTemplates?.nodes ?? [];
-      const openTemplate = nodes.find((t) => t?.name === "open");
-
-      return openTemplate?.rowId ?? nodes[0]?.rowId;
-    },
+    select: (data) => ({
+      statuses: (data?.statusTemplates?.nodes ?? [])
+        .filter((status) => status != null)
+        .map((status) => ({
+          rowId: status.rowId,
+          displayName: status.displayName,
+          color: status.color,
+        })),
+      defaultStatusId: resolveDefaultStatus(data, projectId)?.rowId,
+    }),
   });
+
+  const defaultStatusTemplateId = statusData?.defaultStatusId;
+
+  // admins can file a post straight into any status (e.g. "Planned"); everyone
+  // else starts in the project's default status, which the API enforces
+  const canSetStatus = !!hasAdminPrivileges && !!statusData?.statuses.length;
+  const [selectedStatusId, setSelectedStatusId] = useState<string>();
+  const statusTemplateId =
+    (canSetStatus && selectedStatusId) || defaultStatusTemplateId;
+
+  // tags chosen before the post exists, assigned right after it is created
+  const [tagIds, setTagIds] = useState<string[]>([]);
 
   const { mutateAsync: createFeedback, isPending } =
     useCreateFeedbackMutation();
@@ -201,9 +221,7 @@ const CreateFeedback = () => {
             post: {
               // status is optional; a project without configured status
               // templates still accepts posts (they start without a status)
-              ...(defaultStatusTemplateId && {
-                statusTemplateId: defaultStatusTemplateId,
-              }),
+              ...(statusTemplateId && { statusTemplateId }),
               projectId,
               userId,
               title: value.title.trim(),
@@ -211,8 +229,22 @@ const CreateFeedback = () => {
             },
           },
         }).then(async (data) => {
-          // Link any uploaded attachments to the newly created post
           const postId = data?.createPost?.post?.rowId;
+
+          // assign the chosen tags. the post already exists, so a failed tag
+          // is reported on its own rather than failing the whole submit
+          if (postId && tagIds.length) {
+            const results = await Promise.allSettled(
+              tagIds.map((tagId) => createPostTag({ postId, tagId })),
+            );
+            if (results.some((result) => result.status === "rejected"))
+              toaster.error({
+                title: "Some tags could not be added",
+                description: "Add them from the post instead.",
+              });
+          }
+
+          // Link any uploaded attachments to the newly created post
           if (postId && attachments.length) {
             await Promise.all(
               attachments.map((attachment) =>
@@ -242,11 +274,7 @@ const CreateFeedback = () => {
             );
           }
 
-          reset();
-          descriptionEditorApi.current?.clearContent();
-          setDescriptionLength(0);
-          setAttachments([]);
-          setUploaderKey((key) => key + 1);
+          resetComposer();
           setIsOpen(false);
 
           const invalidations: Promise<void>[] = [
@@ -265,6 +293,9 @@ const CreateFeedback = () => {
             invalidations.push(
               queryClient.invalidateQueries({
                 queryKey: statusBreakdownOptions({ projectId }).queryKey,
+              }),
+              queryClient.invalidateQueries({
+                queryKey: projectTagsQueryKey(projectId),
               }),
               queryClient.invalidateQueries({
                 queryKey: projectMetricsOptions({ projectId }).queryKey,
@@ -324,6 +355,17 @@ const CreateFeedback = () => {
     },
   });
 
+  /** Clear every field, including the uncontrolled editor and uploads. */
+  const resetComposer = () => {
+    reset();
+    descriptionEditorApi.current?.clearContent();
+    setDescriptionLength(0);
+    setAttachments([]);
+    setUploaderKey((key) => key + 1);
+    setSelectedStatusId(undefined);
+    setTagIds([]);
+  };
+
   const titleValue = useStore(store, (store) => store.values.title);
   // editor is uncontrolled, so track the plain-text length for the limit and
   // hold a handle to clear it on reset/submit
@@ -373,11 +415,7 @@ const CreateFeedback = () => {
     <DialogRoot
       open={isOpen}
       onOpenChange={({ open }) => {
-        reset();
-        descriptionEditorApi.current?.clearContent();
-        setDescriptionLength(0);
-        setAttachments([]);
-        setUploaderKey((key) => key + 1);
+        resetComposer();
         setIsOpen(open);
       }}
     >
@@ -433,6 +471,37 @@ const CreateFeedback = () => {
                 </div>
               )}
             </AppField>
+
+            {canSetStatus && (
+              <div className="flex flex-col gap-1.5">
+                <Label className="flex items-center gap-2">
+                  Status
+                  <span className="rounded bg-muted px-1.5 py-0.5 font-normal text-[10px] text-muted-foreground uppercase tracking-wide">
+                    Admin
+                  </span>
+                </Label>
+                <StatusPills
+                  statuses={statusData?.statuses ?? []}
+                  value={statusTemplateId}
+                  onValueChange={setSelectedStatusId}
+                  disabled={composerDisabled}
+                />
+              </div>
+            )}
+
+            {/* tags are assigned once the post exists, which needs a session */}
+            {isSignedIn && projectId && (
+              <div className="flex flex-col gap-1.5">
+                <Label>{app.projectPage.projectFeedback.tags.label}</Label>
+                <DraftPostTags
+                  projectId={projectId}
+                  value={tagIds}
+                  onValueChange={setTagIds}
+                  canCreate={hasAdminPrivileges}
+                  disabled={composerDisabled}
+                />
+              </div>
+            )}
 
             <AttachmentUploader
               key={uploaderKey}

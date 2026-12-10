@@ -1,3 +1,4 @@
+import { appBuildId } from "@omnidotdev/thornberry/app-update-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { nitroV2Plugin } from "@tanstack/nitro-v2-vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -15,9 +16,21 @@ const viteConfig = defineConfig(({ command }) => ({
     strictPort: true,
     host: "0.0.0.0",
   },
+  ssr: {
+    // TanStack Start's server code needs cookie-es 3 (installed nested), but
+    // a bare import left in the SSR output is resolved by Nitro from the app
+    // root, where nitropack keeps cookie-es 2. Bundling it here resolves each
+    // import from its own package
+    noExternal: ["cookie-es"],
+  },
   plugins: [
+    // Build id an open tab compares with the deployed one (AppUpdateNotice)
+    appBuildId(),
     // NB: command is `serve` in development, `build` in production
-    command === "serve" && mkcert(),
+    // MKCERT_PATH points at an installed mkcert; otherwise the plugin downloads
+    // one, which asks the GitHub API unauthenticated and gets rate limited in CI
+    command === "serve" &&
+      mkcert({ mkcertPath: process.env.MKCERT_PATH || undefined }),
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart(),

@@ -23,7 +23,7 @@ const getOrganizationBySlugSchema = z.object({
  * Used when JWT claims are stale and don't include a newly created org
  */
 export const getOrganizationBySlug = createServerFn({ method: "POST" })
-  .inputValidator((data) => getOrganizationBySlugSchema.parse(data))
+  .validator((data) => getOrganizationBySlugSchema.parse(data))
   .middleware([authMiddleware])
   .handler(async ({ data, context }) => {
     const accessToken = context.session.accessToken;
@@ -40,7 +40,7 @@ export const getOrganizationBySlug = createServerFn({ method: "POST" })
  * Used for public board access when no JWT is available
  */
 export const fetchOrganizationBySlug = createServerFn({ method: "POST" })
-  .inputValidator((data) => getOrganizationBySlugSchema.parse(data))
+  .validator((data) => getOrganizationBySlugSchema.parse(data))
   .handler(async ({ data }) => {
     try {
       return await gatekeeperOrg.fetchOrganizationBySlug(data.slug);
@@ -66,7 +66,7 @@ const listOrganizationMembersSchema = z.object({
  * not resolve the current hashed access tokens.)
  */
 export const listOrganizationMembers = createServerFn({ method: "POST" })
-  .inputValidator((data) => listOrganizationMembersSchema.parse(data))
+  .validator((data) => listOrganizationMembersSchema.parse(data))
   .middleware([authMiddleware])
   .handler(async ({ data, context }) => {
     const isMember = context.session.organizations?.some(
@@ -99,7 +99,7 @@ export const listOrganizationMembers = createServerFn({ method: "POST" })
  * the existing unauthenticated `fetchOrganizationBySlug` public-board read.
  */
 export const fetchOrganizationMemberRoles = createServerFn({ method: "POST" })
-  .inputValidator((data) => listOrganizationMembersSchema.parse(data))
+  .validator((data) => listOrganizationMembersSchema.parse(data))
   .handler(async ({ data }): Promise<{ data: MemberRole[] }> => {
     if (!ORG_SYNC_SERVICE_TOKEN) {
       console.warn(

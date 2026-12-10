@@ -1,6 +1,10 @@
 import { workspacesUrl } from "@omnidotdev/providers/react";
-import { WorkspaceSwitcher as SharedWorkspaceSwitcher } from "@omnidotdev/thornberry/workspace-switcher";
+import {
+  WorkspaceSwitcher as SharedWorkspaceSwitcher,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 
+import useHubLoginHint from "@/lib/auth/useHubLoginHint";
 import { ACCOUNT_URL } from "@/lib/config/env.config";
 import { useWorkspace } from "@/providers/WorkspaceProvider";
 
@@ -14,6 +18,7 @@ import { useWorkspace } from "@/providers/WorkspaceProvider";
  */
 const WorkspaceSwitcher = () => {
   const workspaceContext = useWorkspace();
+  const loginHint = useHubLoginHint();
 
   if (!workspaceContext) return null;
 
@@ -29,16 +34,11 @@ const WorkspaceSwitcher = () => {
 
   return (
     <SharedWorkspaceSwitcher
-      workspaces={workspaces.map((workspace) => ({
-        id: workspace.id,
-        name: workspace.name,
-        slug: workspace.slug,
-        logo: workspace.logo,
-      }))}
+      workspaces={workspaces.map((workspace) => toWorkspaceOption(workspace))}
       currentWorkspaceId={currentWorkspace.id}
       onSelect={handleSelect}
       {...(ACCOUNT_URL && {
-        manageUrl: workspacesUrl(ACCOUNT_URL),
+        manageUrl: workspacesUrl(ACCOUNT_URL, { loginHint }),
       })}
     />
   );

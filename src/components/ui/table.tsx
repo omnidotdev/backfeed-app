@@ -70,10 +70,10 @@ const TableCell = ({ className, ...rest }: ComponentProps<"td">) => (
 
 export {
   Table,
-  TableHeader,
-  TableHead,
   TableBody,
-  TableRow,
   TableCell,
+  TableHead,
+  TableHeader,
   type TableProps,
+  TableRow,
 };
