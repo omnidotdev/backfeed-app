@@ -20,7 +20,10 @@ const viteConfig = defineConfig(({ command }) => ({
     // Build id an open tab compares with the deployed one (AppUpdateNotice)
     appBuildId(),
     // NB: command is `serve` in development, `build` in production
-    command === "serve" && mkcert(),
+    // MKCERT_PATH points at an installed mkcert; otherwise the plugin downloads
+    // one, which asks the GitHub API unauthenticated and gets rate limited in CI
+    command === "serve" &&
+      mkcert({ mkcertPath: process.env.MKCERT_PATH || undefined }),
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart(),
