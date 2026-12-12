@@ -59,10 +59,17 @@ const loadSession = async (forceRefreshOrgs = false) => {
   // without a fresh token and userinfo org hydration was skipped, leaving
   // organizations empty. This is distinct from a genuinely workspace-less user
   // (who has a valid access token), and the workspaces page uses it to prompt a
-  // re-login instead of the silent "Create a workspace to get started" state
+  // re-login instead of the silent "Create a workspace to get started" state.
+  // A sign-in Omni ended (the identity provider refused the token, e.g. after
+  // signing out elsewhere) comes back without a token too. `authStatus` tells
+  // the two apart for the browser, which restores the sign-in once
+  // (useIdentitySync), and `idpSessionHash` lets it notice the Omni session
+  // was replaced by the same account
   return {
     session: toClientSession(session),
     authDegraded: isSessionDegraded(session),
+    authStatus: session?.authStatus,
+    idpSessionHash: session?.idpSessionHash,
     // Identity provider base URL, so the browser can check its Omni session
     // (read at runtime rather than baked into the client bundle)
     authBaseUrl: AUTH_BASE_URL as string | undefined,

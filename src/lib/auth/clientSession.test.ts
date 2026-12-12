@@ -6,6 +6,7 @@ import type { GetAuthSession } from "@omnidotdev/providers/auth";
 
 const rawSession: GetAuthSession = {
   accessToken: "at_live",
+  authStatus: "active",
   organizations: [],
   user: {
     id: "user-1",
