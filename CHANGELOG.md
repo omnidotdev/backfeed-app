@@ -1,5 +1,11 @@
 # @omnidotdev/backfeed-app
 
+## 0.2.3
+
+### Patch Changes
+
+- [#298](https://github.com/omnidotdev/backfeed-app/pull/298) [`c2b7e1d`](https://github.com/omnidotdev/backfeed-app/commit/c2b7e1d9d781623b2106014d5196373656850030) Thanks [@coopbri](https://github.com/coopbri)! - Signing out of Omni and back in somewhere else no longer leaves Backfeed showing your workspaces as empty. Backfeed notices its sign-in ended and signs you back in on its own (with no prompt while your Omni sign-in is active), returning you to the same page. With several Backfeed tabs open, one tab signs in and the others reload once it is done, so sign-in no longer fails when tabs race. If signing back in on its own does not work, the page offers a "Sign in again" button instead.
+
 ## 0.2.2
 
 ### Patch Changes
