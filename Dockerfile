@@ -19,7 +19,7 @@ RUN bun run build
 # Runtime must share the builder's libc (glibc): native deps such as sharp only
 # install the binary for the build platform, so a musl (Alpine) runtime cannot
 # load them and every request fails
-FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS runner
+FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
