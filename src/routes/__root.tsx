@@ -58,9 +58,10 @@ export const Route = createRootRouteWithContext<{
   authDegraded: boolean;
 }>()({
   beforeLoad: async () => {
-    const { session, authDegraded, authBaseUrl } = await getSession();
+    const { session, authDegraded, authStatus, idpSessionHash, authBaseUrl } =
+      await getSession();
 
-    return { session, authDegraded, authBaseUrl };
+    return { session, authDegraded, authStatus, idpSessionHash, authBaseUrl };
   },
   loader: () => getTheme(),
   head: () => ({
