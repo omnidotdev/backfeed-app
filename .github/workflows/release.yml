@@ -1,11 +1,13 @@
 name: Release 🏗️
 
-# Changesets-driven release (golden AGENTS.md "Changesets and changelogs"). A
-# push to master opens or updates the "version packages" PR from pending
-# changesets; merging it runs `bun release` (changeset publish), which tags the
-# private package (privatePackages.tag in .changeset/config.json) and creates
-# the GitHub Release with its notes. Nothing is published to a registry. Never
-# release by hand-editing the version or tagging
+# Changesets-driven release (golden AGENTS.md "Changesets and changelogs")
+# through the shared workflow in omnidotdev/.github. A push to master opens or
+# updates the "version packages" PR from pending changesets; merging it runs
+# `bun release` (changeset publish), which tags the private package
+# (privatePackages.tag in .changeset/config.json) and creates the GitHub Release
+# with its notes. Nothing is published to a registry. The PR is pushed with an
+# Omni Release App token, so its checks run. Never release by hand-editing the
+# version or tagging
 on:
   push:
     branches: [master]
@@ -18,18 +20,5 @@ permissions:
 
 jobs:
   release:
-    name: Handle release 🦋
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Create release PR or tag release
-        uses: changesets/action@v2
-        with:
-          publish-script: bun release
-          pr-title: "feature(release): version packages"
-          commit-message: "ci(changesets): version packages"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    uses: omnidotdev/.github/.github/workflows/release.yml@master
+    secrets: inherit
