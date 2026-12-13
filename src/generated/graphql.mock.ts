@@ -1038,28 +1038,6 @@ export const mockUserQuery = (resolver: GraphQLResponseResolver<Types.UserQuery,
  * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
  * @see https://mswjs.io/docs/basics/response-resolver
  * @example
- * mockUserByEmailQuery(
- *   ({ query, variables }) => {
- *     const { email } = variables;
- *     return HttpResponse.json({
- *       data: { userByEmail }
- *     })
- *   },
- *   requestOptions
- * )
- */
-export const mockUserByEmailQuery = (resolver: GraphQLResponseResolver<Types.UserByEmailQuery, Types.UserByEmailQueryVariables>, options?: RequestHandlerOptions) =>
-  graphql.query<Types.UserByEmailQuery, Types.UserByEmailQueryVariables>(
-    'userByEmail',
-    resolver,
-    options
-  )
-
-/**
- * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
- * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
- * @see https://mswjs.io/docs/basics/response-resolver
- * @example
  * mockWorkspaceQuery(
  *   ({ query, variables }) => {
  *     const { organizationId } = variables;
