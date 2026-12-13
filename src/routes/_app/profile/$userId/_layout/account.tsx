@@ -47,7 +47,7 @@ function UserAccountPage() {
       },
       {
         id: app.profileAccountPage.fields.email.label,
-        value: user?.email,
+        value: user?.email ?? undefined,
         type: "password",
       },
     ],

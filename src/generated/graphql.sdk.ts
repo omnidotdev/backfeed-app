@@ -450,11 +450,8 @@ export type AttachmentPatch = {
   kind?: InputMaybe<Scalars['String']['input']>;
   lqip?: InputMaybe<Scalars['String']['input']>;
   mimeType?: InputMaybe<Scalars['String']['input']>;
-  postId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
-  storageKey?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
   width?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -947,11 +944,8 @@ export enum CommentOrderBy {
 export type CommentPatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   message?: InputMaybe<Scalars['String']['input']>;
-  parentId?: InputMaybe<Scalars['UUID']['input']>;
-  postId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 /** A filter to be used against many `Comment` object types. All fields are combined with a logical ‘and.’ */
@@ -1075,39 +1069,6 @@ export type CreatePostPayload = {
 /** The output of our create `Post` mutation. */
 export type CreatePostPayloadPostEdgeArgs = {
   orderBy?: Array<PostOrderBy>;
-};
-
-/** All input for the create `PostReference` mutation. */
-export type CreatePostReferenceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `PostReference` to be created by this mutation. */
-  postReference: PostReferenceInput;
-};
-
-/** The output of our create `PostReference` mutation. */
-export type CreatePostReferencePayload = {
-  __typename?: 'CreatePostReferencePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `PostReference` that was created by this mutation. */
-  postReference?: Maybe<PostReference>;
-  /** An edge for our `PostReference`. May be used by Relay 1. */
-  postReferenceEdge?: Maybe<PostReferenceEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `PostReference` mutation. */
-export type CreatePostReferencePayloadPostReferenceEdgeArgs = {
-  orderBy?: Array<PostReferenceOrderBy>;
 };
 
 /** All input for the create `PostTag` mutation. */
@@ -1275,39 +1236,6 @@ export type CreateReactionPayloadReactionEdgeArgs = {
   orderBy?: Array<ReactionOrderBy>;
 };
 
-/** All input for the create `SignalCluster` mutation. */
-export type CreateSignalClusterInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `SignalCluster` to be created by this mutation. */
-  signalCluster: SignalClusterInput;
-};
-
-/** The output of our create `SignalCluster` mutation. */
-export type CreateSignalClusterPayload = {
-  __typename?: 'CreateSignalClusterPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `SignalCluster` that was created by this mutation. */
-  signalCluster?: Maybe<SignalCluster>;
-  /** An edge for our `SignalCluster`. May be used by Relay 1. */
-  signalClusterEdge?: Maybe<SignalClusterEdge>;
-};
-
-
-/** The output of our create `SignalCluster` mutation. */
-export type CreateSignalClusterPayloadSignalClusterEdgeArgs = {
-  orderBy?: Array<SignalClusterOrderBy>;
-};
-
 /** All input for the create `StatusTemplate` mutation. */
 export type CreateStatusTemplateInput = {
   /**
@@ -1440,39 +1368,6 @@ export type CreateVotePayloadVoteEdgeArgs = {
   orderBy?: Array<VoteOrderBy>;
 };
 
-/** All input for the create `WardenSyncQueue` mutation. */
-export type CreateWardenSyncQueueInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `WardenSyncQueue` to be created by this mutation. */
-  wardenSyncQueue: WardenSyncQueueInput;
-};
-
-/** The output of our create `WardenSyncQueue` mutation. */
-export type CreateWardenSyncQueuePayload = {
-  __typename?: 'CreateWardenSyncQueuePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `WardenSyncQueue` that was created by this mutation. */
-  wardenSyncQueue?: Maybe<WardenSyncQueue>;
-  /** An edge for our `WardenSyncQueue`. May be used by Relay 1. */
-  wardenSyncQueueEdge?: Maybe<WardenSyncQueueEdge>;
-};
-
-
-/** The output of our create `WardenSyncQueue` mutation. */
-export type CreateWardenSyncQueuePayloadWardenSyncQueueEdgeArgs = {
-  orderBy?: Array<WardenSyncQueueOrderBy>;
-};
-
 /** A filter to be used against Datetime fields. All fields are combined with a logical ‘and.’ */
 export type DatetimeFilter = {
   /** Not equal to the specified value, treating null like an ordinary value. */
@@ -1593,38 +1488,6 @@ export type DeletePostPayload = {
 /** The output of our delete `Post` mutation. */
 export type DeletePostPayloadPostEdgeArgs = {
   orderBy?: Array<PostOrderBy>;
-};
-
-/** All input for the `deletePostReference` mutation. */
-export type DeletePostReferenceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `PostReference` mutation. */
-export type DeletePostReferencePayload = {
-  __typename?: 'DeletePostReferencePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `PostReference` that was deleted by this mutation. */
-  postReference?: Maybe<PostReference>;
-  /** An edge for our `PostReference`. May be used by Relay 1. */
-  postReferenceEdge?: Maybe<PostReferenceEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `PostReference` mutation. */
-export type DeletePostReferencePayloadPostReferenceEdgeArgs = {
-  orderBy?: Array<PostReferenceOrderBy>;
 };
 
 export type DeletePostStatusChangeInput = {
@@ -1796,38 +1659,6 @@ export type DeleteReactionPayloadReactionEdgeArgs = {
   orderBy?: Array<ReactionOrderBy>;
 };
 
-/** All input for the `deleteSignalCluster` mutation. */
-export type DeleteSignalClusterInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `SignalCluster` mutation. */
-export type DeleteSignalClusterPayload = {
-  __typename?: 'DeleteSignalClusterPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `SignalCluster` that was deleted by this mutation. */
-  signalCluster?: Maybe<SignalCluster>;
-  /** An edge for our `SignalCluster`. May be used by Relay 1. */
-  signalClusterEdge?: Maybe<SignalClusterEdge>;
-};
-
-
-/** The output of our delete `SignalCluster` mutation. */
-export type DeleteSignalClusterPayloadSignalClusterEdgeArgs = {
-  orderBy?: Array<SignalClusterOrderBy>;
-};
-
 /** All input for the `deleteStatusTemplate` mutation. */
 export type DeleteStatusTemplateInput = {
   /**
@@ -1956,38 +1787,6 @@ export type DeleteVotePayloadVoteEdgeArgs = {
   orderBy?: Array<VoteOrderBy>;
 };
 
-/** All input for the `deleteWardenSyncQueue` mutation. */
-export type DeleteWardenSyncQueueInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `WardenSyncQueue` mutation. */
-export type DeleteWardenSyncQueuePayload = {
-  __typename?: 'DeleteWardenSyncQueuePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `WardenSyncQueue` that was deleted by this mutation. */
-  wardenSyncQueue?: Maybe<WardenSyncQueue>;
-  /** An edge for our `WardenSyncQueue`. May be used by Relay 1. */
-  wardenSyncQueueEdge?: Maybe<WardenSyncQueueEdge>;
-};
-
-
-/** The output of our delete `WardenSyncQueue` mutation. */
-export type DeleteWardenSyncQueuePayloadWardenSyncQueueEdgeArgs = {
-  orderBy?: Array<WardenSyncQueueOrderBy>;
-};
-
 export type HavingDatetimeFilter = {
   equalTo?: InputMaybe<Scalars['Datetime']['input']>;
   greaterThan?: InputMaybe<Scalars['Datetime']['input']>;
@@ -2064,8 +1863,6 @@ export type Mutation = {
   createComment?: Maybe<CreateCommentPayload>;
   /** Creates a single `Post`. */
   createPost?: Maybe<CreatePostPayload>;
-  /** Creates a single `PostReference`. */
-  createPostReference?: Maybe<CreatePostReferencePayload>;
   /** Creates a single `PostTag`. */
   createPostTag?: Maybe<CreatePostTagPayload>;
   /** Creates a single `Project`. */
@@ -2076,8 +1873,6 @@ export type Mutation = {
   createProjectStatusConfig?: Maybe<CreateProjectStatusConfigPayload>;
   /** Creates a single `Reaction`. */
   createReaction?: Maybe<CreateReactionPayload>;
-  /** Creates a single `SignalCluster`. */
-  createSignalCluster?: Maybe<CreateSignalClusterPayload>;
   /** Creates a single `StatusTemplate`. */
   createStatusTemplate?: Maybe<CreateStatusTemplatePayload>;
   /** Creates a single `Tag`. */
@@ -2086,16 +1881,12 @@ export type Mutation = {
   createUser?: Maybe<CreateUserPayload>;
   /** Creates a single `Vote`. */
   createVote?: Maybe<CreateVotePayload>;
-  /** Creates a single `WardenSyncQueue`. */
-  createWardenSyncQueue?: Maybe<CreateWardenSyncQueuePayload>;
   /** Deletes a single `Attachment` using a unique key. */
   deleteAttachment?: Maybe<DeleteAttachmentPayload>;
   /** Deletes a single `Comment` using a unique key. */
   deleteComment?: Maybe<DeleteCommentPayload>;
   /** Deletes a single `Post` using a unique key. */
   deletePost?: Maybe<DeletePostPayload>;
-  /** Deletes a single `PostReference` using a unique key. */
-  deletePostReference?: Maybe<DeletePostReferencePayload>;
   /**
    * Remove a single entry from a post's status timeline. Admin-only. Does not
    * change the post's current status (use changePostStatus for that).
@@ -2111,8 +1902,6 @@ export type Mutation = {
   deleteProjectStatusConfig?: Maybe<DeleteProjectStatusConfigPayload>;
   /** Deletes a single `Reaction` using a unique key. */
   deleteReaction?: Maybe<DeleteReactionPayload>;
-  /** Deletes a single `SignalCluster` using a unique key. */
-  deleteSignalCluster?: Maybe<DeleteSignalClusterPayload>;
   /** Deletes a single `StatusTemplate` using a unique key. */
   deleteStatusTemplate?: Maybe<DeleteStatusTemplatePayload>;
   /** Deletes a single `Tag` using a unique key. */
@@ -2121,8 +1910,6 @@ export type Mutation = {
   deleteUser?: Maybe<DeleteUserPayload>;
   /** Deletes a single `Vote` using a unique key. */
   deleteVote?: Maybe<DeleteVotePayload>;
-  /** Deletes a single `WardenSyncQueue` using a unique key. */
-  deleteWardenSyncQueue?: Maybe<DeleteWardenSyncQueuePayload>;
   ingestSignal?: Maybe<IngestSignalPayload>;
   /** Mark all the current user's notifications read. Returns the number updated. */
   markAllNotificationsRead: Scalars['Int']['output'];
@@ -2137,16 +1924,12 @@ export type Mutation = {
   updateComment?: Maybe<UpdateCommentPayload>;
   /** Updates a single `Post` using a unique key and a patch. */
   updatePost?: Maybe<UpdatePostPayload>;
-  /** Updates a single `PostReference` using a unique key and a patch. */
-  updatePostReference?: Maybe<UpdatePostReferencePayload>;
   /**
    * Edit the note on a single entry in a post's status timeline. Admin-only.
    * Does not change the recorded status (use changePostStatus for that). A
    * null or empty note clears it.
    */
   updatePostStatusChange?: Maybe<UpdatePostStatusChangePayload>;
-  /** Updates a single `PostTag` using a unique key and a patch. */
-  updatePostTag?: Maybe<UpdatePostTagPayload>;
   /** Updates a single `Project` using a unique key and a patch. */
   updateProject?: Maybe<UpdateProjectPayload>;
   /** Updates a single `ProjectLink` using a unique key and a patch. */
@@ -2155,8 +1938,6 @@ export type Mutation = {
   updateProjectStatusConfig?: Maybe<UpdateProjectStatusConfigPayload>;
   /** Updates a single `Reaction` using a unique key and a patch. */
   updateReaction?: Maybe<UpdateReactionPayload>;
-  /** Updates a single `SignalCluster` using a unique key and a patch. */
-  updateSignalCluster?: Maybe<UpdateSignalClusterPayload>;
   /** Updates a single `StatusTemplate` using a unique key and a patch. */
   updateStatusTemplate?: Maybe<UpdateStatusTemplatePayload>;
   /** Updates a single `Tag` using a unique key and a patch. */
@@ -2165,8 +1946,6 @@ export type Mutation = {
   updateUser?: Maybe<UpdateUserPayload>;
   /** Updates a single `Vote` using a unique key and a patch. */
   updateVote?: Maybe<UpdateVotePayload>;
-  /** Updates a single `WardenSyncQueue` using a unique key and a patch. */
-  updateWardenSyncQueue?: Maybe<UpdateWardenSyncQueuePayload>;
 };
 
 
@@ -2191,12 +1970,6 @@ export type MutationCreateCommentArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreatePostArgs = {
   input: CreatePostInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreatePostReferenceArgs = {
-  input: CreatePostReferenceInput;
 };
 
 
@@ -2231,12 +2004,6 @@ export type MutationCreateReactionArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateSignalClusterArgs = {
-  input: CreateSignalClusterInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreateStatusTemplateArgs = {
   input: CreateStatusTemplateInput;
 };
@@ -2261,12 +2028,6 @@ export type MutationCreateVoteArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateWardenSyncQueueArgs = {
-  input: CreateWardenSyncQueueInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteAttachmentArgs = {
   input: DeleteAttachmentInput;
 };
@@ -2281,12 +2042,6 @@ export type MutationDeleteCommentArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeletePostArgs = {
   input: DeletePostInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeletePostReferenceArgs = {
-  input: DeletePostReferenceInput;
 };
 
 
@@ -2327,12 +2082,6 @@ export type MutationDeleteReactionArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteSignalClusterArgs = {
-  input: DeleteSignalClusterInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteStatusTemplateArgs = {
   input: DeleteStatusTemplateInput;
 };
@@ -2353,12 +2102,6 @@ export type MutationDeleteUserArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteVoteArgs = {
   input: DeleteVoteInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteWardenSyncQueueArgs = {
-  input: DeleteWardenSyncQueueInput;
 };
 
 
@@ -2405,20 +2148,8 @@ export type MutationUpdatePostArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdatePostReferenceArgs = {
-  input: UpdatePostReferenceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdatePostStatusChangeArgs = {
   input: UpdatePostStatusChangeInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdatePostTagArgs = {
-  input: UpdatePostTagInput;
 };
 
 
@@ -2447,12 +2178,6 @@ export type MutationUpdateReactionArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateSignalClusterArgs = {
-  input: UpdateSignalClusterInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateStatusTemplateArgs = {
   input: UpdateStatusTemplateInput;
 };
@@ -2473,12 +2198,6 @@ export type MutationUpdateUserArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateVoteArgs = {
   input: UpdateVoteInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateWardenSyncQueueArgs = {
-  input: UpdateWardenSyncQueueInput;
 };
 
 /** An object with a globally unique `ID`. */
@@ -2894,10 +2613,6 @@ export type PostFilter = {
   attachments?: InputMaybe<PostToManyAttachmentFilter>;
   /** Some related `attachments` exist. */
   attachmentsExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `cluster` relation. */
-  cluster?: InputMaybe<SignalClusterFilter>;
-  /** A related `cluster` exists. */
-  clusterExists?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `clusterId` field. */
   clusterId?: InputMaybe<UuidFilter>;
   /** Filter by the object’s `comments` relation. */
@@ -2950,10 +2665,6 @@ export type PostFilter = {
   sentiment?: InputMaybe<StringFilter>;
   /** Filter by the object’s `shippedAt` field. */
   shippedAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `signals` relation. */
-  signals?: InputMaybe<PostToManySignalFilter>;
-  /** Some related `signals` exist. */
-  signalsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `source` field. */
   source?: InputMaybe<StringFilter>;
   /** Filter by the object’s `statusTemplate` relation. */
@@ -3095,10 +2806,8 @@ export type PostHavingVarianceSampleInput = {
 /** An input for mutations affecting `Post` */
 export type PostInput = {
   aiTags?: InputMaybe<Scalars['JSON']['input']>;
-  clusterId?: InputMaybe<Scalars['UUID']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
-  duplicateOfId?: InputMaybe<Scalars['UUID']['input']>;
   projectId: Scalars['UUID']['input'];
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   sentiment?: InputMaybe<Scalars['String']['input']>;
@@ -3354,38 +3063,6 @@ export enum PostOrderBy {
   SentimentDesc = 'SENTIMENT_DESC',
   ShippedAtAsc = 'SHIPPED_AT_ASC',
   ShippedAtDesc = 'SHIPPED_AT_DESC',
-  SignalsCountAsc = 'SIGNALS_COUNT_ASC',
-  SignalsCountDesc = 'SIGNALS_COUNT_DESC',
-  SignalsDistinctCountAiTagsAsc = 'SIGNALS_DISTINCT_COUNT_AI_TAGS_ASC',
-  SignalsDistinctCountAiTagsDesc = 'SIGNALS_DISTINCT_COUNT_AI_TAGS_DESC',
-  SignalsDistinctCountClusterIdAsc = 'SIGNALS_DISTINCT_COUNT_CLUSTER_ID_ASC',
-  SignalsDistinctCountClusterIdDesc = 'SIGNALS_DISTINCT_COUNT_CLUSTER_ID_DESC',
-  SignalsDistinctCountCreatedAtAsc = 'SIGNALS_DISTINCT_COUNT_CREATED_AT_ASC',
-  SignalsDistinctCountCreatedAtDesc = 'SIGNALS_DISTINCT_COUNT_CREATED_AT_DESC',
-  SignalsDistinctCountOrganizationIdAsc = 'SIGNALS_DISTINCT_COUNT_ORGANIZATION_ID_ASC',
-  SignalsDistinctCountOrganizationIdDesc = 'SIGNALS_DISTINCT_COUNT_ORGANIZATION_ID_DESC',
-  SignalsDistinctCountPostIdAsc = 'SIGNALS_DISTINCT_COUNT_POST_ID_ASC',
-  SignalsDistinctCountPostIdDesc = 'SIGNALS_DISTINCT_COUNT_POST_ID_DESC',
-  SignalsDistinctCountProjectIdAsc = 'SIGNALS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  SignalsDistinctCountProjectIdDesc = 'SIGNALS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  SignalsDistinctCountRawContentAsc = 'SIGNALS_DISTINCT_COUNT_RAW_CONTENT_ASC',
-  SignalsDistinctCountRawContentDesc = 'SIGNALS_DISTINCT_COUNT_RAW_CONTENT_DESC',
-  SignalsDistinctCountRowIdAsc = 'SIGNALS_DISTINCT_COUNT_ROW_ID_ASC',
-  SignalsDistinctCountRowIdDesc = 'SIGNALS_DISTINCT_COUNT_ROW_ID_DESC',
-  SignalsDistinctCountSentimentAsc = 'SIGNALS_DISTINCT_COUNT_SENTIMENT_ASC',
-  SignalsDistinctCountSentimentDesc = 'SIGNALS_DISTINCT_COUNT_SENTIMENT_DESC',
-  SignalsDistinctCountSourceAsc = 'SIGNALS_DISTINCT_COUNT_SOURCE_ASC',
-  SignalsDistinctCountSourceDesc = 'SIGNALS_DISTINCT_COUNT_SOURCE_DESC',
-  SignalsDistinctCountSourceMetadataAsc = 'SIGNALS_DISTINCT_COUNT_SOURCE_METADATA_ASC',
-  SignalsDistinctCountSourceMetadataDesc = 'SIGNALS_DISTINCT_COUNT_SOURCE_METADATA_DESC',
-  SignalsDistinctCountStatusAsc = 'SIGNALS_DISTINCT_COUNT_STATUS_ASC',
-  SignalsDistinctCountStatusDesc = 'SIGNALS_DISTINCT_COUNT_STATUS_DESC',
-  SignalsDistinctCountTypeAsc = 'SIGNALS_DISTINCT_COUNT_TYPE_ASC',
-  SignalsDistinctCountTypeDesc = 'SIGNALS_DISTINCT_COUNT_TYPE_DESC',
-  SignalsDistinctCountUpdatedAtAsc = 'SIGNALS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  SignalsDistinctCountUpdatedAtDesc = 'SIGNALS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  SignalsDistinctCountUserIdAsc = 'SIGNALS_DISTINCT_COUNT_USER_ID_ASC',
-  SignalsDistinctCountUserIdDesc = 'SIGNALS_DISTINCT_COUNT_USER_ID_DESC',
   SourceAsc = 'SOURCE_ASC',
   SourceDesc = 'SOURCE_DESC',
   StatusTemplateIdAsc = 'STATUS_TEMPLATE_ID_ASC',
@@ -3435,11 +3112,8 @@ export enum PostOrderBy {
 /** Represents an update to a `Post`. Fields that are set will be updated. */
 export type PostPatch = {
   aiTags?: InputMaybe<Scalars['JSON']['input']>;
-  clusterId?: InputMaybe<Scalars['UUID']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
-  duplicateOfId?: InputMaybe<Scalars['UUID']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   sentiment?: InputMaybe<Scalars['String']['input']>;
   shippedAt?: InputMaybe<Scalars['Datetime']['input']>;
@@ -3448,7 +3122,6 @@ export type PostPatch = {
   statusUpdatedAt?: InputMaybe<Scalars['Datetime']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type PostReference = {
@@ -3699,20 +3372,6 @@ export type PostReferenceHavingVarianceSampleInput = {
   updatedAt?: InputMaybe<HavingDatetimeFilter>;
 };
 
-/** An input for mutations affecting `PostReference` */
-export type PostReferenceInput = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  firedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  keyword?: InputMaybe<Scalars['String']['input']>;
-  organizationId: Scalars['String']['input'];
-  refKind: Scalars['String']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  sourceId: Scalars['UUID']['input'];
-  sourceType: Scalars['String']['input'];
-  targetPostId: Scalars['UUID']['input'];
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 /** Methods to use when ordering `PostReference`. */
 export enum PostReferenceOrderBy {
   CreatedAtAsc = 'CREATED_AT_ASC',
@@ -3739,20 +3398,6 @@ export enum PostReferenceOrderBy {
   UpdatedAtAsc = 'UPDATED_AT_ASC',
   UpdatedAtDesc = 'UPDATED_AT_DESC'
 }
-
-/** Represents an update to a `PostReference`. Fields that are set will be updated. */
-export type PostReferencePatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  firedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  keyword?: InputMaybe<Scalars['String']['input']>;
-  organizationId?: InputMaybe<Scalars['String']['input']>;
-  refKind?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  sourceId?: InputMaybe<Scalars['UUID']['input']>;
-  sourceType?: InputMaybe<Scalars['String']['input']>;
-  targetPostId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
 
 export type PostStatusChange = {
   __typename?: 'PostStatusChange';
@@ -4201,14 +3846,6 @@ export enum PostTagOrderBy {
   TagIdDesc = 'TAG_ID_DESC'
 }
 
-/** Represents an update to a `PostTag`. Fields that are set will be updated. */
-export type PostTagPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  postId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  tagId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
 /** A filter to be used against many `Attachment` object types. All fields are combined with a logical ‘and.’ */
 export type PostToManyAttachmentFilter = {
   /** Aggregates across related `Attachment` match the filter criteria. */
@@ -4293,18 +3930,6 @@ export type PostToManyReactionFilter = {
   some?: InputMaybe<ReactionFilter>;
 };
 
-/** A filter to be used against many `Signal` object types. All fields are combined with a logical ‘and.’ */
-export type PostToManySignalFilter = {
-  /** Aggregates across related `Signal` match the filter criteria. */
-  aggregates?: InputMaybe<SignalAggregatesFilter>;
-  /** Every related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<SignalFilter>;
-  /** No related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<SignalFilter>;
-  /** Some related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<SignalFilter>;
-};
-
 /** A filter to be used against many `Vote` object types. All fields are combined with a logical ‘and.’ */
 export type PostToManyVoteFilter = {
   /** Aggregates across related `Vote` match the filter criteria. */
@@ -4342,7 +3967,7 @@ export type Project = {
   createdAt: Scalars['Datetime']['output'];
   description?: Maybe<Scalars['String']['output']>;
   image?: Maybe<Scalars['String']['output']>;
-  inboundEmailKey: Scalars['String']['output'];
+  inboundEmailKey?: Maybe<Scalars['String']['output']>;
   isPublic: Scalars['Boolean']['output'];
   name: Scalars['String']['output'];
   nextPostNumber: Scalars['Int']['output'];
@@ -4476,8 +4101,6 @@ export type ProjectCondition = {
   description?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `image` field. */
   image?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `inboundEmailKey` field. */
-  inboundEmailKey?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `isPublic` field. */
   isPublic?: InputMaybe<Scalars['Boolean']['input']>;
   /** Checks for equality with the object’s `name` field. */
@@ -4575,8 +4198,6 @@ export type ProjectFilter = {
   description?: InputMaybe<StringFilter>;
   /** Filter by the object’s `image` field. */
   image?: InputMaybe<StringFilter>;
-  /** Filter by the object’s `inboundEmailKey` field. */
-  inboundEmailKey?: InputMaybe<StringFilter>;
   /** Filter by the object’s `isPublic` field. */
   isPublic?: InputMaybe<BooleanFilter>;
   /** Filter by the object’s `name` field. */
@@ -4609,14 +4230,6 @@ export type ProjectFilter = {
   showChangelog?: InputMaybe<BooleanFilter>;
   /** Filter by the object’s `showRoadmap` field. */
   showRoadmap?: InputMaybe<BooleanFilter>;
-  /** Filter by the object’s `signalClusters` relation. */
-  signalClusters?: InputMaybe<ProjectToManySignalClusterFilter>;
-  /** Some related `signalClusters` exist. */
-  signalClustersExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `signals` relation. */
-  signals?: InputMaybe<ProjectToManySignalFilter>;
-  /** Some related `signals` exist. */
-  signalsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `slug` field. */
   slug?: InputMaybe<StringFilter>;
   /** Filter by the object’s `tags` relation. */
@@ -5050,7 +4663,6 @@ export enum ProjectLinkOrderBy {
 export type ProjectLinkPatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   order?: InputMaybe<Scalars['Int']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
@@ -5127,8 +4739,6 @@ export enum ProjectOrderBy {
   DescriptionDesc = 'DESCRIPTION_DESC',
   ImageAsc = 'IMAGE_ASC',
   ImageDesc = 'IMAGE_DESC',
-  InboundEmailKeyAsc = 'INBOUND_EMAIL_KEY_ASC',
-  InboundEmailKeyDesc = 'INBOUND_EMAIL_KEY_DESC',
   IsPublicAsc = 'IS_PUBLIC_ASC',
   IsPublicDesc = 'IS_PUBLIC_DESC',
   NameAsc = 'NAME_ASC',
@@ -5266,70 +4876,6 @@ export enum ProjectOrderBy {
   ShowChangelogDesc = 'SHOW_CHANGELOG_DESC',
   ShowRoadmapAsc = 'SHOW_ROADMAP_ASC',
   ShowRoadmapDesc = 'SHOW_ROADMAP_DESC',
-  SignalsCountAsc = 'SIGNALS_COUNT_ASC',
-  SignalsCountDesc = 'SIGNALS_COUNT_DESC',
-  SignalsDistinctCountAiTagsAsc = 'SIGNALS_DISTINCT_COUNT_AI_TAGS_ASC',
-  SignalsDistinctCountAiTagsDesc = 'SIGNALS_DISTINCT_COUNT_AI_TAGS_DESC',
-  SignalsDistinctCountClusterIdAsc = 'SIGNALS_DISTINCT_COUNT_CLUSTER_ID_ASC',
-  SignalsDistinctCountClusterIdDesc = 'SIGNALS_DISTINCT_COUNT_CLUSTER_ID_DESC',
-  SignalsDistinctCountCreatedAtAsc = 'SIGNALS_DISTINCT_COUNT_CREATED_AT_ASC',
-  SignalsDistinctCountCreatedAtDesc = 'SIGNALS_DISTINCT_COUNT_CREATED_AT_DESC',
-  SignalsDistinctCountOrganizationIdAsc = 'SIGNALS_DISTINCT_COUNT_ORGANIZATION_ID_ASC',
-  SignalsDistinctCountOrganizationIdDesc = 'SIGNALS_DISTINCT_COUNT_ORGANIZATION_ID_DESC',
-  SignalsDistinctCountPostIdAsc = 'SIGNALS_DISTINCT_COUNT_POST_ID_ASC',
-  SignalsDistinctCountPostIdDesc = 'SIGNALS_DISTINCT_COUNT_POST_ID_DESC',
-  SignalsDistinctCountProjectIdAsc = 'SIGNALS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  SignalsDistinctCountProjectIdDesc = 'SIGNALS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  SignalsDistinctCountRawContentAsc = 'SIGNALS_DISTINCT_COUNT_RAW_CONTENT_ASC',
-  SignalsDistinctCountRawContentDesc = 'SIGNALS_DISTINCT_COUNT_RAW_CONTENT_DESC',
-  SignalsDistinctCountRowIdAsc = 'SIGNALS_DISTINCT_COUNT_ROW_ID_ASC',
-  SignalsDistinctCountRowIdDesc = 'SIGNALS_DISTINCT_COUNT_ROW_ID_DESC',
-  SignalsDistinctCountSentimentAsc = 'SIGNALS_DISTINCT_COUNT_SENTIMENT_ASC',
-  SignalsDistinctCountSentimentDesc = 'SIGNALS_DISTINCT_COUNT_SENTIMENT_DESC',
-  SignalsDistinctCountSourceAsc = 'SIGNALS_DISTINCT_COUNT_SOURCE_ASC',
-  SignalsDistinctCountSourceDesc = 'SIGNALS_DISTINCT_COUNT_SOURCE_DESC',
-  SignalsDistinctCountSourceMetadataAsc = 'SIGNALS_DISTINCT_COUNT_SOURCE_METADATA_ASC',
-  SignalsDistinctCountSourceMetadataDesc = 'SIGNALS_DISTINCT_COUNT_SOURCE_METADATA_DESC',
-  SignalsDistinctCountStatusAsc = 'SIGNALS_DISTINCT_COUNT_STATUS_ASC',
-  SignalsDistinctCountStatusDesc = 'SIGNALS_DISTINCT_COUNT_STATUS_DESC',
-  SignalsDistinctCountTypeAsc = 'SIGNALS_DISTINCT_COUNT_TYPE_ASC',
-  SignalsDistinctCountTypeDesc = 'SIGNALS_DISTINCT_COUNT_TYPE_DESC',
-  SignalsDistinctCountUpdatedAtAsc = 'SIGNALS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  SignalsDistinctCountUpdatedAtDesc = 'SIGNALS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  SignalsDistinctCountUserIdAsc = 'SIGNALS_DISTINCT_COUNT_USER_ID_ASC',
-  SignalsDistinctCountUserIdDesc = 'SIGNALS_DISTINCT_COUNT_USER_ID_DESC',
-  SignalClustersAverageMemberCountAsc = 'SIGNAL_CLUSTERS_AVERAGE_MEMBER_COUNT_ASC',
-  SignalClustersAverageMemberCountDesc = 'SIGNAL_CLUSTERS_AVERAGE_MEMBER_COUNT_DESC',
-  SignalClustersCountAsc = 'SIGNAL_CLUSTERS_COUNT_ASC',
-  SignalClustersCountDesc = 'SIGNAL_CLUSTERS_COUNT_DESC',
-  SignalClustersDistinctCountCreatedAtAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_CREATED_AT_ASC',
-  SignalClustersDistinctCountCreatedAtDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_CREATED_AT_DESC',
-  SignalClustersDistinctCountLabelAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_LABEL_ASC',
-  SignalClustersDistinctCountLabelDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_LABEL_DESC',
-  SignalClustersDistinctCountMemberCountAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_MEMBER_COUNT_ASC',
-  SignalClustersDistinctCountMemberCountDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_MEMBER_COUNT_DESC',
-  SignalClustersDistinctCountProjectIdAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  SignalClustersDistinctCountProjectIdDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  SignalClustersDistinctCountRowIdAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_ROW_ID_ASC',
-  SignalClustersDistinctCountRowIdDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_ROW_ID_DESC',
-  SignalClustersDistinctCountSummaryAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_SUMMARY_ASC',
-  SignalClustersDistinctCountSummaryDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_SUMMARY_DESC',
-  SignalClustersDistinctCountUpdatedAtAsc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  SignalClustersDistinctCountUpdatedAtDesc = 'SIGNAL_CLUSTERS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  SignalClustersMaxMemberCountAsc = 'SIGNAL_CLUSTERS_MAX_MEMBER_COUNT_ASC',
-  SignalClustersMaxMemberCountDesc = 'SIGNAL_CLUSTERS_MAX_MEMBER_COUNT_DESC',
-  SignalClustersMinMemberCountAsc = 'SIGNAL_CLUSTERS_MIN_MEMBER_COUNT_ASC',
-  SignalClustersMinMemberCountDesc = 'SIGNAL_CLUSTERS_MIN_MEMBER_COUNT_DESC',
-  SignalClustersStddevPopulationMemberCountAsc = 'SIGNAL_CLUSTERS_STDDEV_POPULATION_MEMBER_COUNT_ASC',
-  SignalClustersStddevPopulationMemberCountDesc = 'SIGNAL_CLUSTERS_STDDEV_POPULATION_MEMBER_COUNT_DESC',
-  SignalClustersStddevSampleMemberCountAsc = 'SIGNAL_CLUSTERS_STDDEV_SAMPLE_MEMBER_COUNT_ASC',
-  SignalClustersStddevSampleMemberCountDesc = 'SIGNAL_CLUSTERS_STDDEV_SAMPLE_MEMBER_COUNT_DESC',
-  SignalClustersSumMemberCountAsc = 'SIGNAL_CLUSTERS_SUM_MEMBER_COUNT_ASC',
-  SignalClustersSumMemberCountDesc = 'SIGNAL_CLUSTERS_SUM_MEMBER_COUNT_DESC',
-  SignalClustersVariancePopulationMemberCountAsc = 'SIGNAL_CLUSTERS_VARIANCE_POPULATION_MEMBER_COUNT_ASC',
-  SignalClustersVariancePopulationMemberCountDesc = 'SIGNAL_CLUSTERS_VARIANCE_POPULATION_MEMBER_COUNT_DESC',
-  SignalClustersVarianceSampleMemberCountAsc = 'SIGNAL_CLUSTERS_VARIANCE_SAMPLE_MEMBER_COUNT_ASC',
-  SignalClustersVarianceSampleMemberCountDesc = 'SIGNAL_CLUSTERS_VARIANCE_SAMPLE_MEMBER_COUNT_DESC',
   SlugAsc = 'SLUG_ASC',
   SlugDesc = 'SLUG_DESC',
   TagsCountAsc = 'TAGS_COUNT_ASC',
@@ -5704,10 +5250,8 @@ export type ProjectStatusConfigPatch = {
   customDescription?: InputMaybe<Scalars['String']['input']>;
   isDefault?: InputMaybe<Scalars['Boolean']['input']>;
   isEnabled?: InputMaybe<Scalars['Boolean']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   sortOrder?: InputMaybe<Scalars['Int']['input']>;
-  statusTemplateId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type ProjectStatusConfigStddevPopulationAggregateFilter = {
@@ -5814,30 +5358,6 @@ export type ProjectToManyProjectStatusConfigFilter = {
   some?: InputMaybe<ProjectStatusConfigFilter>;
 };
 
-/** A filter to be used against many `SignalCluster` object types. All fields are combined with a logical ‘and.’ */
-export type ProjectToManySignalClusterFilter = {
-  /** Aggregates across related `SignalCluster` match the filter criteria. */
-  aggregates?: InputMaybe<SignalClusterAggregatesFilter>;
-  /** Every related `SignalCluster` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<SignalClusterFilter>;
-  /** No related `SignalCluster` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<SignalClusterFilter>;
-  /** Some related `SignalCluster` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<SignalClusterFilter>;
-};
-
-/** A filter to be used against many `Signal` object types. All fields are combined with a logical ‘and.’ */
-export type ProjectToManySignalFilter = {
-  /** Aggregates across related `Signal` match the filter criteria. */
-  aggregates?: InputMaybe<SignalAggregatesFilter>;
-  /** Every related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<SignalFilter>;
-  /** No related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<SignalFilter>;
-  /** Some related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<SignalFilter>;
-};
-
 /** A filter to be used against many `Tag` object types. All fields are combined with a logical ‘and.’ */
 export type ProjectToManyTagFilter = {
   /** Aggregates across related `Tag` match the filter criteria. */
@@ -5925,8 +5445,6 @@ export type Query = Node & {
   /** Get a single `Project`. */
   project?: Maybe<Project>;
   /** Get a single `Project`. */
-  projectByInboundEmailKey?: Maybe<Project>;
-  /** Get a single `Project`. */
   projectBySlugAndOrganizationId?: Maybe<Project>;
   /** Get a single `ProjectLink`. */
   projectLink?: Maybe<ProjectLink>;
@@ -5980,8 +5498,6 @@ export type Query = Node & {
   /** Get a single `User`. */
   user?: Maybe<User>;
   /** Get a single `User`. */
-  userByEmail?: Maybe<User>;
-  /** Get a single `User`. */
   userByIdentityProviderId?: Maybe<User>;
   /** Get a single `User`. */
   userByUsername?: Maybe<User>;
@@ -5993,10 +5509,6 @@ export type Query = Node & {
   voteByPostIdAndUserId?: Maybe<Vote>;
   /** Reads and enables pagination through a set of `Vote`. */
   votes?: Maybe<VoteConnection>;
-  /** Get a single `WardenSyncQueue`. */
-  wardenSyncQueue?: Maybe<WardenSyncQueue>;
-  /** Reads and enables pagination through a set of `WardenSyncQueue`. */
-  wardenSyncQueues?: Maybe<WardenSyncQueueConnection>;
 };
 
 
@@ -6152,12 +5664,6 @@ export type QueryPostsArgs = {
 /** The root query type which gives access points into the data universe. */
 export type QueryProjectArgs = {
   rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryProjectByInboundEmailKeyArgs = {
-  inboundEmailKey: Scalars['String']['input'];
 };
 
 
@@ -6365,12 +5871,6 @@ export type QueryUserArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryUserByEmailArgs = {
-  email: Scalars['String']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryUserByIdentityProviderIdArgs = {
   identityProviderId: Scalars['UUID']['input'];
 };
@@ -6418,25 +5918,6 @@ export type QueryVotesArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<VoteOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryWardenSyncQueueArgs = {
-  rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryWardenSyncQueuesArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<WardenSyncQueueCondition>;
-  filter?: InputMaybe<WardenSyncQueueFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<WardenSyncQueueOrderBy>>;
 };
 
 export type Reaction = {
@@ -6672,12 +6153,9 @@ export enum ReactionOrderBy {
 
 /** Represents an update to a `Reaction`. Fields that are set will be updated. */
 export type ReactionPatch = {
-  commentId?: InputMaybe<Scalars['UUID']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   emoji?: InputMaybe<Scalars['String']['input']>;
-  postId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type SetNotificationPreferenceInput = {
@@ -6790,34 +6268,6 @@ export type SignalClusterAggregates = {
   varianceSample?: Maybe<SignalClusterVarianceSampleAggregates>;
 };
 
-/** A filter to be used against aggregates of `SignalCluster` object types. */
-export type SignalClusterAggregatesFilter = {
-  /** Mean average aggregate over matching `SignalCluster` objects. */
-  average?: InputMaybe<SignalClusterAverageAggregateFilter>;
-  /** Distinct count aggregate over matching `SignalCluster` objects. */
-  distinctCount?: InputMaybe<SignalClusterDistinctCountAggregateFilter>;
-  /** A filter that must pass for the relevant `SignalCluster` object to be included within the aggregate. */
-  filter?: InputMaybe<SignalClusterFilter>;
-  /** Maximum aggregate over matching `SignalCluster` objects. */
-  max?: InputMaybe<SignalClusterMaxAggregateFilter>;
-  /** Minimum aggregate over matching `SignalCluster` objects. */
-  min?: InputMaybe<SignalClusterMinAggregateFilter>;
-  /** Population standard deviation aggregate over matching `SignalCluster` objects. */
-  stddevPopulation?: InputMaybe<SignalClusterStddevPopulationAggregateFilter>;
-  /** Sample standard deviation aggregate over matching `SignalCluster` objects. */
-  stddevSample?: InputMaybe<SignalClusterStddevSampleAggregateFilter>;
-  /** Sum aggregate over matching `SignalCluster` objects. */
-  sum?: InputMaybe<SignalClusterSumAggregateFilter>;
-  /** Population variance aggregate over matching `SignalCluster` objects. */
-  variancePopulation?: InputMaybe<SignalClusterVariancePopulationAggregateFilter>;
-  /** Sample variance aggregate over matching `SignalCluster` objects. */
-  varianceSample?: InputMaybe<SignalClusterVarianceSampleAggregateFilter>;
-};
-
-export type SignalClusterAverageAggregateFilter = {
-  memberCount?: InputMaybe<BigFloatFilter>;
-};
-
 export type SignalClusterAverageAggregates = {
   __typename?: 'SignalClusterAverageAggregates';
   /** Mean average of memberCount across the matching connection */
@@ -6867,16 +6317,6 @@ export type SignalClusterConnection = {
 export type SignalClusterConnectionGroupedAggregatesArgs = {
   groupBy: Array<SignalClusterGroupBy>;
   having?: InputMaybe<SignalClusterHavingInput>;
-};
-
-export type SignalClusterDistinctCountAggregateFilter = {
-  createdAt?: InputMaybe<BigIntFilter>;
-  label?: InputMaybe<BigIntFilter>;
-  memberCount?: InputMaybe<BigIntFilter>;
-  projectId?: InputMaybe<BigIntFilter>;
-  rowId?: InputMaybe<BigIntFilter>;
-  summary?: InputMaybe<BigIntFilter>;
-  updatedAt?: InputMaybe<BigIntFilter>;
 };
 
 export type SignalClusterDistinctCountAggregates = {
@@ -7023,29 +6463,10 @@ export type SignalClusterHavingVarianceSampleInput = {
   updatedAt?: InputMaybe<HavingDatetimeFilter>;
 };
 
-/** An input for mutations affecting `SignalCluster` */
-export type SignalClusterInput = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  label?: InputMaybe<Scalars['String']['input']>;
-  memberCount?: InputMaybe<Scalars['Int']['input']>;
-  projectId: Scalars['UUID']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  summary?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-export type SignalClusterMaxAggregateFilter = {
-  memberCount?: InputMaybe<IntFilter>;
-};
-
 export type SignalClusterMaxAggregates = {
   __typename?: 'SignalClusterMaxAggregates';
   /** Maximum of memberCount across the matching connection */
   memberCount?: Maybe<Scalars['Int']['output']>;
-};
-
-export type SignalClusterMinAggregateFilter = {
-  memberCount?: InputMaybe<IntFilter>;
 };
 
 export type SignalClusterMinAggregates = {
@@ -7157,39 +6578,16 @@ export enum SignalClusterOrderBy {
   UpdatedAtDesc = 'UPDATED_AT_DESC'
 }
 
-/** Represents an update to a `SignalCluster`. Fields that are set will be updated. */
-export type SignalClusterPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  label?: InputMaybe<Scalars['String']['input']>;
-  memberCount?: InputMaybe<Scalars['Int']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  summary?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-export type SignalClusterStddevPopulationAggregateFilter = {
-  memberCount?: InputMaybe<BigFloatFilter>;
-};
-
 export type SignalClusterStddevPopulationAggregates = {
   __typename?: 'SignalClusterStddevPopulationAggregates';
   /** Population standard deviation of memberCount across the matching connection */
   memberCount?: Maybe<Scalars['BigFloat']['output']>;
 };
 
-export type SignalClusterStddevSampleAggregateFilter = {
-  memberCount?: InputMaybe<BigFloatFilter>;
-};
-
 export type SignalClusterStddevSampleAggregates = {
   __typename?: 'SignalClusterStddevSampleAggregates';
   /** Sample standard deviation of memberCount across the matching connection */
   memberCount?: Maybe<Scalars['BigFloat']['output']>;
-};
-
-export type SignalClusterSumAggregateFilter = {
-  memberCount?: InputMaybe<BigIntFilter>;
 };
 
 export type SignalClusterSumAggregates = {
@@ -7222,18 +6620,10 @@ export type SignalClusterToManySignalFilter = {
   some?: InputMaybe<SignalFilter>;
 };
 
-export type SignalClusterVariancePopulationAggregateFilter = {
-  memberCount?: InputMaybe<BigFloatFilter>;
-};
-
 export type SignalClusterVariancePopulationAggregates = {
   __typename?: 'SignalClusterVariancePopulationAggregates';
   /** Population variance of memberCount across the matching connection */
   memberCount?: Maybe<Scalars['BigFloat']['output']>;
-};
-
-export type SignalClusterVarianceSampleAggregateFilter = {
-  memberCount?: InputMaybe<BigFloatFilter>;
 };
 
 export type SignalClusterVarianceSampleAggregates = {
@@ -7740,18 +7130,6 @@ export type StatusTemplateFilter = {
   or?: InputMaybe<Array<StatusTemplateFilter>>;
   /** Filter by the object’s `organizationId` field. */
   organizationId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `postStatusChangesByToStatusTemplateId` relation. */
-  postStatusChangesByToStatusTemplateId?: InputMaybe<StatusTemplateToManyPostStatusChangeFilter>;
-  /** Some related `postStatusChangesByToStatusTemplateId` exist. */
-  postStatusChangesByToStatusTemplateIdExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `posts` relation. */
-  posts?: InputMaybe<StatusTemplateToManyPostFilter>;
-  /** Some related `posts` exist. */
-  postsExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `projectStatusConfigs` relation. */
-  projectStatusConfigs?: InputMaybe<StatusTemplateToManyProjectStatusConfigFilter>;
-  /** Some related `projectStatusConfigs` exist. */
-  projectStatusConfigsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `rowId` field. */
   rowId?: InputMaybe<UuidFilter>;
   /** Filter by the object’s `showOnBoard` field. */
@@ -7897,108 +7275,8 @@ export enum StatusTemplateOrderBy {
   Natural = 'NATURAL',
   OrganizationIdAsc = 'ORGANIZATION_ID_ASC',
   OrganizationIdDesc = 'ORGANIZATION_ID_DESC',
-  PostsAverageNumberAsc = 'POSTS_AVERAGE_NUMBER_ASC',
-  PostsAverageNumberDesc = 'POSTS_AVERAGE_NUMBER_DESC',
-  PostsCountAsc = 'POSTS_COUNT_ASC',
-  PostsCountDesc = 'POSTS_COUNT_DESC',
-  PostsDistinctCountAiTagsAsc = 'POSTS_DISTINCT_COUNT_AI_TAGS_ASC',
-  PostsDistinctCountAiTagsDesc = 'POSTS_DISTINCT_COUNT_AI_TAGS_DESC',
-  PostsDistinctCountClusterIdAsc = 'POSTS_DISTINCT_COUNT_CLUSTER_ID_ASC',
-  PostsDistinctCountClusterIdDesc = 'POSTS_DISTINCT_COUNT_CLUSTER_ID_DESC',
-  PostsDistinctCountCreatedAtAsc = 'POSTS_DISTINCT_COUNT_CREATED_AT_ASC',
-  PostsDistinctCountCreatedAtDesc = 'POSTS_DISTINCT_COUNT_CREATED_AT_DESC',
-  PostsDistinctCountDescriptionAsc = 'POSTS_DISTINCT_COUNT_DESCRIPTION_ASC',
-  PostsDistinctCountDescriptionDesc = 'POSTS_DISTINCT_COUNT_DESCRIPTION_DESC',
-  PostsDistinctCountDuplicateOfIdAsc = 'POSTS_DISTINCT_COUNT_DUPLICATE_OF_ID_ASC',
-  PostsDistinctCountDuplicateOfIdDesc = 'POSTS_DISTINCT_COUNT_DUPLICATE_OF_ID_DESC',
-  PostsDistinctCountNumberAsc = 'POSTS_DISTINCT_COUNT_NUMBER_ASC',
-  PostsDistinctCountNumberDesc = 'POSTS_DISTINCT_COUNT_NUMBER_DESC',
-  PostsDistinctCountProjectIdAsc = 'POSTS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  PostsDistinctCountProjectIdDesc = 'POSTS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  PostsDistinctCountRowIdAsc = 'POSTS_DISTINCT_COUNT_ROW_ID_ASC',
-  PostsDistinctCountRowIdDesc = 'POSTS_DISTINCT_COUNT_ROW_ID_DESC',
-  PostsDistinctCountSentimentAsc = 'POSTS_DISTINCT_COUNT_SENTIMENT_ASC',
-  PostsDistinctCountSentimentDesc = 'POSTS_DISTINCT_COUNT_SENTIMENT_DESC',
-  PostsDistinctCountShippedAtAsc = 'POSTS_DISTINCT_COUNT_SHIPPED_AT_ASC',
-  PostsDistinctCountShippedAtDesc = 'POSTS_DISTINCT_COUNT_SHIPPED_AT_DESC',
-  PostsDistinctCountSourceAsc = 'POSTS_DISTINCT_COUNT_SOURCE_ASC',
-  PostsDistinctCountSourceDesc = 'POSTS_DISTINCT_COUNT_SOURCE_DESC',
-  PostsDistinctCountStatusTemplateIdAsc = 'POSTS_DISTINCT_COUNT_STATUS_TEMPLATE_ID_ASC',
-  PostsDistinctCountStatusTemplateIdDesc = 'POSTS_DISTINCT_COUNT_STATUS_TEMPLATE_ID_DESC',
-  PostsDistinctCountStatusUpdatedAtAsc = 'POSTS_DISTINCT_COUNT_STATUS_UPDATED_AT_ASC',
-  PostsDistinctCountStatusUpdatedAtDesc = 'POSTS_DISTINCT_COUNT_STATUS_UPDATED_AT_DESC',
-  PostsDistinctCountTitleAsc = 'POSTS_DISTINCT_COUNT_TITLE_ASC',
-  PostsDistinctCountTitleDesc = 'POSTS_DISTINCT_COUNT_TITLE_DESC',
-  PostsDistinctCountUpdatedAtAsc = 'POSTS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  PostsDistinctCountUpdatedAtDesc = 'POSTS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  PostsDistinctCountUserIdAsc = 'POSTS_DISTINCT_COUNT_USER_ID_ASC',
-  PostsDistinctCountUserIdDesc = 'POSTS_DISTINCT_COUNT_USER_ID_DESC',
-  PostsMaxNumberAsc = 'POSTS_MAX_NUMBER_ASC',
-  PostsMaxNumberDesc = 'POSTS_MAX_NUMBER_DESC',
-  PostsMinNumberAsc = 'POSTS_MIN_NUMBER_ASC',
-  PostsMinNumberDesc = 'POSTS_MIN_NUMBER_DESC',
-  PostsStddevPopulationNumberAsc = 'POSTS_STDDEV_POPULATION_NUMBER_ASC',
-  PostsStddevPopulationNumberDesc = 'POSTS_STDDEV_POPULATION_NUMBER_DESC',
-  PostsStddevSampleNumberAsc = 'POSTS_STDDEV_SAMPLE_NUMBER_ASC',
-  PostsStddevSampleNumberDesc = 'POSTS_STDDEV_SAMPLE_NUMBER_DESC',
-  PostsSumNumberAsc = 'POSTS_SUM_NUMBER_ASC',
-  PostsSumNumberDesc = 'POSTS_SUM_NUMBER_DESC',
-  PostsVariancePopulationNumberAsc = 'POSTS_VARIANCE_POPULATION_NUMBER_ASC',
-  PostsVariancePopulationNumberDesc = 'POSTS_VARIANCE_POPULATION_NUMBER_DESC',
-  PostsVarianceSampleNumberAsc = 'POSTS_VARIANCE_SAMPLE_NUMBER_ASC',
-  PostsVarianceSampleNumberDesc = 'POSTS_VARIANCE_SAMPLE_NUMBER_DESC',
-  PostStatusChangesByToStatusTemplateIdCountAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_COUNT_ASC',
-  PostStatusChangesByToStatusTemplateIdCountDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_COUNT_DESC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountChangedByIdAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_CHANGED_BY_ID_ASC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountChangedByIdDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_CHANGED_BY_ID_DESC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountCreatedAtAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_CREATED_AT_ASC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountCreatedAtDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_CREATED_AT_DESC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountNoteAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_NOTE_ASC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountNoteDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_NOTE_DESC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountPostIdAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_POST_ID_ASC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountPostIdDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_POST_ID_DESC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountRowIdAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_ROW_ID_ASC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountRowIdDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_ROW_ID_DESC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountToStatusTemplateIdAsc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_TO_STATUS_TEMPLATE_ID_ASC',
-  PostStatusChangesByToStatusTemplateIdDistinctCountToStatusTemplateIdDesc = 'POST_STATUS_CHANGES_BY_TO_STATUS_TEMPLATE_ID_DISTINCT_COUNT_TO_STATUS_TEMPLATE_ID_DESC',
   PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
   PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  ProjectStatusConfigsAverageSortOrderAsc = 'PROJECT_STATUS_CONFIGS_AVERAGE_SORT_ORDER_ASC',
-  ProjectStatusConfigsAverageSortOrderDesc = 'PROJECT_STATUS_CONFIGS_AVERAGE_SORT_ORDER_DESC',
-  ProjectStatusConfigsCountAsc = 'PROJECT_STATUS_CONFIGS_COUNT_ASC',
-  ProjectStatusConfigsCountDesc = 'PROJECT_STATUS_CONFIGS_COUNT_DESC',
-  ProjectStatusConfigsDistinctCountCreatedAtAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_CREATED_AT_ASC',
-  ProjectStatusConfigsDistinctCountCreatedAtDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_CREATED_AT_DESC',
-  ProjectStatusConfigsDistinctCountCustomColorAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_CUSTOM_COLOR_ASC',
-  ProjectStatusConfigsDistinctCountCustomColorDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_CUSTOM_COLOR_DESC',
-  ProjectStatusConfigsDistinctCountCustomDescriptionAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_CUSTOM_DESCRIPTION_ASC',
-  ProjectStatusConfigsDistinctCountCustomDescriptionDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_CUSTOM_DESCRIPTION_DESC',
-  ProjectStatusConfigsDistinctCountIsDefaultAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_IS_DEFAULT_ASC',
-  ProjectStatusConfigsDistinctCountIsDefaultDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_IS_DEFAULT_DESC',
-  ProjectStatusConfigsDistinctCountIsEnabledAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_IS_ENABLED_ASC',
-  ProjectStatusConfigsDistinctCountIsEnabledDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_IS_ENABLED_DESC',
-  ProjectStatusConfigsDistinctCountProjectIdAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  ProjectStatusConfigsDistinctCountProjectIdDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  ProjectStatusConfigsDistinctCountRowIdAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_ROW_ID_ASC',
-  ProjectStatusConfigsDistinctCountRowIdDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_ROW_ID_DESC',
-  ProjectStatusConfigsDistinctCountSortOrderAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_SORT_ORDER_ASC',
-  ProjectStatusConfigsDistinctCountSortOrderDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_SORT_ORDER_DESC',
-  ProjectStatusConfigsDistinctCountStatusTemplateIdAsc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_STATUS_TEMPLATE_ID_ASC',
-  ProjectStatusConfigsDistinctCountStatusTemplateIdDesc = 'PROJECT_STATUS_CONFIGS_DISTINCT_COUNT_STATUS_TEMPLATE_ID_DESC',
-  ProjectStatusConfigsMaxSortOrderAsc = 'PROJECT_STATUS_CONFIGS_MAX_SORT_ORDER_ASC',
-  ProjectStatusConfigsMaxSortOrderDesc = 'PROJECT_STATUS_CONFIGS_MAX_SORT_ORDER_DESC',
-  ProjectStatusConfigsMinSortOrderAsc = 'PROJECT_STATUS_CONFIGS_MIN_SORT_ORDER_ASC',
-  ProjectStatusConfigsMinSortOrderDesc = 'PROJECT_STATUS_CONFIGS_MIN_SORT_ORDER_DESC',
-  ProjectStatusConfigsStddevPopulationSortOrderAsc = 'PROJECT_STATUS_CONFIGS_STDDEV_POPULATION_SORT_ORDER_ASC',
-  ProjectStatusConfigsStddevPopulationSortOrderDesc = 'PROJECT_STATUS_CONFIGS_STDDEV_POPULATION_SORT_ORDER_DESC',
-  ProjectStatusConfigsStddevSampleSortOrderAsc = 'PROJECT_STATUS_CONFIGS_STDDEV_SAMPLE_SORT_ORDER_ASC',
-  ProjectStatusConfigsStddevSampleSortOrderDesc = 'PROJECT_STATUS_CONFIGS_STDDEV_SAMPLE_SORT_ORDER_DESC',
-  ProjectStatusConfigsSumSortOrderAsc = 'PROJECT_STATUS_CONFIGS_SUM_SORT_ORDER_ASC',
-  ProjectStatusConfigsSumSortOrderDesc = 'PROJECT_STATUS_CONFIGS_SUM_SORT_ORDER_DESC',
-  ProjectStatusConfigsVariancePopulationSortOrderAsc = 'PROJECT_STATUS_CONFIGS_VARIANCE_POPULATION_SORT_ORDER_ASC',
-  ProjectStatusConfigsVariancePopulationSortOrderDesc = 'PROJECT_STATUS_CONFIGS_VARIANCE_POPULATION_SORT_ORDER_DESC',
-  ProjectStatusConfigsVarianceSampleSortOrderAsc = 'PROJECT_STATUS_CONFIGS_VARIANCE_SAMPLE_SORT_ORDER_ASC',
-  ProjectStatusConfigsVarianceSampleSortOrderDesc = 'PROJECT_STATUS_CONFIGS_VARIANCE_SAMPLE_SORT_ORDER_DESC',
   RowIdAsc = 'ROW_ID_ASC',
   RowIdDesc = 'ROW_ID_DESC',
   ShowOnBoardAsc = 'SHOW_ON_BOARD_ASC',
@@ -8019,7 +7297,6 @@ export type StatusTemplatePatch = {
   displayName?: InputMaybe<Scalars['String']['input']>;
   keywordRole?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  organizationId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   showOnBoard?: InputMaybe<Scalars['Boolean']['input']>;
   showOnRoadmap?: InputMaybe<Scalars['Boolean']['input']>;
@@ -8043,42 +7320,6 @@ export type StatusTemplateSumAggregates = {
   __typename?: 'StatusTemplateSumAggregates';
   /** Sum of sortOrder across the matching connection */
   sortOrder: Scalars['BigInt']['output'];
-};
-
-/** A filter to be used against many `Post` object types. All fields are combined with a logical ‘and.’ */
-export type StatusTemplateToManyPostFilter = {
-  /** Aggregates across related `Post` match the filter criteria. */
-  aggregates?: InputMaybe<PostAggregatesFilter>;
-  /** Every related `Post` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<PostFilter>;
-  /** No related `Post` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<PostFilter>;
-  /** Some related `Post` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<PostFilter>;
-};
-
-/** A filter to be used against many `PostStatusChange` object types. All fields are combined with a logical ‘and.’ */
-export type StatusTemplateToManyPostStatusChangeFilter = {
-  /** Aggregates across related `PostStatusChange` match the filter criteria. */
-  aggregates?: InputMaybe<PostStatusChangeAggregatesFilter>;
-  /** Every related `PostStatusChange` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<PostStatusChangeFilter>;
-  /** No related `PostStatusChange` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<PostStatusChangeFilter>;
-  /** Some related `PostStatusChange` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<PostStatusChangeFilter>;
-};
-
-/** A filter to be used against many `ProjectStatusConfig` object types. All fields are combined with a logical ‘and.’ */
-export type StatusTemplateToManyProjectStatusConfigFilter = {
-  /** Aggregates across related `ProjectStatusConfig` match the filter criteria. */
-  aggregates?: InputMaybe<ProjectStatusConfigAggregatesFilter>;
-  /** Every related `ProjectStatusConfig` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<ProjectStatusConfigFilter>;
-  /** No related `ProjectStatusConfig` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<ProjectStatusConfigFilter>;
-  /** Some related `ProjectStatusConfig` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<ProjectStatusConfigFilter>;
 };
 
 export type StatusTemplateVariancePopulationAggregates = {
@@ -8438,7 +7679,6 @@ export type TagPatch = {
   color?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  projectId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
@@ -8583,40 +7823,6 @@ export type UpdatePostPayloadPostEdgeArgs = {
   orderBy?: Array<PostOrderBy>;
 };
 
-/** All input for the `updatePostReference` mutation. */
-export type UpdatePostReferenceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `PostReference` being updated. */
-  patch: PostReferencePatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `PostReference` mutation. */
-export type UpdatePostReferencePayload = {
-  __typename?: 'UpdatePostReferencePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `PostReference` that was updated by this mutation. */
-  postReference?: Maybe<PostReference>;
-  /** An edge for our `PostReference`. May be used by Relay 1. */
-  postReferenceEdge?: Maybe<PostReferenceEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `PostReference` mutation. */
-export type UpdatePostReferencePayloadPostReferenceEdgeArgs = {
-  orderBy?: Array<PostReferenceOrderBy>;
-};
-
 export type UpdatePostStatusChangeInput = {
   note?: InputMaybe<Scalars['String']['input']>;
   rowId: Scalars['UUID']['input'];
@@ -8626,40 +7832,6 @@ export type UpdatePostStatusChangePayload = {
   __typename?: 'UpdatePostStatusChangePayload';
   id: Scalars['UUID']['output'];
   note?: Maybe<Scalars['String']['output']>;
-};
-
-/** All input for the `updatePostTag` mutation. */
-export type UpdatePostTagInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `PostTag` being updated. */
-  patch: PostTagPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `PostTag` mutation. */
-export type UpdatePostTagPayload = {
-  __typename?: 'UpdatePostTagPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `PostTag` that was updated by this mutation. */
-  postTag?: Maybe<PostTag>;
-  /** An edge for our `PostTag`. May be used by Relay 1. */
-  postTagEdge?: Maybe<PostTagEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `PostTag` mutation. */
-export type UpdatePostTagPayloadPostTagEdgeArgs = {
-  orderBy?: Array<PostTagOrderBy>;
 };
 
 /** All input for the `updateProject` mutation. */
@@ -8798,40 +7970,6 @@ export type UpdateReactionPayloadReactionEdgeArgs = {
   orderBy?: Array<ReactionOrderBy>;
 };
 
-/** All input for the `updateSignalCluster` mutation. */
-export type UpdateSignalClusterInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `SignalCluster` being updated. */
-  patch: SignalClusterPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `SignalCluster` mutation. */
-export type UpdateSignalClusterPayload = {
-  __typename?: 'UpdateSignalClusterPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `SignalCluster` that was updated by this mutation. */
-  signalCluster?: Maybe<SignalCluster>;
-  /** An edge for our `SignalCluster`. May be used by Relay 1. */
-  signalClusterEdge?: Maybe<SignalClusterEdge>;
-};
-
-
-/** The output of our update `SignalCluster` mutation. */
-export type UpdateSignalClusterPayloadSignalClusterEdgeArgs = {
-  orderBy?: Array<SignalClusterOrderBy>;
-};
-
 /** All input for the `updateStatusTemplate` mutation. */
 export type UpdateStatusTemplateInput = {
   /**
@@ -8968,40 +8106,6 @@ export type UpdateVotePayloadVoteEdgeArgs = {
   orderBy?: Array<VoteOrderBy>;
 };
 
-/** All input for the `updateWardenSyncQueue` mutation. */
-export type UpdateWardenSyncQueueInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `WardenSyncQueue` being updated. */
-  patch: WardenSyncQueuePatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `WardenSyncQueue` mutation. */
-export type UpdateWardenSyncQueuePayload = {
-  __typename?: 'UpdateWardenSyncQueuePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `WardenSyncQueue` that was updated by this mutation. */
-  wardenSyncQueue?: Maybe<WardenSyncQueue>;
-  /** An edge for our `WardenSyncQueue`. May be used by Relay 1. */
-  wardenSyncQueueEdge?: Maybe<WardenSyncQueueEdge>;
-};
-
-
-/** The output of our update `WardenSyncQueue` mutation. */
-export type UpdateWardenSyncQueuePayloadWardenSyncQueueEdgeArgs = {
-  orderBy?: Array<WardenSyncQueueOrderBy>;
-};
-
 export type User = {
   __typename?: 'User';
   /** Reads and enables pagination through a set of `Attachment`. */
@@ -9010,7 +8114,7 @@ export type User = {
   /** Reads and enables pagination through a set of `Comment`. */
   comments: CommentConnection;
   createdAt: Scalars['Datetime']['output'];
-  email: Scalars['String']['output'];
+  email?: Maybe<Scalars['String']['output']>;
   identityProviderId: Scalars['UUID']['output'];
   name: Scalars['String']['output'];
   /** Reads and enables pagination through a set of `PostStatusChange`. */
@@ -9125,8 +8229,6 @@ export type UserCondition = {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `createdAt` field. */
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `email` field. */
-  email?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `identityProviderId` field. */
   identityProviderId?: InputMaybe<Scalars['UUID']['input']>;
   /** Checks for equality with the object’s `name` field. */
@@ -9196,20 +8298,10 @@ export type UserEdge = {
 export type UserFilter = {
   /** Checks for all expressions in this list. */
   and?: InputMaybe<Array<UserFilter>>;
-  /** Filter by the object’s `attachments` relation. */
-  attachments?: InputMaybe<UserToManyAttachmentFilter>;
-  /** Some related `attachments` exist. */
-  attachmentsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `avatarUrl` field. */
   avatarUrl?: InputMaybe<StringFilter>;
-  /** Filter by the object’s `comments` relation. */
-  comments?: InputMaybe<UserToManyCommentFilter>;
-  /** Some related `comments` exist. */
-  commentsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `createdAt` field. */
   createdAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `email` field. */
-  email?: InputMaybe<StringFilter>;
   /** Filter by the object’s `identityProviderId` field. */
   identityProviderId?: InputMaybe<UuidFilter>;
   /** Filter by the object’s `name` field. */
@@ -9218,32 +8310,12 @@ export type UserFilter = {
   not?: InputMaybe<UserFilter>;
   /** Checks for any expressions in this list. */
   or?: InputMaybe<Array<UserFilter>>;
-  /** Filter by the object’s `postStatusChangesByChangedById` relation. */
-  postStatusChangesByChangedById?: InputMaybe<UserToManyPostStatusChangeFilter>;
-  /** Some related `postStatusChangesByChangedById` exist. */
-  postStatusChangesByChangedByIdExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `posts` relation. */
-  posts?: InputMaybe<UserToManyPostFilter>;
-  /** Some related `posts` exist. */
-  postsExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `reactions` relation. */
-  reactions?: InputMaybe<UserToManyReactionFilter>;
-  /** Some related `reactions` exist. */
-  reactionsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `rowId` field. */
   rowId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `signals` relation. */
-  signals?: InputMaybe<UserToManySignalFilter>;
-  /** Some related `signals` exist. */
-  signalsExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `updatedAt` field. */
   updatedAt?: InputMaybe<DatetimeFilter>;
   /** Filter by the object’s `username` field. */
   username?: InputMaybe<StringFilter>;
-  /** Filter by the object’s `votes` relation. */
-  votes?: InputMaybe<UserToManyVoteFilter>;
-  /** Some related `votes` exist. */
-  votesExist?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** Grouping methods for `User` for usage during aggregation. */
@@ -9332,257 +8404,23 @@ export type UserInput = {
 
 /** Methods to use when ordering `User`. */
 export enum UserOrderBy {
-  AttachmentsAverageFileSizeAsc = 'ATTACHMENTS_AVERAGE_FILE_SIZE_ASC',
-  AttachmentsAverageFileSizeDesc = 'ATTACHMENTS_AVERAGE_FILE_SIZE_DESC',
-  AttachmentsAverageHeightAsc = 'ATTACHMENTS_AVERAGE_HEIGHT_ASC',
-  AttachmentsAverageHeightDesc = 'ATTACHMENTS_AVERAGE_HEIGHT_DESC',
-  AttachmentsAverageWidthAsc = 'ATTACHMENTS_AVERAGE_WIDTH_ASC',
-  AttachmentsAverageWidthDesc = 'ATTACHMENTS_AVERAGE_WIDTH_DESC',
-  AttachmentsCountAsc = 'ATTACHMENTS_COUNT_ASC',
-  AttachmentsCountDesc = 'ATTACHMENTS_COUNT_DESC',
-  AttachmentsDistinctCountCreatedAtAsc = 'ATTACHMENTS_DISTINCT_COUNT_CREATED_AT_ASC',
-  AttachmentsDistinctCountCreatedAtDesc = 'ATTACHMENTS_DISTINCT_COUNT_CREATED_AT_DESC',
-  AttachmentsDistinctCountFileSizeAsc = 'ATTACHMENTS_DISTINCT_COUNT_FILE_SIZE_ASC',
-  AttachmentsDistinctCountFileSizeDesc = 'ATTACHMENTS_DISTINCT_COUNT_FILE_SIZE_DESC',
-  AttachmentsDistinctCountHeightAsc = 'ATTACHMENTS_DISTINCT_COUNT_HEIGHT_ASC',
-  AttachmentsDistinctCountHeightDesc = 'ATTACHMENTS_DISTINCT_COUNT_HEIGHT_DESC',
-  AttachmentsDistinctCountKindAsc = 'ATTACHMENTS_DISTINCT_COUNT_KIND_ASC',
-  AttachmentsDistinctCountKindDesc = 'ATTACHMENTS_DISTINCT_COUNT_KIND_DESC',
-  AttachmentsDistinctCountLqipAsc = 'ATTACHMENTS_DISTINCT_COUNT_LQIP_ASC',
-  AttachmentsDistinctCountLqipDesc = 'ATTACHMENTS_DISTINCT_COUNT_LQIP_DESC',
-  AttachmentsDistinctCountMimeTypeAsc = 'ATTACHMENTS_DISTINCT_COUNT_MIME_TYPE_ASC',
-  AttachmentsDistinctCountMimeTypeDesc = 'ATTACHMENTS_DISTINCT_COUNT_MIME_TYPE_DESC',
-  AttachmentsDistinctCountPostIdAsc = 'ATTACHMENTS_DISTINCT_COUNT_POST_ID_ASC',
-  AttachmentsDistinctCountPostIdDesc = 'ATTACHMENTS_DISTINCT_COUNT_POST_ID_DESC',
-  AttachmentsDistinctCountRowIdAsc = 'ATTACHMENTS_DISTINCT_COUNT_ROW_ID_ASC',
-  AttachmentsDistinctCountRowIdDesc = 'ATTACHMENTS_DISTINCT_COUNT_ROW_ID_DESC',
-  AttachmentsDistinctCountStorageKeyAsc = 'ATTACHMENTS_DISTINCT_COUNT_STORAGE_KEY_ASC',
-  AttachmentsDistinctCountStorageKeyDesc = 'ATTACHMENTS_DISTINCT_COUNT_STORAGE_KEY_DESC',
-  AttachmentsDistinctCountUrlAsc = 'ATTACHMENTS_DISTINCT_COUNT_URL_ASC',
-  AttachmentsDistinctCountUrlDesc = 'ATTACHMENTS_DISTINCT_COUNT_URL_DESC',
-  AttachmentsDistinctCountUserIdAsc = 'ATTACHMENTS_DISTINCT_COUNT_USER_ID_ASC',
-  AttachmentsDistinctCountUserIdDesc = 'ATTACHMENTS_DISTINCT_COUNT_USER_ID_DESC',
-  AttachmentsDistinctCountWidthAsc = 'ATTACHMENTS_DISTINCT_COUNT_WIDTH_ASC',
-  AttachmentsDistinctCountWidthDesc = 'ATTACHMENTS_DISTINCT_COUNT_WIDTH_DESC',
-  AttachmentsMaxFileSizeAsc = 'ATTACHMENTS_MAX_FILE_SIZE_ASC',
-  AttachmentsMaxFileSizeDesc = 'ATTACHMENTS_MAX_FILE_SIZE_DESC',
-  AttachmentsMaxHeightAsc = 'ATTACHMENTS_MAX_HEIGHT_ASC',
-  AttachmentsMaxHeightDesc = 'ATTACHMENTS_MAX_HEIGHT_DESC',
-  AttachmentsMaxWidthAsc = 'ATTACHMENTS_MAX_WIDTH_ASC',
-  AttachmentsMaxWidthDesc = 'ATTACHMENTS_MAX_WIDTH_DESC',
-  AttachmentsMinFileSizeAsc = 'ATTACHMENTS_MIN_FILE_SIZE_ASC',
-  AttachmentsMinFileSizeDesc = 'ATTACHMENTS_MIN_FILE_SIZE_DESC',
-  AttachmentsMinHeightAsc = 'ATTACHMENTS_MIN_HEIGHT_ASC',
-  AttachmentsMinHeightDesc = 'ATTACHMENTS_MIN_HEIGHT_DESC',
-  AttachmentsMinWidthAsc = 'ATTACHMENTS_MIN_WIDTH_ASC',
-  AttachmentsMinWidthDesc = 'ATTACHMENTS_MIN_WIDTH_DESC',
-  AttachmentsStddevPopulationFileSizeAsc = 'ATTACHMENTS_STDDEV_POPULATION_FILE_SIZE_ASC',
-  AttachmentsStddevPopulationFileSizeDesc = 'ATTACHMENTS_STDDEV_POPULATION_FILE_SIZE_DESC',
-  AttachmentsStddevPopulationHeightAsc = 'ATTACHMENTS_STDDEV_POPULATION_HEIGHT_ASC',
-  AttachmentsStddevPopulationHeightDesc = 'ATTACHMENTS_STDDEV_POPULATION_HEIGHT_DESC',
-  AttachmentsStddevPopulationWidthAsc = 'ATTACHMENTS_STDDEV_POPULATION_WIDTH_ASC',
-  AttachmentsStddevPopulationWidthDesc = 'ATTACHMENTS_STDDEV_POPULATION_WIDTH_DESC',
-  AttachmentsStddevSampleFileSizeAsc = 'ATTACHMENTS_STDDEV_SAMPLE_FILE_SIZE_ASC',
-  AttachmentsStddevSampleFileSizeDesc = 'ATTACHMENTS_STDDEV_SAMPLE_FILE_SIZE_DESC',
-  AttachmentsStddevSampleHeightAsc = 'ATTACHMENTS_STDDEV_SAMPLE_HEIGHT_ASC',
-  AttachmentsStddevSampleHeightDesc = 'ATTACHMENTS_STDDEV_SAMPLE_HEIGHT_DESC',
-  AttachmentsStddevSampleWidthAsc = 'ATTACHMENTS_STDDEV_SAMPLE_WIDTH_ASC',
-  AttachmentsStddevSampleWidthDesc = 'ATTACHMENTS_STDDEV_SAMPLE_WIDTH_DESC',
-  AttachmentsSumFileSizeAsc = 'ATTACHMENTS_SUM_FILE_SIZE_ASC',
-  AttachmentsSumFileSizeDesc = 'ATTACHMENTS_SUM_FILE_SIZE_DESC',
-  AttachmentsSumHeightAsc = 'ATTACHMENTS_SUM_HEIGHT_ASC',
-  AttachmentsSumHeightDesc = 'ATTACHMENTS_SUM_HEIGHT_DESC',
-  AttachmentsSumWidthAsc = 'ATTACHMENTS_SUM_WIDTH_ASC',
-  AttachmentsSumWidthDesc = 'ATTACHMENTS_SUM_WIDTH_DESC',
-  AttachmentsVariancePopulationFileSizeAsc = 'ATTACHMENTS_VARIANCE_POPULATION_FILE_SIZE_ASC',
-  AttachmentsVariancePopulationFileSizeDesc = 'ATTACHMENTS_VARIANCE_POPULATION_FILE_SIZE_DESC',
-  AttachmentsVariancePopulationHeightAsc = 'ATTACHMENTS_VARIANCE_POPULATION_HEIGHT_ASC',
-  AttachmentsVariancePopulationHeightDesc = 'ATTACHMENTS_VARIANCE_POPULATION_HEIGHT_DESC',
-  AttachmentsVariancePopulationWidthAsc = 'ATTACHMENTS_VARIANCE_POPULATION_WIDTH_ASC',
-  AttachmentsVariancePopulationWidthDesc = 'ATTACHMENTS_VARIANCE_POPULATION_WIDTH_DESC',
-  AttachmentsVarianceSampleFileSizeAsc = 'ATTACHMENTS_VARIANCE_SAMPLE_FILE_SIZE_ASC',
-  AttachmentsVarianceSampleFileSizeDesc = 'ATTACHMENTS_VARIANCE_SAMPLE_FILE_SIZE_DESC',
-  AttachmentsVarianceSampleHeightAsc = 'ATTACHMENTS_VARIANCE_SAMPLE_HEIGHT_ASC',
-  AttachmentsVarianceSampleHeightDesc = 'ATTACHMENTS_VARIANCE_SAMPLE_HEIGHT_DESC',
-  AttachmentsVarianceSampleWidthAsc = 'ATTACHMENTS_VARIANCE_SAMPLE_WIDTH_ASC',
-  AttachmentsVarianceSampleWidthDesc = 'ATTACHMENTS_VARIANCE_SAMPLE_WIDTH_DESC',
   AvatarUrlAsc = 'AVATAR_URL_ASC',
   AvatarUrlDesc = 'AVATAR_URL_DESC',
-  CommentsCountAsc = 'COMMENTS_COUNT_ASC',
-  CommentsCountDesc = 'COMMENTS_COUNT_DESC',
-  CommentsDistinctCountCreatedAtAsc = 'COMMENTS_DISTINCT_COUNT_CREATED_AT_ASC',
-  CommentsDistinctCountCreatedAtDesc = 'COMMENTS_DISTINCT_COUNT_CREATED_AT_DESC',
-  CommentsDistinctCountMessageAsc = 'COMMENTS_DISTINCT_COUNT_MESSAGE_ASC',
-  CommentsDistinctCountMessageDesc = 'COMMENTS_DISTINCT_COUNT_MESSAGE_DESC',
-  CommentsDistinctCountParentIdAsc = 'COMMENTS_DISTINCT_COUNT_PARENT_ID_ASC',
-  CommentsDistinctCountParentIdDesc = 'COMMENTS_DISTINCT_COUNT_PARENT_ID_DESC',
-  CommentsDistinctCountPostIdAsc = 'COMMENTS_DISTINCT_COUNT_POST_ID_ASC',
-  CommentsDistinctCountPostIdDesc = 'COMMENTS_DISTINCT_COUNT_POST_ID_DESC',
-  CommentsDistinctCountRowIdAsc = 'COMMENTS_DISTINCT_COUNT_ROW_ID_ASC',
-  CommentsDistinctCountRowIdDesc = 'COMMENTS_DISTINCT_COUNT_ROW_ID_DESC',
-  CommentsDistinctCountUpdatedAtAsc = 'COMMENTS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  CommentsDistinctCountUpdatedAtDesc = 'COMMENTS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  CommentsDistinctCountUserIdAsc = 'COMMENTS_DISTINCT_COUNT_USER_ID_ASC',
-  CommentsDistinctCountUserIdDesc = 'COMMENTS_DISTINCT_COUNT_USER_ID_DESC',
   CreatedAtAsc = 'CREATED_AT_ASC',
   CreatedAtDesc = 'CREATED_AT_DESC',
-  EmailAsc = 'EMAIL_ASC',
-  EmailDesc = 'EMAIL_DESC',
   IdentityProviderIdAsc = 'IDENTITY_PROVIDER_ID_ASC',
   IdentityProviderIdDesc = 'IDENTITY_PROVIDER_ID_DESC',
   NameAsc = 'NAME_ASC',
   NameDesc = 'NAME_DESC',
   Natural = 'NATURAL',
-  PostsAverageNumberAsc = 'POSTS_AVERAGE_NUMBER_ASC',
-  PostsAverageNumberDesc = 'POSTS_AVERAGE_NUMBER_DESC',
-  PostsCountAsc = 'POSTS_COUNT_ASC',
-  PostsCountDesc = 'POSTS_COUNT_DESC',
-  PostsDistinctCountAiTagsAsc = 'POSTS_DISTINCT_COUNT_AI_TAGS_ASC',
-  PostsDistinctCountAiTagsDesc = 'POSTS_DISTINCT_COUNT_AI_TAGS_DESC',
-  PostsDistinctCountClusterIdAsc = 'POSTS_DISTINCT_COUNT_CLUSTER_ID_ASC',
-  PostsDistinctCountClusterIdDesc = 'POSTS_DISTINCT_COUNT_CLUSTER_ID_DESC',
-  PostsDistinctCountCreatedAtAsc = 'POSTS_DISTINCT_COUNT_CREATED_AT_ASC',
-  PostsDistinctCountCreatedAtDesc = 'POSTS_DISTINCT_COUNT_CREATED_AT_DESC',
-  PostsDistinctCountDescriptionAsc = 'POSTS_DISTINCT_COUNT_DESCRIPTION_ASC',
-  PostsDistinctCountDescriptionDesc = 'POSTS_DISTINCT_COUNT_DESCRIPTION_DESC',
-  PostsDistinctCountDuplicateOfIdAsc = 'POSTS_DISTINCT_COUNT_DUPLICATE_OF_ID_ASC',
-  PostsDistinctCountDuplicateOfIdDesc = 'POSTS_DISTINCT_COUNT_DUPLICATE_OF_ID_DESC',
-  PostsDistinctCountNumberAsc = 'POSTS_DISTINCT_COUNT_NUMBER_ASC',
-  PostsDistinctCountNumberDesc = 'POSTS_DISTINCT_COUNT_NUMBER_DESC',
-  PostsDistinctCountProjectIdAsc = 'POSTS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  PostsDistinctCountProjectIdDesc = 'POSTS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  PostsDistinctCountRowIdAsc = 'POSTS_DISTINCT_COUNT_ROW_ID_ASC',
-  PostsDistinctCountRowIdDesc = 'POSTS_DISTINCT_COUNT_ROW_ID_DESC',
-  PostsDistinctCountSentimentAsc = 'POSTS_DISTINCT_COUNT_SENTIMENT_ASC',
-  PostsDistinctCountSentimentDesc = 'POSTS_DISTINCT_COUNT_SENTIMENT_DESC',
-  PostsDistinctCountShippedAtAsc = 'POSTS_DISTINCT_COUNT_SHIPPED_AT_ASC',
-  PostsDistinctCountShippedAtDesc = 'POSTS_DISTINCT_COUNT_SHIPPED_AT_DESC',
-  PostsDistinctCountSourceAsc = 'POSTS_DISTINCT_COUNT_SOURCE_ASC',
-  PostsDistinctCountSourceDesc = 'POSTS_DISTINCT_COUNT_SOURCE_DESC',
-  PostsDistinctCountStatusTemplateIdAsc = 'POSTS_DISTINCT_COUNT_STATUS_TEMPLATE_ID_ASC',
-  PostsDistinctCountStatusTemplateIdDesc = 'POSTS_DISTINCT_COUNT_STATUS_TEMPLATE_ID_DESC',
-  PostsDistinctCountStatusUpdatedAtAsc = 'POSTS_DISTINCT_COUNT_STATUS_UPDATED_AT_ASC',
-  PostsDistinctCountStatusUpdatedAtDesc = 'POSTS_DISTINCT_COUNT_STATUS_UPDATED_AT_DESC',
-  PostsDistinctCountTitleAsc = 'POSTS_DISTINCT_COUNT_TITLE_ASC',
-  PostsDistinctCountTitleDesc = 'POSTS_DISTINCT_COUNT_TITLE_DESC',
-  PostsDistinctCountUpdatedAtAsc = 'POSTS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  PostsDistinctCountUpdatedAtDesc = 'POSTS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  PostsDistinctCountUserIdAsc = 'POSTS_DISTINCT_COUNT_USER_ID_ASC',
-  PostsDistinctCountUserIdDesc = 'POSTS_DISTINCT_COUNT_USER_ID_DESC',
-  PostsMaxNumberAsc = 'POSTS_MAX_NUMBER_ASC',
-  PostsMaxNumberDesc = 'POSTS_MAX_NUMBER_DESC',
-  PostsMinNumberAsc = 'POSTS_MIN_NUMBER_ASC',
-  PostsMinNumberDesc = 'POSTS_MIN_NUMBER_DESC',
-  PostsStddevPopulationNumberAsc = 'POSTS_STDDEV_POPULATION_NUMBER_ASC',
-  PostsStddevPopulationNumberDesc = 'POSTS_STDDEV_POPULATION_NUMBER_DESC',
-  PostsStddevSampleNumberAsc = 'POSTS_STDDEV_SAMPLE_NUMBER_ASC',
-  PostsStddevSampleNumberDesc = 'POSTS_STDDEV_SAMPLE_NUMBER_DESC',
-  PostsSumNumberAsc = 'POSTS_SUM_NUMBER_ASC',
-  PostsSumNumberDesc = 'POSTS_SUM_NUMBER_DESC',
-  PostsVariancePopulationNumberAsc = 'POSTS_VARIANCE_POPULATION_NUMBER_ASC',
-  PostsVariancePopulationNumberDesc = 'POSTS_VARIANCE_POPULATION_NUMBER_DESC',
-  PostsVarianceSampleNumberAsc = 'POSTS_VARIANCE_SAMPLE_NUMBER_ASC',
-  PostsVarianceSampleNumberDesc = 'POSTS_VARIANCE_SAMPLE_NUMBER_DESC',
-  PostStatusChangesByChangedByIdCountAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_COUNT_ASC',
-  PostStatusChangesByChangedByIdCountDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_COUNT_DESC',
-  PostStatusChangesByChangedByIdDistinctCountChangedByIdAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_CHANGED_BY_ID_ASC',
-  PostStatusChangesByChangedByIdDistinctCountChangedByIdDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_CHANGED_BY_ID_DESC',
-  PostStatusChangesByChangedByIdDistinctCountCreatedAtAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_CREATED_AT_ASC',
-  PostStatusChangesByChangedByIdDistinctCountCreatedAtDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_CREATED_AT_DESC',
-  PostStatusChangesByChangedByIdDistinctCountNoteAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_NOTE_ASC',
-  PostStatusChangesByChangedByIdDistinctCountNoteDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_NOTE_DESC',
-  PostStatusChangesByChangedByIdDistinctCountPostIdAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_POST_ID_ASC',
-  PostStatusChangesByChangedByIdDistinctCountPostIdDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_POST_ID_DESC',
-  PostStatusChangesByChangedByIdDistinctCountRowIdAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_ROW_ID_ASC',
-  PostStatusChangesByChangedByIdDistinctCountRowIdDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_ROW_ID_DESC',
-  PostStatusChangesByChangedByIdDistinctCountToStatusTemplateIdAsc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_TO_STATUS_TEMPLATE_ID_ASC',
-  PostStatusChangesByChangedByIdDistinctCountToStatusTemplateIdDesc = 'POST_STATUS_CHANGES_BY_CHANGED_BY_ID_DISTINCT_COUNT_TO_STATUS_TEMPLATE_ID_DESC',
   PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
   PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  ReactionsCountAsc = 'REACTIONS_COUNT_ASC',
-  ReactionsCountDesc = 'REACTIONS_COUNT_DESC',
-  ReactionsDistinctCountCommentIdAsc = 'REACTIONS_DISTINCT_COUNT_COMMENT_ID_ASC',
-  ReactionsDistinctCountCommentIdDesc = 'REACTIONS_DISTINCT_COUNT_COMMENT_ID_DESC',
-  ReactionsDistinctCountCreatedAtAsc = 'REACTIONS_DISTINCT_COUNT_CREATED_AT_ASC',
-  ReactionsDistinctCountCreatedAtDesc = 'REACTIONS_DISTINCT_COUNT_CREATED_AT_DESC',
-  ReactionsDistinctCountEmojiAsc = 'REACTIONS_DISTINCT_COUNT_EMOJI_ASC',
-  ReactionsDistinctCountEmojiDesc = 'REACTIONS_DISTINCT_COUNT_EMOJI_DESC',
-  ReactionsDistinctCountPostIdAsc = 'REACTIONS_DISTINCT_COUNT_POST_ID_ASC',
-  ReactionsDistinctCountPostIdDesc = 'REACTIONS_DISTINCT_COUNT_POST_ID_DESC',
-  ReactionsDistinctCountRowIdAsc = 'REACTIONS_DISTINCT_COUNT_ROW_ID_ASC',
-  ReactionsDistinctCountRowIdDesc = 'REACTIONS_DISTINCT_COUNT_ROW_ID_DESC',
-  ReactionsDistinctCountUserIdAsc = 'REACTIONS_DISTINCT_COUNT_USER_ID_ASC',
-  ReactionsDistinctCountUserIdDesc = 'REACTIONS_DISTINCT_COUNT_USER_ID_DESC',
   RowIdAsc = 'ROW_ID_ASC',
   RowIdDesc = 'ROW_ID_DESC',
-  SignalsCountAsc = 'SIGNALS_COUNT_ASC',
-  SignalsCountDesc = 'SIGNALS_COUNT_DESC',
-  SignalsDistinctCountAiTagsAsc = 'SIGNALS_DISTINCT_COUNT_AI_TAGS_ASC',
-  SignalsDistinctCountAiTagsDesc = 'SIGNALS_DISTINCT_COUNT_AI_TAGS_DESC',
-  SignalsDistinctCountClusterIdAsc = 'SIGNALS_DISTINCT_COUNT_CLUSTER_ID_ASC',
-  SignalsDistinctCountClusterIdDesc = 'SIGNALS_DISTINCT_COUNT_CLUSTER_ID_DESC',
-  SignalsDistinctCountCreatedAtAsc = 'SIGNALS_DISTINCT_COUNT_CREATED_AT_ASC',
-  SignalsDistinctCountCreatedAtDesc = 'SIGNALS_DISTINCT_COUNT_CREATED_AT_DESC',
-  SignalsDistinctCountOrganizationIdAsc = 'SIGNALS_DISTINCT_COUNT_ORGANIZATION_ID_ASC',
-  SignalsDistinctCountOrganizationIdDesc = 'SIGNALS_DISTINCT_COUNT_ORGANIZATION_ID_DESC',
-  SignalsDistinctCountPostIdAsc = 'SIGNALS_DISTINCT_COUNT_POST_ID_ASC',
-  SignalsDistinctCountPostIdDesc = 'SIGNALS_DISTINCT_COUNT_POST_ID_DESC',
-  SignalsDistinctCountProjectIdAsc = 'SIGNALS_DISTINCT_COUNT_PROJECT_ID_ASC',
-  SignalsDistinctCountProjectIdDesc = 'SIGNALS_DISTINCT_COUNT_PROJECT_ID_DESC',
-  SignalsDistinctCountRawContentAsc = 'SIGNALS_DISTINCT_COUNT_RAW_CONTENT_ASC',
-  SignalsDistinctCountRawContentDesc = 'SIGNALS_DISTINCT_COUNT_RAW_CONTENT_DESC',
-  SignalsDistinctCountRowIdAsc = 'SIGNALS_DISTINCT_COUNT_ROW_ID_ASC',
-  SignalsDistinctCountRowIdDesc = 'SIGNALS_DISTINCT_COUNT_ROW_ID_DESC',
-  SignalsDistinctCountSentimentAsc = 'SIGNALS_DISTINCT_COUNT_SENTIMENT_ASC',
-  SignalsDistinctCountSentimentDesc = 'SIGNALS_DISTINCT_COUNT_SENTIMENT_DESC',
-  SignalsDistinctCountSourceAsc = 'SIGNALS_DISTINCT_COUNT_SOURCE_ASC',
-  SignalsDistinctCountSourceDesc = 'SIGNALS_DISTINCT_COUNT_SOURCE_DESC',
-  SignalsDistinctCountSourceMetadataAsc = 'SIGNALS_DISTINCT_COUNT_SOURCE_METADATA_ASC',
-  SignalsDistinctCountSourceMetadataDesc = 'SIGNALS_DISTINCT_COUNT_SOURCE_METADATA_DESC',
-  SignalsDistinctCountStatusAsc = 'SIGNALS_DISTINCT_COUNT_STATUS_ASC',
-  SignalsDistinctCountStatusDesc = 'SIGNALS_DISTINCT_COUNT_STATUS_DESC',
-  SignalsDistinctCountTypeAsc = 'SIGNALS_DISTINCT_COUNT_TYPE_ASC',
-  SignalsDistinctCountTypeDesc = 'SIGNALS_DISTINCT_COUNT_TYPE_DESC',
-  SignalsDistinctCountUpdatedAtAsc = 'SIGNALS_DISTINCT_COUNT_UPDATED_AT_ASC',
-  SignalsDistinctCountUpdatedAtDesc = 'SIGNALS_DISTINCT_COUNT_UPDATED_AT_DESC',
-  SignalsDistinctCountUserIdAsc = 'SIGNALS_DISTINCT_COUNT_USER_ID_ASC',
-  SignalsDistinctCountUserIdDesc = 'SIGNALS_DISTINCT_COUNT_USER_ID_DESC',
   UpdatedAtAsc = 'UPDATED_AT_ASC',
   UpdatedAtDesc = 'UPDATED_AT_DESC',
   UsernameAsc = 'USERNAME_ASC',
-  UsernameDesc = 'USERNAME_DESC',
-  VotesAverageWeightAsc = 'VOTES_AVERAGE_WEIGHT_ASC',
-  VotesAverageWeightDesc = 'VOTES_AVERAGE_WEIGHT_DESC',
-  VotesCountAsc = 'VOTES_COUNT_ASC',
-  VotesCountDesc = 'VOTES_COUNT_DESC',
-  VotesDistinctCountCreatedAtAsc = 'VOTES_DISTINCT_COUNT_CREATED_AT_ASC',
-  VotesDistinctCountCreatedAtDesc = 'VOTES_DISTINCT_COUNT_CREATED_AT_DESC',
-  VotesDistinctCountPostIdAsc = 'VOTES_DISTINCT_COUNT_POST_ID_ASC',
-  VotesDistinctCountPostIdDesc = 'VOTES_DISTINCT_COUNT_POST_ID_DESC',
-  VotesDistinctCountRowIdAsc = 'VOTES_DISTINCT_COUNT_ROW_ID_ASC',
-  VotesDistinctCountRowIdDesc = 'VOTES_DISTINCT_COUNT_ROW_ID_DESC',
-  VotesDistinctCountUpdatedAtAsc = 'VOTES_DISTINCT_COUNT_UPDATED_AT_ASC',
-  VotesDistinctCountUpdatedAtDesc = 'VOTES_DISTINCT_COUNT_UPDATED_AT_DESC',
-  VotesDistinctCountUserIdAsc = 'VOTES_DISTINCT_COUNT_USER_ID_ASC',
-  VotesDistinctCountUserIdDesc = 'VOTES_DISTINCT_COUNT_USER_ID_DESC',
-  VotesDistinctCountVoteTypeAsc = 'VOTES_DISTINCT_COUNT_VOTE_TYPE_ASC',
-  VotesDistinctCountVoteTypeDesc = 'VOTES_DISTINCT_COUNT_VOTE_TYPE_DESC',
-  VotesDistinctCountWeightAsc = 'VOTES_DISTINCT_COUNT_WEIGHT_ASC',
-  VotesDistinctCountWeightDesc = 'VOTES_DISTINCT_COUNT_WEIGHT_DESC',
-  VotesMaxWeightAsc = 'VOTES_MAX_WEIGHT_ASC',
-  VotesMaxWeightDesc = 'VOTES_MAX_WEIGHT_DESC',
-  VotesMinWeightAsc = 'VOTES_MIN_WEIGHT_ASC',
-  VotesMinWeightDesc = 'VOTES_MIN_WEIGHT_DESC',
-  VotesStddevPopulationWeightAsc = 'VOTES_STDDEV_POPULATION_WEIGHT_ASC',
-  VotesStddevPopulationWeightDesc = 'VOTES_STDDEV_POPULATION_WEIGHT_DESC',
-  VotesStddevSampleWeightAsc = 'VOTES_STDDEV_SAMPLE_WEIGHT_ASC',
-  VotesStddevSampleWeightDesc = 'VOTES_STDDEV_SAMPLE_WEIGHT_DESC',
-  VotesSumWeightAsc = 'VOTES_SUM_WEIGHT_ASC',
-  VotesSumWeightDesc = 'VOTES_SUM_WEIGHT_DESC',
-  VotesVariancePopulationWeightAsc = 'VOTES_VARIANCE_POPULATION_WEIGHT_ASC',
-  VotesVariancePopulationWeightDesc = 'VOTES_VARIANCE_POPULATION_WEIGHT_DESC',
-  VotesVarianceSampleWeightAsc = 'VOTES_VARIANCE_SAMPLE_WEIGHT_ASC',
-  VotesVarianceSampleWeightDesc = 'VOTES_VARIANCE_SAMPLE_WEIGHT_DESC'
+  UsernameDesc = 'USERNAME_DESC'
 }
 
 /** Represents an update to a `User`. Fields that are set will be updated. */
@@ -9595,90 +8433,6 @@ export type UserPatch = {
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
   username?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** A filter to be used against many `Attachment` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManyAttachmentFilter = {
-  /** Aggregates across related `Attachment` match the filter criteria. */
-  aggregates?: InputMaybe<AttachmentAggregatesFilter>;
-  /** Every related `Attachment` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<AttachmentFilter>;
-  /** No related `Attachment` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<AttachmentFilter>;
-  /** Some related `Attachment` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<AttachmentFilter>;
-};
-
-/** A filter to be used against many `Comment` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManyCommentFilter = {
-  /** Aggregates across related `Comment` match the filter criteria. */
-  aggregates?: InputMaybe<CommentAggregatesFilter>;
-  /** Every related `Comment` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<CommentFilter>;
-  /** No related `Comment` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<CommentFilter>;
-  /** Some related `Comment` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<CommentFilter>;
-};
-
-/** A filter to be used against many `Post` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManyPostFilter = {
-  /** Aggregates across related `Post` match the filter criteria. */
-  aggregates?: InputMaybe<PostAggregatesFilter>;
-  /** Every related `Post` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<PostFilter>;
-  /** No related `Post` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<PostFilter>;
-  /** Some related `Post` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<PostFilter>;
-};
-
-/** A filter to be used against many `PostStatusChange` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManyPostStatusChangeFilter = {
-  /** Aggregates across related `PostStatusChange` match the filter criteria. */
-  aggregates?: InputMaybe<PostStatusChangeAggregatesFilter>;
-  /** Every related `PostStatusChange` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<PostStatusChangeFilter>;
-  /** No related `PostStatusChange` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<PostStatusChangeFilter>;
-  /** Some related `PostStatusChange` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<PostStatusChangeFilter>;
-};
-
-/** A filter to be used against many `Reaction` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManyReactionFilter = {
-  /** Aggregates across related `Reaction` match the filter criteria. */
-  aggregates?: InputMaybe<ReactionAggregatesFilter>;
-  /** Every related `Reaction` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<ReactionFilter>;
-  /** No related `Reaction` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<ReactionFilter>;
-  /** Some related `Reaction` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<ReactionFilter>;
-};
-
-/** A filter to be used against many `Signal` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManySignalFilter = {
-  /** Aggregates across related `Signal` match the filter criteria. */
-  aggregates?: InputMaybe<SignalAggregatesFilter>;
-  /** Every related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<SignalFilter>;
-  /** No related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<SignalFilter>;
-  /** Some related `Signal` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<SignalFilter>;
-};
-
-/** A filter to be used against many `Vote` object types. All fields are combined with a logical ‘and.’ */
-export type UserToManyVoteFilter = {
-  /** Aggregates across related `Vote` match the filter criteria. */
-  aggregates?: InputMaybe<VoteAggregatesFilter>;
-  /** Every related `Vote` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<VoteFilter>;
-  /** No related `Vote` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<VoteFilter>;
-  /** Some related `Vote` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<VoteFilter>;
 };
 
 export type Vote = {
@@ -9996,10 +8750,8 @@ export enum VoteOrderBy {
 /** Represents an update to a `Vote`. Fields that are set will be updated. */
 export type VotePatch = {
   createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  postId?: InputMaybe<Scalars['UUID']['input']>;
   rowId?: InputMaybe<Scalars['UUID']['input']>;
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  userId?: InputMaybe<Scalars['UUID']['input']>;
   voteType?: InputMaybe<VoteType>;
   weight?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -10085,341 +8837,6 @@ export type VoteVarianceSampleAggregates = {
   weight?: Maybe<Scalars['BigFloat']['output']>;
 };
 
-export type WardenSyncQueue = {
-  __typename?: 'WardenSyncQueue';
-  attempts: Scalars['Int']['output'];
-  createdAt: Scalars['Datetime']['output'];
-  lastError?: Maybe<Scalars['String']['output']>;
-  maxAttempts: Scalars['Int']['output'];
-  nextRetryAt: Scalars['Datetime']['output'];
-  operation: Scalars['String']['output'];
-  payload: Scalars['JSON']['output'];
-  rowId: Scalars['UUID']['output'];
-};
-
-export type WardenSyncQueueAggregates = {
-  __typename?: 'WardenSyncQueueAggregates';
-  /** Mean average aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  average?: Maybe<WardenSyncQueueAverageAggregates>;
-  /** Distinct count aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  distinctCount?: Maybe<WardenSyncQueueDistinctCountAggregates>;
-  keys?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  /** Maximum aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  max?: Maybe<WardenSyncQueueMaxAggregates>;
-  /** Minimum aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  min?: Maybe<WardenSyncQueueMinAggregates>;
-  /** Population standard deviation aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  stddevPopulation?: Maybe<WardenSyncQueueStddevPopulationAggregates>;
-  /** Sample standard deviation aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  stddevSample?: Maybe<WardenSyncQueueStddevSampleAggregates>;
-  /** Sum aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  sum?: Maybe<WardenSyncQueueSumAggregates>;
-  /** Population variance aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  variancePopulation?: Maybe<WardenSyncQueueVariancePopulationAggregates>;
-  /** Sample variance aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  varianceSample?: Maybe<WardenSyncQueueVarianceSampleAggregates>;
-};
-
-export type WardenSyncQueueAverageAggregates = {
-  __typename?: 'WardenSyncQueueAverageAggregates';
-  /** Mean average of attempts across the matching connection */
-  attempts?: Maybe<Scalars['BigFloat']['output']>;
-  /** Mean average of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['BigFloat']['output']>;
-};
-
-/**
- * A condition to be used against `WardenSyncQueue` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type WardenSyncQueueCondition = {
-  /** Checks for equality with the object’s `attempts` field. */
-  attempts?: InputMaybe<Scalars['Int']['input']>;
-  /** Checks for equality with the object’s `createdAt` field. */
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `lastError` field. */
-  lastError?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `maxAttempts` field. */
-  maxAttempts?: InputMaybe<Scalars['Int']['input']>;
-  /** Checks for equality with the object’s `nextRetryAt` field. */
-  nextRetryAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `operation` field. */
-  operation?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `rowId` field. */
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** A connection to a list of `WardenSyncQueue` values. */
-export type WardenSyncQueueConnection = {
-  __typename?: 'WardenSyncQueueConnection';
-  /** Aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  aggregates?: Maybe<WardenSyncQueueAggregates>;
-  /** A list of edges which contains the `WardenSyncQueue` and cursor to aid in pagination. */
-  edges: Array<Maybe<WardenSyncQueueEdge>>;
-  /** Grouped aggregates across the matching connection (ignoring before/after/first/last/offset) */
-  groupedAggregates?: Maybe<Array<WardenSyncQueueAggregates>>;
-  /** A list of `WardenSyncQueue` objects. */
-  nodes: Array<Maybe<WardenSyncQueue>>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `WardenSyncQueue` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-
-/** A connection to a list of `WardenSyncQueue` values. */
-export type WardenSyncQueueConnectionGroupedAggregatesArgs = {
-  groupBy: Array<WardenSyncQueueGroupBy>;
-  having?: InputMaybe<WardenSyncQueueHavingInput>;
-};
-
-export type WardenSyncQueueDistinctCountAggregates = {
-  __typename?: 'WardenSyncQueueDistinctCountAggregates';
-  /** Distinct count of attempts across the matching connection */
-  attempts?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of createdAt across the matching connection */
-  createdAt?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of lastError across the matching connection */
-  lastError?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of nextRetryAt across the matching connection */
-  nextRetryAt?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of operation across the matching connection */
-  operation?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of payload across the matching connection */
-  payload?: Maybe<Scalars['BigInt']['output']>;
-  /** Distinct count of rowId across the matching connection */
-  rowId?: Maybe<Scalars['BigInt']['output']>;
-};
-
-/** A `WardenSyncQueue` edge in the connection. */
-export type WardenSyncQueueEdge = {
-  __typename?: 'WardenSyncQueueEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `WardenSyncQueue` at the end of the edge. */
-  node?: Maybe<WardenSyncQueue>;
-};
-
-/** A filter to be used against `WardenSyncQueue` object types. All fields are combined with a logical ‘and.’ */
-export type WardenSyncQueueFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<WardenSyncQueueFilter>>;
-  /** Filter by the object’s `attempts` field. */
-  attempts?: InputMaybe<IntFilter>;
-  /** Filter by the object’s `createdAt` field. */
-  createdAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `lastError` field. */
-  lastError?: InputMaybe<StringFilter>;
-  /** Filter by the object’s `maxAttempts` field. */
-  maxAttempts?: InputMaybe<IntFilter>;
-  /** Filter by the object’s `nextRetryAt` field. */
-  nextRetryAt?: InputMaybe<DatetimeFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<WardenSyncQueueFilter>;
-  /** Filter by the object’s `operation` field. */
-  operation?: InputMaybe<StringFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<WardenSyncQueueFilter>>;
-  /** Filter by the object’s `rowId` field. */
-  rowId?: InputMaybe<UuidFilter>;
-};
-
-/** Grouping methods for `WardenSyncQueue` for usage during aggregation. */
-export enum WardenSyncQueueGroupBy {
-  Attempts = 'ATTEMPTS',
-  CreatedAt = 'CREATED_AT',
-  CreatedAtTruncatedToDay = 'CREATED_AT_TRUNCATED_TO_DAY',
-  CreatedAtTruncatedToHour = 'CREATED_AT_TRUNCATED_TO_HOUR',
-  LastError = 'LAST_ERROR',
-  MaxAttempts = 'MAX_ATTEMPTS',
-  NextRetryAt = 'NEXT_RETRY_AT',
-  NextRetryAtTruncatedToDay = 'NEXT_RETRY_AT_TRUNCATED_TO_DAY',
-  NextRetryAtTruncatedToHour = 'NEXT_RETRY_AT_TRUNCATED_TO_HOUR',
-  Operation = 'OPERATION',
-  Payload = 'PAYLOAD'
-}
-
-export type WardenSyncQueueHavingAverageInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingDistinctCountInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-/** Conditions for `WardenSyncQueue` aggregates. */
-export type WardenSyncQueueHavingInput = {
-  AND?: InputMaybe<Array<WardenSyncQueueHavingInput>>;
-  OR?: InputMaybe<Array<WardenSyncQueueHavingInput>>;
-  average?: InputMaybe<WardenSyncQueueHavingAverageInput>;
-  distinctCount?: InputMaybe<WardenSyncQueueHavingDistinctCountInput>;
-  max?: InputMaybe<WardenSyncQueueHavingMaxInput>;
-  min?: InputMaybe<WardenSyncQueueHavingMinInput>;
-  stddevPopulation?: InputMaybe<WardenSyncQueueHavingStddevPopulationInput>;
-  stddevSample?: InputMaybe<WardenSyncQueueHavingStddevSampleInput>;
-  sum?: InputMaybe<WardenSyncQueueHavingSumInput>;
-  variancePopulation?: InputMaybe<WardenSyncQueueHavingVariancePopulationInput>;
-  varianceSample?: InputMaybe<WardenSyncQueueHavingVarianceSampleInput>;
-};
-
-export type WardenSyncQueueHavingMaxInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingMinInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingStddevPopulationInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingStddevSampleInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingSumInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingVariancePopulationInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-export type WardenSyncQueueHavingVarianceSampleInput = {
-  attempts?: InputMaybe<HavingIntFilter>;
-  createdAt?: InputMaybe<HavingDatetimeFilter>;
-  maxAttempts?: InputMaybe<HavingIntFilter>;
-  nextRetryAt?: InputMaybe<HavingDatetimeFilter>;
-};
-
-/** An input for mutations affecting `WardenSyncQueue` */
-export type WardenSyncQueueInput = {
-  attempts?: InputMaybe<Scalars['Int']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  lastError?: InputMaybe<Scalars['String']['input']>;
-  maxAttempts?: InputMaybe<Scalars['Int']['input']>;
-  nextRetryAt?: InputMaybe<Scalars['Datetime']['input']>;
-  operation: Scalars['String']['input'];
-  payload: Scalars['JSON']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-export type WardenSyncQueueMaxAggregates = {
-  __typename?: 'WardenSyncQueueMaxAggregates';
-  /** Maximum of attempts across the matching connection */
-  attempts?: Maybe<Scalars['Int']['output']>;
-  /** Maximum of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['Int']['output']>;
-};
-
-export type WardenSyncQueueMinAggregates = {
-  __typename?: 'WardenSyncQueueMinAggregates';
-  /** Minimum of attempts across the matching connection */
-  attempts?: Maybe<Scalars['Int']['output']>;
-  /** Minimum of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['Int']['output']>;
-};
-
-/** Methods to use when ordering `WardenSyncQueue`. */
-export enum WardenSyncQueueOrderBy {
-  AttemptsAsc = 'ATTEMPTS_ASC',
-  AttemptsDesc = 'ATTEMPTS_DESC',
-  CreatedAtAsc = 'CREATED_AT_ASC',
-  CreatedAtDesc = 'CREATED_AT_DESC',
-  LastErrorAsc = 'LAST_ERROR_ASC',
-  LastErrorDesc = 'LAST_ERROR_DESC',
-  MaxAttemptsAsc = 'MAX_ATTEMPTS_ASC',
-  MaxAttemptsDesc = 'MAX_ATTEMPTS_DESC',
-  Natural = 'NATURAL',
-  NextRetryAtAsc = 'NEXT_RETRY_AT_ASC',
-  NextRetryAtDesc = 'NEXT_RETRY_AT_DESC',
-  OperationAsc = 'OPERATION_ASC',
-  OperationDesc = 'OPERATION_DESC',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  RowIdAsc = 'ROW_ID_ASC',
-  RowIdDesc = 'ROW_ID_DESC'
-}
-
-/** Represents an update to a `WardenSyncQueue`. Fields that are set will be updated. */
-export type WardenSyncQueuePatch = {
-  attempts?: InputMaybe<Scalars['Int']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  lastError?: InputMaybe<Scalars['String']['input']>;
-  maxAttempts?: InputMaybe<Scalars['Int']['input']>;
-  nextRetryAt?: InputMaybe<Scalars['Datetime']['input']>;
-  operation?: InputMaybe<Scalars['String']['input']>;
-  payload?: InputMaybe<Scalars['JSON']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-export type WardenSyncQueueStddevPopulationAggregates = {
-  __typename?: 'WardenSyncQueueStddevPopulationAggregates';
-  /** Population standard deviation of attempts across the matching connection */
-  attempts?: Maybe<Scalars['BigFloat']['output']>;
-  /** Population standard deviation of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['BigFloat']['output']>;
-};
-
-export type WardenSyncQueueStddevSampleAggregates = {
-  __typename?: 'WardenSyncQueueStddevSampleAggregates';
-  /** Sample standard deviation of attempts across the matching connection */
-  attempts?: Maybe<Scalars['BigFloat']['output']>;
-  /** Sample standard deviation of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['BigFloat']['output']>;
-};
-
-export type WardenSyncQueueSumAggregates = {
-  __typename?: 'WardenSyncQueueSumAggregates';
-  /** Sum of attempts across the matching connection */
-  attempts: Scalars['BigInt']['output'];
-  /** Sum of maxAttempts across the matching connection */
-  maxAttempts: Scalars['BigInt']['output'];
-};
-
-export type WardenSyncQueueVariancePopulationAggregates = {
-  __typename?: 'WardenSyncQueueVariancePopulationAggregates';
-  /** Population variance of attempts across the matching connection */
-  attempts?: Maybe<Scalars['BigFloat']['output']>;
-  /** Population variance of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['BigFloat']['output']>;
-};
-
-export type WardenSyncQueueVarianceSampleAggregates = {
-  __typename?: 'WardenSyncQueueVarianceSampleAggregates';
-  /** Sample variance of attempts across the matching connection */
-  attempts?: Maybe<Scalars['BigFloat']['output']>;
-  /** Sample variance of maxAttempts across the matching connection */
-  maxAttempts?: Maybe<Scalars['BigFloat']['output']>;
-};
-
 export type AttachmentFragment = { __typename?: 'Attachment', rowId: string, url: string, mimeType: string, kind: string, width?: number | null, height?: number | null, fileSize?: number | null, lqip?: string | null };
 
 export type CommentFragment = { __typename?: 'Comment', rowId: string, message?: string | null, createdAt: Date, user?: { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, avatarUrl?: string | null } | null, childComments: { __typename?: 'CommentConnection', totalCount: number } };
@@ -10430,7 +8847,7 @@ export type ProjectFragment = { __typename?: 'Project', rowId: string, name: str
 
 export type ReplyFragment = { __typename?: 'Comment', rowId: string, parentId?: string | null, message?: string | null, createdAt: Date, user?: { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, avatarUrl?: string | null } | null };
 
-export type UserFragment = { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, name: string, email: string, avatarUrl?: string | null };
+export type UserFragment = { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, name: string, email?: string | null, avatarUrl?: string | null };
 
 export type CreateAttachmentMutationVariables = Exact<{
   input: CreateAttachmentInput;
@@ -10784,14 +9201,7 @@ export type UserQueryVariables = Exact<{
 }>;
 
 
-export type UserQuery = { __typename?: 'Query', userByIdentityProviderId?: { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, name: string, email: string, avatarUrl?: string | null } | null };
-
-export type UserByEmailQueryVariables = Exact<{
-  email: Scalars['String']['input'];
-}>;
-
-
-export type UserByEmailQuery = { __typename?: 'Query', userByEmail?: { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, name: string, email: string } | null };
+export type UserQuery = { __typename?: 'Query', userByIdentityProviderId?: { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, name: string, email?: string | null, avatarUrl?: string | null } | null };
 
 export type WorkspaceQueryVariables = Exact<{
   organizationId: Scalars['UUID']['input'];
@@ -11526,17 +9936,6 @@ export const UserDocument = gql`
   }
 }
     ${UserFragmentDoc}`;
-export const UserByEmailDocument = gql`
-    query userByEmail($email: String!) {
-  userByEmail(email: $email) {
-    rowId
-    identityProviderId
-    username
-    name
-    email
-  }
-}
-    `;
 export const WorkspaceDocument = gql`
     query Workspace($organizationId: UUID!) {
   projects(
@@ -11721,9 +10120,6 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     },
     User(variables: UserQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<UserQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<UserQuery>({ document: UserDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'User', 'query', variables);
-    },
-    userByEmail(variables: UserByEmailQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<UserByEmailQuery> {
-      return withWrapper((wrappedRequestHeaders) => client.request<UserByEmailQuery>({ document: UserByEmailDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'userByEmail', 'query', variables);
     },
     Workspace(variables: WorkspaceQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<WorkspaceQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<WorkspaceQuery>({ document: WorkspaceDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'Workspace', 'query', variables);
