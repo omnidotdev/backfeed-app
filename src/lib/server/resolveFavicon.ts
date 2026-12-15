@@ -1,6 +1,23 @@
+import { safeFetch } from "@omnidotdev/providers/net";
 import sharp from "sharp";
 
-import { safeFetch } from "@/lib/server/ssrf";
+import type { SafeFetchOptions } from "@omnidotdev/providers/net";
+
+/**
+ * How a site's page and icons are fetched, through the shared SSRF guard: http
+ * or https on the standard web ports, public addresses only (an IP literal
+ * judged by its address), every redirect hop checked, one 5 second deadline
+ */
+const FAVICON_FETCH: SafeFetchOptions = {
+  requireHttps: false,
+  allowedPorts: [80, 443],
+  allowIpLiterals: true,
+  maxRedirects: 3,
+  timeoutMs: 5_000,
+  requireOk: true,
+};
+
+const USER_AGENT = "BackfeedFaviconBot/1.0 (+https://backfeed.omni.dev)";
 
 /** A favicon ready to serve: image bytes plus the content type to send. */
 export interface ResolvedFavicon {
@@ -109,12 +126,15 @@ export const resolveFavicon = async (
   const iconUrls: string[] = [];
 
   try {
-    const page = await safeFetch(origin.toString(), {
-      accept: "text/html,application/xhtml+xml",
+    const page = await safeFetch(origin, {
+      ...FAVICON_FETCH,
+      headers: {
+        accept: "text/html,application/xhtml+xml",
+        "user-agent": USER_AGENT,
+      },
       maxBytes: 1_000_000,
     });
-    const html = new TextDecoder().decode(page.body);
-    iconUrls.push(...parseIconLinks(html, page.finalUrl));
+    iconUrls.push(...parseIconLinks(page.text(), page.url));
   } catch {
     // page fetch or parse failed; the conventional fallback below still applies
   }
@@ -124,7 +144,8 @@ export const resolveFavicon = async (
   for (const iconUrl of [...new Set(iconUrls)]) {
     try {
       const icon = await safeFetch(iconUrl, {
-        accept: "image/*",
+        ...FAVICON_FETCH,
+        headers: { accept: "image/*", "user-agent": USER_AGENT },
         maxBytes: 512_000,
       });
       if (!icon.body.byteLength) continue;
