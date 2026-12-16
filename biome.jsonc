@@ -12,7 +12,8 @@
       "!!**/generated",
       "!!public",
       "!!src/routeTree.gen.ts",
-      "!!.changeset"
+      "!!.changeset",
+      "!!LICENSE.md"
     ]
   },
   "assist": {
