@@ -73,7 +73,10 @@ const auth = betterAuth({
           ],
           accessType: "offline",
           pkce: true,
-          prompt: "login",
+          // No forced `prompt`: a live Omni session signs the user straight
+          // in. Switching accounts goes through `switchAccount`
+          // (`prompt=select_account`), and sign-out ends the Omni session too,
+          // so another account can sign in afterwards
           // Map OIDC standard claims to Better Auth user fields
           // TODO: Check if BA genericOAuth should auto-map `picture` → `image` by default
           mapProfileToUser: (profile) => ({
