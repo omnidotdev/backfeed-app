@@ -15,7 +15,11 @@ import type { MemberRole } from "@/lib/util/orgRoles";
 // list members.
 
 const getOrganizationBySlugSchema = z.object({
-  slug: z.string().min(1),
+  // handles are stored lowercase
+  slug: z
+    .string()
+    .min(1)
+    .transform((slug) => slug.toLowerCase()),
 });
 
 /**
