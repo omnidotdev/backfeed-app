@@ -1,5 +1,19 @@
 # @omnidotdev/backfeed-app
 
+## 0.2.4
+
+### Patch Changes
+
+- [#300](https://github.com/omnidotdev/backfeed-app/pull/300) [`378d91f`](https://github.com/omnidotdev/backfeed-app/commit/378d91f37fd73b2cefb895fce3e7dc707276dc80) Thanks [@coopbri](https://github.com/coopbri)! - Signing in to Backfeed works again. After the last update, signing in could bring you back to the same page still signed out; Backfeed now picks up your sign-in as before.
+
+- [#306](https://github.com/omnidotdev/backfeed-app/pull/306) [`84b86a4`](https://github.com/omnidotdev/backfeed-app/commit/84b86a4a712f884ac593c23b21cc936e7366695a) Thanks [@coopbri](https://github.com/coopbri)! - The app now serves its own robots.txt and sitemap.xml, so search engines find its public pages at their current address. The structured data in each page's head is now escaped safely.
+
+- [#305](https://github.com/omnidotdev/backfeed-app/pull/305) [`4061351`](https://github.com/omnidotdev/backfeed-app/commit/4061351d36f7afd0c8ddd48ed6bc534952100379) Thanks [@coopbri](https://github.com/coopbri)! - Website icon fetches now connect only to the address that passed the safety check, so a site cannot switch its DNS answer to reach a private network.
+
+- [#307](https://github.com/omnidotdev/backfeed-app/pull/307) [`a72c0f0`](https://github.com/omnidotdev/backfeed-app/commit/a72c0f04209b04727ff7194f13df3245a9543f83) Thanks [@coopbri](https://github.com/coopbri)! - Signing in now uses your existing Omni session instead of asking for your password again. Use "Switch account" or sign out to sign in as someone else.
+
+- [#308](https://github.com/omnidotdev/backfeed-app/pull/308) [`4a055f4`](https://github.com/omnidotdev/backfeed-app/commit/4a055f407af35847302af290fc15822276937061) Thanks [@coopbri](https://github.com/coopbri)! - Stay signed in when you sign in to another Omni app.
+
 ## 0.2.3
 
 ### Patch Changes
