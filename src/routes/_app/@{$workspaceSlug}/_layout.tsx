@@ -1,5 +1,11 @@
+import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
 import { publicWorkspaceLinks } from "@omnidotdev/providers/workspace-links";
-import { Outlet, createFileRoute, notFound } from "@tanstack/react-router";
+import {
+  Outlet,
+  createFileRoute,
+  notFound,
+  redirect,
+} from "@tanstack/react-router";
 
 import { isAdminOrOwner, isOwner } from "@/lib/permissions";
 import {
@@ -10,6 +16,8 @@ import {
 
 import type { IdpRole } from "@/lib/permissions";
 
+const toLowercase = createLowercaseRedirect({ redirect });
+
 /** How long a workspace or member-role lookup is reused across navigations. */
 const LOOKUP_STALE_TIME = 60 * 1000;
 
@@ -17,7 +25,12 @@ export const Route = createFileRoute("/_app/@{$workspaceSlug}/_layout")({
   beforeLoad: async ({
     context: { session, queryClient },
     params: { workspaceSlug },
+    location,
   }) => {
+    // `/@Acme/roadmap` moves to `/@acme/roadmap` for good. Only the handle:
+    // project slugs are lowercase from this app, but the API does not enforce it
+    toLowercase({ location });
+
     const isAuthenticated = !!session;
     // The IDP user id; equals a Gatekeeper member row's `userId`.
     const userIdpId = session?.user?.identityProviderId;
