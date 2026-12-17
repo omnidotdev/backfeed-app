@@ -18,4 +18,20 @@ const extractGraphqlErrorMessage = (error: unknown): string | undefined => {
   return undefined;
 };
 
+/**
+ * The server's message when content moderation refused the submitted text
+ * (`CONTENT_REFUSED`), written for people and safe to show as is. Returns
+ * `undefined` for any other failure, so callers keep their own fallback copy
+ * and internals never reach the screen
+ */
+export const contentRefusedMessage = (error: unknown): string | undefined => {
+  if (!(error instanceof ClientError)) return undefined;
+
+  const refusal = error.response?.errors?.find(
+    (err) => err.extensions?.code === "CONTENT_REFUSED",
+  );
+
+  return refusal?.message?.trim() || undefined;
+};
+
 export default extractGraphqlErrorMessage;
