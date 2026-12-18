@@ -78,10 +78,21 @@ export const PRICING_MATRIX_ROWS: FeatureRow[] = [
     },
   },
   {
-    id: "aiTriage",
-    label: labels.aiTriage,
+    id: "aiDuplicateDetection",
+    label: labels.aiDuplicateDetection,
+    values: { free: false, pro: true, team: true },
+  },
+  {
+    id: "aiTaggingSentiment",
+    label: labels.aiTaggingSentiment,
     comingSoon: true,
-    values: { free: false, pro: true, team: limitLabels.largerAllowance },
+    values: { free: false, pro: true, team: true },
+  },
+  {
+    id: "aiTriageAllowance",
+    label: labels.aiTriageAllowance,
+    comingSoon: true,
+    values: { free: false, pro: false, team: true },
   },
   {
     id: "multiSourceIngestion",

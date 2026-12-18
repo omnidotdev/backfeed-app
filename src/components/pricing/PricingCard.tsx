@@ -12,7 +12,7 @@ import {
   useRouteContext,
   useSearch,
 } from "@tanstack/react-router";
-import { HiLockOpen, HiSparkles } from "react-icons/hi2";
+import { HiLockOpen, HiUserGroup } from "react-icons/hi2";
 import { LuCheck, LuClockAlert, LuPlus } from "react-icons/lu";
 import { match } from "ts-pattern";
 
@@ -56,10 +56,9 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
   const isFreeTier = tier === Tier.Free;
   const isTeamTier = tier === Tier.Team;
   const isRecommendedTier = isTeamTier;
-  const isEnterpriseTier = tier === Tier.Enterprise;
 
   const ActionIcon = match(tier)
-    .with(Tier.Team, () => HiSparkles)
+    .with(Tier.Team, () => HiUserGroup)
     .with(Tier.Pro, () => HiLockOpen)
     .otherwise(() => undefined);
 
@@ -74,7 +73,7 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
     return "free";
   };
 
-  const TIER_ORDER = [Tier.Free, Tier.Pro, Tier.Team, Tier.Enterprise];
+  const TIER_ORDER = [Tier.Free, Tier.Pro, Tier.Team];
   const getTierIndex = (t: string): number => TIER_ORDER.indexOf(t as Tier);
 
   // Offer every workspace, upgradeable ones first; one already on this tier or
@@ -173,17 +172,11 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
 
   // Show dropdown if authenticated, has upgradeable orgs or can create new, paid tier, billing enabled
   const showDropdown =
-    !!session &&
-    !isFreeTier &&
-    !isEnterpriseTier &&
-    hasBilling &&
-    !!session.organizations?.length;
+    !!session && !isFreeTier && hasBilling && !!session.organizations?.length;
 
   const buttonContent = isFreeTier
     ? "Get Started"
-    : isEnterpriseTier
-      ? app.pricingPage.pricingCard.enterprise
-      : `Continue with ${capitalizeFirstLetter(tier)}`;
+    : `Continue with ${capitalizeFirstLetter(tier)}`;
 
   const buttonClassName = isRecommendedTier
     ? "bg-primary text-primary-foreground hover:bg-primary/90"
@@ -199,7 +192,7 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
       )}
       {...rest}
     >
-      {(isRecommendedTier || isFreeTier || isEnterpriseTier) && (
+      {(isRecommendedTier || isFreeTier) && (
         <Badge
           className={cn(
             "-top-3 -translate-x-1/2 absolute left-1/2 z-10 whitespace-nowrap rounded-full border-none px-3 py-1 font-semibold text-xs shadow-sm",
@@ -210,9 +203,7 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
         >
           {isRecommendedTier
             ? app.pricingPage.pricingTiers.recommended
-            : isFreeTier
-              ? "No credit card required"
-              : app.pricingPage.pricingTiers.comingSoon}
+            : "No credit card required"}
         </Badge>
       )}
 
@@ -229,20 +220,18 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
 
           <div className="inline-flex items-center gap-2">
             <h3 className="font-bold text-4xl">
-              {!isEnterpriseTier && <sup className="text-lg">$</sup>}
+              <sup className="text-lg">$</sup>
 
               {price ? price.unit_amount! / 100 : 0}
             </h3>
 
-            {!isEnterpriseTier && (
-              <span className="mt-2 ml-[-0.375rem] text-foreground-subtle text-lg">
-                {!isFreeTier &&
-                  (isPerMonthPricing
-                    ? `/${app.pricingPage.pricingCard.month}`
-                    : `/${app.pricingPage.pricingCard.year}`)}
-                {isFreeTier && "/forever"}
-              </span>
-            )}
+            <span className="mt-2 ml-[-0.375rem] text-foreground-subtle text-lg">
+              {!isFreeTier &&
+                (isPerMonthPricing
+                  ? `/${app.pricingPage.pricingCard.month}`
+                  : `/${app.pricingPage.pricingCard.year}`)}
+              {isFreeTier && "/forever"}
+            </span>
           </div>
 
           {showDropdown ? (
@@ -297,14 +286,6 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
                   <Link to="/workspaces">Go to Workspaces</Link>
                 </Button>
               )
-            ) : isEnterpriseTier ? (
-              <Button
-                className={cn("w-full text-lg", buttonClassName)}
-                variant={isRecommendedTier ? "solid" : "outline"}
-                disabled
-              >
-                {app.pricingPage.pricingCard.enterprise}
-              </Button>
             ) : hasBilling && planUrl() ? (
               // Paid tier without workspaces: the hub asks which workspace
               <Button
@@ -331,7 +312,6 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
             // Not logged in
             <Button
               className={cn("w-full text-lg", buttonClassName)}
-              disabled={isEnterpriseTier}
               variant={isRecommendedTier ? "solid" : "outline"}
               onClick={() =>
                 signIn({
@@ -342,9 +322,7 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
             >
               {ActionIcon && <ActionIcon className="size-4" />}
 
-              {isEnterpriseTier
-                ? app.pricingPage.pricingCard.enterprise
-                : app.pricingPage.pricingCard.getStarted}
+              {app.pricingPage.pricingCard.getStarted}
             </Button>
           )}
         </div>
@@ -358,14 +336,10 @@ const PricingCard = ({ price, orgSubscriptions = {}, ...rest }: Props) => {
               const isComingSoon = feature.name?.includes("coming soon");
 
               const iconColor = match({
-                isEnterpriseTier,
                 isRecommendedTier,
                 isComingSoon,
               })
-                .with(
-                  { isComingSoon: true, isEnterpriseTier: false },
-                  () => "text-yellow-500",
-                )
+                .with({ isComingSoon: true }, () => "text-yellow-500")
                 .with(
                   { isRecommendedTier: true },
                   () => "text-[var(--colors-brand-primary)]",

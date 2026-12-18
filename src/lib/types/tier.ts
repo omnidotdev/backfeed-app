@@ -7,5 +7,4 @@ export enum Tier {
   Free = "free",
   Pro = "pro",
   Team = "team",
-  Enterprise = "enterprise",
 }
