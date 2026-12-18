@@ -25,6 +25,7 @@ import type {
 
 /** Maximum number of comments allowed on free tier */
 // FALLBACK ONLY -- source of truth is Omni API plan_feature (kind="operational") via Aether entitlements
+// catalog-snapshot: backfeed max_comments_per_post (omni-api planConfigs.ts)
 const MAX_FREE_TIER_COMMENTS = 50;
 
 export const infiniteCommentsOptions = (variables: CommentsQueryVariables) =>

@@ -4,6 +4,7 @@ type MarketingFeature = { name?: string | null };
 /**
  * Default product details for the free tier.
  */
+// catalog-snapshot: backfeed features (omni-api planConfigs.ts)
 export const FREE_PRODUCT_DETAILS = {
   description: "Start collecting feedback",
   marketing_features: [
