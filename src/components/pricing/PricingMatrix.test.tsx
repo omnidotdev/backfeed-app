@@ -39,13 +39,23 @@ describe("PricingMatrix", () => {
     expect(free("unlimitedFeedback")).toBe(true);
   });
 
+  it("shows AI duplicate detection as live on Pro and Team", () => {
+    const row = PRICING_MATRIX_ROWS.find(
+      (r) => r.id === "aiDuplicateDetection",
+    );
+
+    expect(row?.comingSoon).toBeUndefined();
+    expect(row?.values).toEqual({ free: false, pro: true, team: true });
+  });
+
   it("keeps unbuilt catalog features marked coming soon", () => {
     const comingSoon = PRICING_MATRIX_ROWS.filter((row) => row.comingSoon).map(
       ({ id }) => id,
     );
 
     expect(comingSoon).toEqual([
-      "aiTriage",
+      "aiTaggingSentiment",
+      "aiTriageAllowance",
       "multiSourceIngestion",
       "themeClustering",
       "productReviews",

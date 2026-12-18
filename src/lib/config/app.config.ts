@@ -651,8 +651,6 @@ const app = {
       month: "month",
       year: "year",
       getStarted: "Get started",
-      enterprise: "Contact sales",
-      customPricing: "Custom",
     },
     pricingMatrix: {
       feature: "Feature",
@@ -662,7 +660,9 @@ const app = {
         unlimitedFeedback: "Unlimited feedback submissions",
         feedbackCapture: "In-app & email feedback capture",
         members: "Members",
-        aiTriage: "AI feedback triage: auto-tag, sentiment & dedupe",
+        aiDuplicateDetection: "AI duplicate detection",
+        aiTaggingSentiment: "AI auto-tagging and sentiment",
+        aiTriageAllowance: "Larger AI feedback triage allowance",
         multiSourceIngestion:
           "Multi-source ingestion: social, app store & chat",
         themeClustering: "Theme clustering & summaries",
@@ -675,12 +675,10 @@ const app = {
         upToTwo: "Up to 2",
         upToTen: "Up to 10",
         unlimited: "Unlimited",
-        largerAllowance: "Larger allowance",
       },
     },
     pricingTiers: {
       recommended: "Recommended",
-      comingSoon: "Coming Soon",
     },
     pricingFaq: {
       FAQ: "Frequently Asked Questions",
@@ -691,7 +689,7 @@ const app = {
         },
         {
           title: "What payment methods do you accept?",
-          body: "We accept a wide variety of payment methods, including all major credit card providers and PayPal.",
+          body: "We accept all major credit and debit cards.",
         },
         {
           title: "What happens to my data if I cancel?",
