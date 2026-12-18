@@ -26,6 +26,7 @@ export const FeatureKey = {
  * FALLBACK ONLY -- source of truth is Omni API plan_feature. Each value mirrors
  * the catalog free tier (omni-api planConfigs, backfeed block)
  */
+// catalog-snapshot: backfeed max_projects max_feedback_users max_comments_per_post (omni-api planConfigs.ts)
 const FALLBACK_LIMITS: Record<string, number> = {
   [FeatureKey.MaxProjects]: MAX_NUMBER_OF_PROJECTS,
   // feedback is unlimited on every tier (-1)

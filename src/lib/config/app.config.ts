@@ -644,6 +644,7 @@ const app = {
         "Start for free. As your business grows, upgrade to fit your needs.",
       monthly: "Monthly",
       annual: "Annual",
+      // catalog-snapshot: backfeed monthlyPrice yearlyPrice (omni-api planConfigs.ts)
       savings: "save 17%",
     },
     pricingCard: {
@@ -655,6 +656,7 @@ const app = {
     pricingMatrix: {
       feature: "Feature",
       // labels mirror the catalog SSOT feature lines (omni-api planConfigs, backfeed block)
+      // catalog-snapshot: backfeed features (omni-api planConfigs.ts)
       features: {
         projects: "Projects",
         unlimitedFeedback: "Unlimited feedback submissions",

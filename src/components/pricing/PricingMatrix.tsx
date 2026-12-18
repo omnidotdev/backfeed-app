@@ -48,6 +48,7 @@ export const PRICING_MATRIX_TIERS: { id: TierId; name: string }[] = [
  * (omni-api planConfigs, backfeed block); edit the catalog first, then this
  * list. "Coming soon" follows the catalog's own markers
  */
+// catalog-snapshot: backfeed features max_projects max_members (omni-api planConfigs.ts)
 export const PRICING_MATRIX_ROWS: FeatureRow[] = [
   {
     id: "projects",
