@@ -660,7 +660,8 @@ const app = {
       features: {
         projects: "Projects",
         unlimitedFeedback: "Unlimited feedback submissions",
-        feedbackCapture: "In-app & email feedback capture",
+        feedbackBoards: "Feedback boards with voting",
+        emailCapture: "Email feedback capture",
         members: "Members",
         aiDuplicateDetection: "AI duplicate detection",
         aiTaggingSentiment: "AI auto-tagging and sentiment",

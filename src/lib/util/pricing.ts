@@ -10,7 +10,8 @@ export const FREE_PRODUCT_DETAILS = {
   marketing_features: [
     { name: "Up to 2 projects" },
     { name: "Unlimited feedback submissions" },
-    { name: "In-app & email feedback capture" },
+    { name: "Feedback boards with voting" },
+    { name: "Email feedback capture (coming soon)" },
     { name: "Unlimited members" },
   ],
 };
