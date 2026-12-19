@@ -37,6 +37,10 @@ describe("PricingMatrix", () => {
     expect(free("members")).toBe("Unlimited");
     expect(freeFeatures).toContain("Unlimited feedback submissions");
     expect(free("unlimitedFeedback")).toBe(true);
+    expect(freeFeatures).toContain("Feedback boards with voting");
+    expect(free("feedbackBoards")).toBe(true);
+    expect(freeFeatures).toContain("Email feedback capture (coming soon)");
+    expect(free("emailCapture")).toBe(true);
   });
 
   it("shows AI duplicate detection as live on Pro and Team", () => {
@@ -54,6 +58,7 @@ describe("PricingMatrix", () => {
     );
 
     expect(comingSoon).toEqual([
+      "emailCapture",
       "aiTaggingSentiment",
       "aiTriageAllowance",
       "multiSourceIngestion",
