@@ -1,5 +1,17 @@
 # @omnidotdev/backfeed-app
 
+## 0.2.5
+
+### Patch Changes
+
+- [#314](https://github.com/omnidotdev/backfeed-app/pull/314) [`9601bb9`](https://github.com/omnidotdev/backfeed-app/commit/9601bb97d29d569678617cf36cb202b91a57b168) Thanks [@coopbri](https://github.com/coopbri)! - The pricing page now lists feedback boards with voting on every plan, and marks email feedback capture as coming soon.
+
+- [#311](https://github.com/omnidotdev/backfeed-app/pull/311) [`3415ac6`](https://github.com/omnidotdev/backfeed-app/commit/3415ac6856c8c7dc8ce078b609e4c89393929f09) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#309](https://github.com/omnidotdev/backfeed-app/pull/309) [`38218f9`](https://github.com/omnidotdev/backfeed-app/commit/38218f9bc9b8bc3d0d9efa89b120197daf42df9b) Thanks [@coopbri](https://github.com/coopbri)! - When a comment or reply is not allowed, the error now says so instead of showing a generic message.
+
+- [#313](https://github.com/omnidotdev/backfeed-app/pull/313) [`bc42465`](https://github.com/omnidotdev/backfeed-app/commit/bc42465a582eb94ed66948ecbe8ced0833186f6b) Thanks [@coopbri](https://github.com/coopbri)! - The pricing table now shows AI duplicate detection as available on Pro and Team, with auto-tagging, sentiment and a larger Team allowance marked coming soon, and the FAQ no longer mentions PayPal.
+
 ## 0.2.4
 
 ### Patch Changes
