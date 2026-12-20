@@ -17,7 +17,7 @@ import {
 } from "@/lib/options/comments";
 import { feedbackByIdOptions } from "@/lib/options/feedback";
 import { projectIssueRefsOptions } from "@/lib/options/issueReferences";
-import { contentRefusedMessage } from "@/lib/util/graphqlError";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import toaster from "@/lib/util/toaster";
 
 import type {
@@ -126,12 +126,12 @@ const CreateComment = ({ canCreateComment, mentionableUsers }: Props) => {
             description:
               app.postPage.comments.createComment.success.description,
           },
-          error: (error) => ({
-            title: app.postPage.comments.createComment.error.title,
-            description:
-              contentRefusedMessage(error) ??
-              app.postPage.comments.createComment.error.description,
-          }),
+          error: (error) =>
+            contentCheckToastFor(error, "text") ?? {
+              title: app.postPage.comments.createComment.error.title,
+              description:
+                app.postPage.comments.createComment.error.description,
+            },
         },
       ),
   });

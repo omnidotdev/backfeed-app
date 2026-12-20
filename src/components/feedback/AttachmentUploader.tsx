@@ -18,6 +18,7 @@ import {
   measureImageDimensions,
   uploadAttachment,
 } from "@/lib/media/uploadAttachment";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import toaster from "@/lib/util/toaster";
 import cn from "@/lib/utils";
 
@@ -111,7 +112,12 @@ const AttachmentUploader = ({
         ),
       );
 
-      toaster.error({ title: "Upload failed", description: message });
+      toaster.error(
+        contentCheckToastFor(error, "image") ?? {
+          title: "Upload failed",
+          description: message,
+        },
+      );
     }
   };
 

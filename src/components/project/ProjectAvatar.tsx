@@ -6,6 +6,7 @@ import { LuImagePlus, LuTrash2 } from "react-icons/lu";
 import { useUpdateProjectMutation } from "@/generated/graphql";
 import { ATTACHMENT_LIMITS, validateFile } from "@/lib/media/mediaConfig";
 import { uploadAttachment } from "@/lib/media/uploadAttachment";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import toaster from "@/lib/util/toaster";
 
 interface Props {
@@ -51,8 +52,12 @@ const ProjectAvatar = ({ projectId, name, image }: Props) => {
       const { url } = await uploadAttachment(file);
       await persist(url);
       toaster.success({ title: "Avatar updated" });
-    } catch {
-      toaster.error({ title: "Could not upload avatar" });
+    } catch (error) {
+      toaster.error(
+        contentCheckToastFor(error, "image") ?? {
+          title: "Could not upload avatar",
+        },
+      );
     } finally {
       setIsBusy(false);
     }
