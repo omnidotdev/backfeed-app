@@ -1,10 +1,12 @@
-import { describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 
 import ContentCheckMessage from "./ContentCheckMessage";
 
 describe("ContentCheckMessage", () => {
+  afterEach(() => cleanup());
+
   it("says the image didn't pass and links support by mail", () => {
     render(<ContentCheckMessage code="content_refused" kind="image" />);
 
