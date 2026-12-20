@@ -35,7 +35,7 @@
     "@lexical/markdown": "0.54.0",
     "@lexical/react": "^0.54.0",
     "@lexical/rich-text": "^0.54.0",
-    "@omnidotdev/providers": "github:omnidotdev/providers#865a12a53fbf3200ae1d65374ac867badd3e94d5",
+    "@omnidotdev/providers": "github:omnidotdev/providers#v0.40.0",
     "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.17.0",
     "@tanstack/react-form": "^1.27.7",
     "@tanstack/react-query": "^5.100.10",
