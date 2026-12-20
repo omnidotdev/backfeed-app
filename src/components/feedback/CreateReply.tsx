@@ -22,7 +22,7 @@ import {
 } from "@/lib/options/comments";
 import { feedbackByIdOptions } from "@/lib/options/feedback";
 import { projectIssueRefsOptions } from "@/lib/options/issueReferences";
-import { contentRefusedMessage } from "@/lib/util/graphqlError";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import toaster from "@/lib/util/toaster";
 
 import type {
@@ -145,12 +145,9 @@ const CreateReply = ({
         }),
         {
           ...app.postPage.comments.createReply,
-          error: (error) => ({
-            ...app.postPage.comments.createReply.error,
-            description:
-              contentRefusedMessage(error) ??
-              app.postPage.comments.createReply.error.description,
-          }),
+          error: (error) =>
+            contentCheckToastFor(error, "text") ??
+            app.postPage.comments.createReply.error,
         },
       ),
   });

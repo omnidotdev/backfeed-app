@@ -1,3 +1,5 @@
+import { toContentCheckCode } from "@omnidotdev/providers/content-check";
+
 import { getSession } from "@/lib/auth/sessionCache";
 import { API_BASE_URL } from "@/lib/config/env.config";
 
@@ -41,9 +43,17 @@ export const uploadAttachment = async (
 
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as {
+      code?: unknown;
       error?: string;
     } | null;
-    throw new Error(body?.error ?? `Upload failed (${response.status})`);
+    const error: Error & { code?: string } = new Error(
+      body?.error ?? `Upload failed (${response.status})`,
+    );
+    // Keep the content check code, so the uploader can show the shared
+    // message with its support link
+    const code = toContentCheckCode(body?.code);
+    if (code) error.code = code;
+    throw error;
   }
 
   return response.json() as Promise<AttachmentUploadResult>;
