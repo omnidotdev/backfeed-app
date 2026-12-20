@@ -1,20 +1,23 @@
-import { afterEach, describe, expect, it, mock } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 
 import { contentCheckCodeOf } from "@omnidotdev/providers/content-check";
 
-// Keep the rest of the module real, since bun shares module mocks across files
-const actualSession = await import("@/lib/auth/sessionCache");
-mock.module("@/lib/auth/sessionCache", () => ({
-  ...actualSession,
-  getSession: async () => ({ session: null }),
-}));
+import { clearCachedSession, setCachedSession } from "@/lib/auth/sessionCache";
+import { uploadAttachment } from "./uploadAttachment";
 
-const { uploadAttachment } = await import("./uploadAttachment");
+// seed the session cache rather than mocking its module: bun shares module
+// mocks across files, which would break the session cache's own tests
+type CachedSession = Parameters<typeof setCachedSession>[0];
 
 const realFetch = globalThis.fetch;
 
+beforeEach(() => {
+  setCachedSession({ session: null } as unknown as CachedSession);
+});
+
 afterEach(() => {
   globalThis.fetch = realFetch;
+  clearCachedSession();
 });
 
 const respondWith = (status: number, body: unknown) => {
