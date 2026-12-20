@@ -5,6 +5,7 @@ import { customSession, genericOAuth } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 import { authCache } from "@/lib/auth/authCache";
+import { betterAuthIpAddress } from "@/lib/auth/clientIp";
 import {
   AUTH_BASE_URL,
   AUTH_CLIENT_ID,
@@ -19,14 +20,12 @@ const { AUTH_SECRET } = process.env;
  */
 const auth = betterAuth({
   advanced: {
-    // Resolve the real client IP from Cloudflare's `cf-connecting-ip` header so
-    // Better Auth rate-limit buckets are keyed per client. Without it, getIp
-    // sees a multi-hop `x-forwarded-for` behind Cloudflare, resolves to null,
-    // and collapses every request into one global shared bucket, sharing the
-    // per-IP browser limits (e.g. /sign-in at 3/10s) across all users
-    ipAddress: {
-      ipAddressHeaders: ["cf-connecting-ip"],
-    },
+    // Resolve the client IP for Better Auth's per-IP rate limits and session
+    // IPs. Provider headers such as `cf-connecting-ip` are believed only when
+    // TRUSTED_PROXY_HEADERS names them (by default only on Kubernetes, where
+    // the Fractal edge overwrites them), so a self-hosted install never keys a
+    // limit on an IP the client chose (see lib/auth/clientIp)
+    ipAddress: betterAuthIpAddress(),
     // use custom cookie prefix to avoid collision with IDP cookies
     cookiePrefix: "backfeed",
   },
