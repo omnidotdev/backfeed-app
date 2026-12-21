@@ -1,27 +1,29 @@
 /**
- * Keyboard shortcuts, mapped to react-hotkeys-hook key strings. Surfaced in the
+ * Keyboard shortcuts, in the TanStack Hotkeys binding format. Surfaced in the
  * UI via the `Kbd` hint chip and the command palette so the app is discoverable
  * and keyboard-driven.
  */
-export enum Hotkeys {
+export const Hotkeys = {
   /** Open the command palette. */
-  CommandPalette = "mod+k",
+  CommandPalette: "Mod+K",
   /** Create a feedback post (on a project board). */
-  CreatePost = "c",
+  CreatePost: "C",
   /** Create a project. */
-  CreateProject = "mod+p",
+  CreateProject: "Mod+P",
   /** Cycle the project board view (List, Grid, Roadmap). */
-  CycleView = "v",
+  CycleView: "V",
   /** Focus the feedback search input. */
-  FocusSearch = "/",
+  FocusSearch: "/",
   /** Toggle the color theme. */
-  ToggleTheme = "t",
-}
+  ToggleTheme: "T",
+} as const;
+
+export type Hotkeys = (typeof Hotkeys)[keyof typeof Hotkeys];
 
 /** Human-facing label for a hotkey, for `Kbd` hints (e.g. "⌘K", "C"). */
 export const hotkeyLabel = (hotkey: Hotkeys): string =>
   hotkey
-    .replace(/\bmod\b/g, "⌘")
+    .replace(/\bmod\b/gi, "⌘")
     .split("+")
     .map((part) => (part.length === 1 ? part.toUpperCase() : part))
     .join("");
