@@ -7,8 +7,8 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@omnidotdev/thornberry/dialog";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { useHotkeys } from "react-hotkeys-hook";
 import { useIsClient } from "usehooks-ts";
 import { z } from "zod";
 
@@ -87,18 +87,16 @@ const CreateProject = ({ workspaceSlug }: Props) => {
     type: DialogType.CreateProject,
   });
 
-  useHotkeys(
-    "mod+p",
+  useHotkey(
+    "Mod+P",
     () => {
       setIsOpen(!isOpen);
       reset();
     },
     {
       enabled: !!organizationId,
-      enableOnFormTags: true,
-      preventDefault: true,
+      ignoreInputs: false,
     },
-    [isOpen, organizationId],
   );
 
   const { mutateAsync: createProject, isPending } = useCreateProjectMutation({

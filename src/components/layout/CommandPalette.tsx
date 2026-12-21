@@ -3,7 +3,7 @@ import { ShortcutsDialog } from "@omnidotdev/thornberry/shortcuts-dialog";
 import {
   GLOBAL_HOTKEYS,
   hotkeyLabel,
-  useHotkeys,
+  useHotkey,
 } from "@omnidotdev/thornberry/use-hotkeys";
 import { useState } from "react";
 import {
@@ -40,10 +40,9 @@ const CommandPalette = () => {
 
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
-  // App-wide theme shortcut, bound once here rather than per toggle button.
-  // react-hotkeys-hook ignores form fields by default, so this never fires
-  // while typing
-  useHotkeys(GLOBAL_HOTKEYS.toggleTheme, toggleTheme, [toggleTheme]);
+  // App-wide theme shortcut, bound once here rather than per toggle button. A
+  // single key never fires while a form field has focus, so typing is unaffected
+  useHotkey(GLOBAL_HOTKEYS.toggleTheme, toggleTheme);
 
   const commands: CommandAction[] = [
     {

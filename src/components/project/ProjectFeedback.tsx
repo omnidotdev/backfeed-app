@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValueText,
 } from "@omnidotdev/thornberry/select";
+import { useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import {
   keepPreviousData,
   useInfiniteQuery,
@@ -30,7 +31,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { LuPlus } from "react-icons/lu";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 
@@ -275,28 +275,16 @@ const ProjectFeedback = () => {
 
   // "C" opens the create-feedback dialog (ignored while typing in a field). only
   // gate on the free-tier limit once signed in
-  useHotkeys(
+  useHotkey(
     Hotkeys.CreatePost,
     () => (!session || canCreateFeedback) && setIsCreateFeedbackOpen(true),
-    { preventDefault: true },
-    [session, canCreateFeedback, setIsCreateFeedbackOpen],
   );
 
   // "V" cycles the board view (ignored while typing in a field)
-  useHotkeys(
-    Hotkeys.CycleView,
-    () => cycleViewState(),
-    { preventDefault: true },
-    [cycleViewState],
-  );
+  useHotkey(Hotkeys.CycleView, () => cycleViewState());
 
   // "/" focuses the feedback search (ignored while already typing in a field)
-  useHotkeys(
-    Hotkeys.FocusSearch,
-    () => searchRef.current?.focus(),
-    { preventDefault: true },
-    [],
-  );
+  useHotkey(Hotkeys.FocusSearch, () => searchRef.current?.focus());
 
   const { data: projectStatuses } = useQuery({
     ...projectStatusesOptions({
