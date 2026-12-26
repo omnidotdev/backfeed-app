@@ -33,7 +33,7 @@ jobs:
     # Pinned: the installed Playwright release cannot install its browser deps on
     # the Ubuntu 26.04 `ubuntu-latest` image. Revisit (back to `ubuntu-latest`)
     # once `@playwright/test` is on a release that supports Ubuntu 26.04
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # TODO enable, disabled for now while E2E tests are simple. No need to shard early
     # strategy:
     # fail-fast: false
