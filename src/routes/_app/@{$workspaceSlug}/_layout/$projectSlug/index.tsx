@@ -6,7 +6,7 @@ import {
   stripSearchParams,
 } from "@tanstack/react-router";
 import { HiBolt, HiFolder, HiOutlineFolder } from "react-icons/hi2";
-import { LuMap, LuRocket, LuSettings } from "react-icons/lu";
+import { LuInbox, LuMap, LuRocket, LuSettings } from "react-icons/lu";
 import { z } from "zod";
 
 import Aggregate from "@/components/dashboard/Aggregate";
@@ -23,6 +23,7 @@ import {
   freeTierFeedbackOptions,
   infiniteFeedbackOptions,
 } from "@/lib/options/feedback";
+import { feedbackIntakeOptions } from "@/lib/options/feedbackInbox";
 import {
   projectMetricsOptions,
   projectOptions,
@@ -188,6 +189,15 @@ function ProjectPage() {
     select: (data) => data?.projects?.nodes?.[0],
   });
 
+  const { data: intake } = useQuery({
+    ...feedbackIntakeOptions({ projectId }),
+    enabled: hasAdminPrivileges,
+    select: (data) => ({
+      isOn: !!data?.project?.intakeKey,
+      pending: data?.signals?.totalCount ?? 0,
+    }),
+  });
+
   const {
     data: projectMetrics,
     isLoading: isMetricsLoading,
@@ -278,6 +288,22 @@ function ProjectPage() {
                 } satisfies ActionButton,
                 ...(hasAdminPrivileges
                   ? [
+                      // only once there is an inbox to look at
+                      ...(intake?.isOn || intake?.pending
+                        ? [
+                            {
+                              label: intake.pending
+                                ? `Inbox (${intake.pending})`
+                                : "Inbox",
+                              icon: <LuInbox />,
+                              variant: "outline",
+                              linkOptions: {
+                                to: "/@{$workspaceSlug}/$projectSlug/~/inbox",
+                                params: { workspaceSlug, projectSlug },
+                              },
+                            } satisfies ActionButton,
+                          ]
+                        : []),
                       {
                         label: app.projectPage.header.cta.settings.label,
                         icon: <LuSettings />,

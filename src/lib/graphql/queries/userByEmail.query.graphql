@@ -1,9 +1,0 @@
-query userByEmail($email: String!) {
-  userByEmail(email: $email) {
-    rowId
-    identityProviderId
-    username
-    name
-    email
-  }
-}

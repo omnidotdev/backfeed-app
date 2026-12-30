@@ -1,0 +1,3 @@
+mutation RotateIntakeKey($projectId: UUID!) {
+  rotateIntakeKey(projectId: $projectId)
+}

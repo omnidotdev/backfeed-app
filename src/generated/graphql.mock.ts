@@ -447,6 +447,116 @@ export const mockUpdateProjectStatusConfigMutation = (resolver: GraphQLResponseR
  * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
  * @see https://mswjs.io/docs/basics/response-resolver
  * @example
+ * mockDismissSignalMutation(
+ *   ({ query, variables }) => {
+ *     const { signalId } = variables;
+ *     return HttpResponse.json({
+ *       data: { dismissSignal }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockDismissSignalMutation = (resolver: GraphQLResponseResolver<Types.DismissSignalMutation, Types.DismissSignalMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<Types.DismissSignalMutation, Types.DismissSignalMutationVariables>(
+    'DismissSignal',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockPromoteSignalMutation(
+ *   ({ query, variables }) => {
+ *     const { input } = variables;
+ *     return HttpResponse.json({
+ *       data: { promoteSignalToPost }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockPromoteSignalMutation = (resolver: GraphQLResponseResolver<Types.PromoteSignalMutation, Types.PromoteSignalMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<Types.PromoteSignalMutation, Types.PromoteSignalMutationVariables>(
+    'PromoteSignal',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockRemoveIntakeKeyMutation(
+ *   ({ query, variables }) => {
+ *     const { projectId } = variables;
+ *     return HttpResponse.json({
+ *       data: { removeIntakeKey }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockRemoveIntakeKeyMutation = (resolver: GraphQLResponseResolver<Types.RemoveIntakeKeyMutation, Types.RemoveIntakeKeyMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<Types.RemoveIntakeKeyMutation, Types.RemoveIntakeKeyMutationVariables>(
+    'RemoveIntakeKey',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockRestoreSignalMutation(
+ *   ({ query, variables }) => {
+ *     const { signalId } = variables;
+ *     return HttpResponse.json({
+ *       data: { restoreSignal }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockRestoreSignalMutation = (resolver: GraphQLResponseResolver<Types.RestoreSignalMutation, Types.RestoreSignalMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<Types.RestoreSignalMutation, Types.RestoreSignalMutationVariables>(
+    'RestoreSignal',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockRotateIntakeKeyMutation(
+ *   ({ query, variables }) => {
+ *     const { projectId } = variables;
+ *     return HttpResponse.json({
+ *       data: { rotateIntakeKey }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockRotateIntakeKeyMutation = (resolver: GraphQLResponseResolver<Types.RotateIntakeKeyMutation, Types.RotateIntakeKeyMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<Types.RotateIntakeKeyMutation, Types.RotateIntakeKeyMutationVariables>(
+    'RotateIntakeKey',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
  * mockCreateStatusTemplateMutation(
  *   ({ query, variables }) => {
  *     const { input } = variables;
@@ -680,6 +790,50 @@ export const mockFeedbackByIdQuery = (resolver: GraphQLResponseResolver<Types.Fe
 export const mockFeedbackByNumberQuery = (resolver: GraphQLResponseResolver<Types.FeedbackByNumberQuery, Types.FeedbackByNumberQueryVariables>, options?: RequestHandlerOptions) =>
   graphql.query<Types.FeedbackByNumberQuery, Types.FeedbackByNumberQueryVariables>(
     'FeedbackByNumber',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockFeedbackInboxQuery(
+ *   ({ query, variables }) => {
+ *     const { projectId, status } = variables;
+ *     return HttpResponse.json({
+ *       data: { signals }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockFeedbackInboxQuery = (resolver: GraphQLResponseResolver<Types.FeedbackInboxQuery, Types.FeedbackInboxQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<Types.FeedbackInboxQuery, Types.FeedbackInboxQueryVariables>(
+    'FeedbackInbox',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockFeedbackIntakeQuery(
+ *   ({ query, variables }) => {
+ *     const { projectId } = variables;
+ *     return HttpResponse.json({
+ *       data: { project, signals }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockFeedbackIntakeQuery = (resolver: GraphQLResponseResolver<Types.FeedbackIntakeQuery, Types.FeedbackIntakeQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<Types.FeedbackIntakeQuery, Types.FeedbackIntakeQueryVariables>(
+    'FeedbackIntake',
     resolver,
     options
   )

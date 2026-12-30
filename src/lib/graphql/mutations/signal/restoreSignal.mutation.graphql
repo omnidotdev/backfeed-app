@@ -1,0 +1,3 @@
+mutation RestoreSignal($signalId: UUID!) {
+  restoreSignal(signalId: $signalId)
+}

@@ -1,0 +1,3 @@
+mutation RemoveIntakeKey($projectId: UUID!) {
+  removeIntakeKey(projectId: $projectId)
+}
