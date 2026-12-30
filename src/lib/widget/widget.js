@@ -1,0 +1,207 @@
+/*
+ * Backfeed feedback widget. Served as `/widget.js`, which fills in the two
+ * addresses below. Plain JavaScript with no dependencies,
+ * since it runs on other people's sites, inside a shadow root so neither side's
+ * styles reach the other
+ */
+(() => {
+  const INTAKE_URL = __INTAKE_URL__;
+  const HOME_URL = __HOME_URL__;
+
+  const script = document.currentScript;
+  const key = script?.dataset.key;
+  if (!key || window.Backfeed) return;
+
+  const label = script.dataset.label || "Feedback";
+  const side = script.dataset.position === "left" ? "left" : "right";
+  const hideButton = script.dataset.button === "hidden";
+
+  const STYLES = `
+    :host { all: initial; }
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    button, select, textarea { font-size: 16px; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .open {
+      position: fixed; ${side}: max(16px, env(safe-area-inset-${side}));
+      bottom: max(16px, env(safe-area-inset-bottom)); z-index: 2147483000;
+      min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+      background: #18181b; color: #fff; font-weight: 600;
+      box-shadow: 0 4px 16px rgb(0 0 0 / .25);
+    }
+    dialog {
+      width: min(420px, calc(100vw - 32px)); padding: 20px; border: 0;
+      border-radius: 16px; background: #fff; color: #18181b;
+      box-shadow: 0 16px 48px rgb(0 0 0 / .3);
+    }
+    dialog::backdrop { background: rgb(0 0 0 / .4); }
+    h2 { margin: 0 0 16px; font-size: 18px; }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+    select, textarea {
+      width: 100%; padding: 10px; border: 1px solid #71717a;
+      border-radius: 8px; background: #fff; color: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .trap { position: absolute; left: -9999px; }
+    .row { display: flex; justify-content: flex-end; gap: 8px; }
+    .row button {
+      min-height: 44px; padding: 0 16px; border-radius: 8px;
+      border: 1px solid #71717a; background: transparent; color: inherit;
+    }
+    .row button[type=submit] {
+      border-color: #18181b; background: #18181b; color: #fff; font-weight: 600;
+    }
+    .row button:disabled { opacity: .6; cursor: default; }
+    [role=status] { margin: 0; font-size: 14px; }
+    .credit { margin: 12px 0 0; font-size: 12px; color: #52525b; }
+    .credit a { color: inherit; }
+    @media (prefers-color-scheme: dark) {
+      dialog, select, textarea { background: #18181b; color: #fafafa; }
+      .open, .row button[type=submit] { background: #fafafa; color: #18181b; }
+      .credit { color: #a1a1aa; }
+    }
+  `;
+
+  const host = document.createElement("div");
+  const root = host.attachShadow({ mode: "open" });
+
+  // A constructed sheet, so a site that forbids inline styles still gets them
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(STYLES);
+  root.adoptedStyleSheets = [sheet];
+
+  /** Create an element. Text is always set as text, never as HTML */
+  const el = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(props)) {
+      if (name in node) node[name] = value;
+      else node.setAttribute(name, value);
+    }
+    node.append(...children);
+    return node;
+  };
+
+  const type = el(
+    "select",
+    { name: "type" },
+    el("option", { value: "feedback", textContent: "Idea" }),
+    el("option", { value: "bug", textContent: "Problem" }),
+    el("option", { value: "question", textContent: "Question" }),
+    el("option", { value: "praise", textContent: "Praise" }),
+  );
+  const message = el("textarea", {
+    name: "message",
+    required: true,
+    maxLength: 5000,
+  });
+  // Hidden from people and screen readers; a bot that fills it in is ignored
+  const trap = el("input", {
+    className: "trap",
+    name: "website",
+    tabIndex: -1,
+    autocomplete: "off",
+    "aria-hidden": "true",
+  });
+  const status = el("p", { role: "status" });
+  const cancel = el("button", { type: "button", textContent: "Cancel" });
+  const submit = el("button", { type: "submit", textContent: "Send" });
+  const form = el(
+    "form",
+    { method: "post" },
+    el("label", {}, "What kind of feedback is it?", type),
+    el("label", {}, "Your feedback", message),
+    trap,
+    status,
+    el("div", { className: "row" }, cancel, submit),
+  );
+  const dialog = el(
+    "dialog",
+    { "aria-labelledby": "title" },
+    el("h2", { id: "title", textContent: "Send feedback" }),
+    form,
+    el(
+      "p",
+      { className: "credit" },
+      "Powered by ",
+      el("a", {
+        href: HOME_URL,
+        target: "_blank",
+        rel: "noopener",
+        textContent: "Backfeed",
+      }),
+    ),
+  );
+  root.append(dialog);
+
+  let isSending = false;
+  // One id per message, so sending again after a lost reply is not stored twice
+  let messageId = null;
+
+  const open = () => {
+    if (dialog.open) return;
+    status.textContent = "";
+    cancel.textContent = "Cancel";
+    dialog.showModal();
+    message.focus();
+  };
+
+  if (!hideButton) {
+    root.prepend(
+      el("button", {
+        className: "open",
+        type: "button",
+        textContent: label,
+        onclick: open,
+      }),
+    );
+  }
+
+  cancel.onclick = () => dialog.close();
+  message.oninput = () => {
+    messageId = null;
+  };
+
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (isSending || !message.value.trim()) return;
+
+    isSending = true;
+    submit.disabled = true;
+    status.textContent = "Sending...";
+    messageId ??= `widget-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+    try {
+      const response = await fetch(INTAKE_URL, {
+        method: "POST",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        headers: { "content-type": "application/json", "x-backfeed-key": key },
+        body: JSON.stringify({
+          message: message.value,
+          type: type.value,
+          pageUrl: `${location.origin}${location.pathname}`,
+          externalId: messageId,
+          website: trap.value || undefined,
+        }),
+      });
+      if (!response.ok) throw new Error();
+
+      form.reset();
+      messageId = null;
+      cancel.textContent = "Close";
+      status.textContent = "Thanks! Your feedback was sent.";
+    } catch {
+      status.textContent = "That did not send. Please try again.";
+    } finally {
+      isSending = false;
+      submit.disabled = false;
+    }
+  };
+
+  window.Backfeed = { open };
+
+  const mount = () => document.body.append(host);
+  if (document.body) mount();
+  else document.addEventListener("DOMContentLoaded", mount);
+})();

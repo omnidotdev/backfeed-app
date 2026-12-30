@@ -1,0 +1,6 @@
+mutation PromoteSignal($input: PromoteSignalToPostInput!) {
+  promoteSignalToPost(input: $input) {
+    id
+    merged
+  }
+}

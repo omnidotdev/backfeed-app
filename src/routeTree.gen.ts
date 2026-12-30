@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WidgetDotjsRouteImport } from './routes/widget[.]js'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as ApiFaviconRouteImport } from './routes/api/favicon'
 import { Route as AppAtChar123workspaceSlugChar125LayoutRouteImport } from './routes/_app/@{$workspaceSlug}/_layout'
@@ -33,6 +34,7 @@ import { Route as AppProfileUserIdLayoutAccountRouteImport } from './routes/_app
 import { Route as AppProfileUserIdLayoutWorkspacesRouteImport } from './routes/_app/profile/$userId/_layout/workspaces'
 import { Route as AppWorkspacesWorkspaceSlugProjectsIndexRouteImport } from './routes/_app/workspaces/$workspaceSlug/projects/index'
 import { Route as ApiOgProjectWorkspaceSlugProjectSlugRouteImport } from './routes/api/og/project.$workspaceSlug.$projectSlug'
+import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/~/inbox'
 import { Route as AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings'
 import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage/members'
 import { Route as AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRouteImport } from './routes/_app/@{$workspaceSlug}/_layout/~/_manage/settings'
@@ -65,6 +67,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WidgetDotjsRoute = WidgetDotjsRouteImport.update({
+  id: '/widget.js',
+  path: '/widget.js',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -178,6 +185,14 @@ const ApiOgProjectWorkspaceSlugProjectSlugRoute =
     path: '/api/og/project/$workspaceSlug/$projectSlug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute =
+  AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRouteImport.update(
+    {
+      id: '/$projectSlug/~/inbox',
+      path: '/$projectSlug/~/inbox',
+      getParentRoute: () => AppAtChar123workspaceSlugChar125LayoutRoute,
+    } as any,
+  )
 const AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute =
   AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRouteImport.update(
     {
@@ -244,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/widget.js': typeof WidgetDotjsRoute
   '/dashboard': typeof AppDashboardRoute
   '/api/favicon': typeof ApiFaviconRoute
   '/@{$workspaceSlug}': typeof AppAtChar123workspaceSlugChar125LayoutRouteWithChildren
@@ -263,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/api/og/project/$workspaceSlug/$projectSlug': typeof ApiOgProjectWorkspaceSlugProjectSlugRoute
   '/@{$workspaceSlug}/$projectSlug/': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute
   '/workspaces/$workspaceSlug/projects/': typeof AppWorkspacesWorkspaceSlugProjectsIndexRoute
+  '/@{$workspaceSlug}/$projectSlug/~/inbox': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute
   '/@{$workspaceSlug}/$projectSlug/~/settings': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute
   '/@{$workspaceSlug}/~/members': typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRoute
   '/@{$workspaceSlug}/~/settings': typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRoute
@@ -278,6 +295,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/widget.js': typeof WidgetDotjsRoute
   '/dashboard': typeof AppDashboardRoute
   '/api/favicon': typeof ApiFaviconRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -296,6 +314,7 @@ export interface FileRoutesByTo {
   '/api/og/project/$workspaceSlug/$projectSlug': typeof ApiOgProjectWorkspaceSlugProjectSlugRoute
   '/@{$workspaceSlug}/$projectSlug': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute
   '/workspaces/$workspaceSlug/projects': typeof AppWorkspacesWorkspaceSlugProjectsIndexRoute
+  '/@{$workspaceSlug}/$projectSlug/~/inbox': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute
   '/@{$workspaceSlug}/$projectSlug/~/settings': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute
   '/@{$workspaceSlug}/~/members': typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRoute
   '/@{$workspaceSlug}/~/settings': typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRoute
@@ -313,6 +332,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/widget.js': typeof WidgetDotjsRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/api/favicon': typeof ApiFaviconRoute
   '/_app/@{$workspaceSlug}/_layout': typeof AppAtChar123workspaceSlugChar125LayoutRouteWithChildren
@@ -332,6 +352,7 @@ export interface FileRoutesById {
   '/api/og/project/$workspaceSlug/$projectSlug': typeof ApiOgProjectWorkspaceSlugProjectSlugRoute
   '/_app/@{$workspaceSlug}/_layout/$projectSlug/': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute
   '/_app/workspaces/$workspaceSlug/projects/': typeof AppWorkspacesWorkspaceSlugProjectsIndexRoute
+  '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/inbox': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute
   '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings': typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute
   '/_app/@{$workspaceSlug}/_layout/~/_manage/members': typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageMembersRoute
   '/_app/@{$workspaceSlug}/_layout/~/_manage/settings': typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageSettingsRoute
@@ -349,6 +370,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/widget.js'
     | '/dashboard'
     | '/api/favicon'
     | '/@{$workspaceSlug}'
@@ -368,6 +390,7 @@ export interface FileRouteTypes {
     | '/api/og/project/$workspaceSlug/$projectSlug'
     | '/@{$workspaceSlug}/$projectSlug/'
     | '/workspaces/$workspaceSlug/projects/'
+    | '/@{$workspaceSlug}/$projectSlug/~/inbox'
     | '/@{$workspaceSlug}/$projectSlug/~/settings'
     | '/@{$workspaceSlug}/~/members'
     | '/@{$workspaceSlug}/~/settings'
@@ -383,6 +406,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/widget.js'
     | '/dashboard'
     | '/api/favicon'
     | '/api/auth/$'
@@ -401,6 +425,7 @@ export interface FileRouteTypes {
     | '/api/og/project/$workspaceSlug/$projectSlug'
     | '/@{$workspaceSlug}/$projectSlug'
     | '/workspaces/$workspaceSlug/projects'
+    | '/@{$workspaceSlug}/$projectSlug/~/inbox'
     | '/@{$workspaceSlug}/$projectSlug/~/settings'
     | '/@{$workspaceSlug}/~/members'
     | '/@{$workspaceSlug}/~/settings'
@@ -417,6 +442,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/widget.js'
     | '/_app/dashboard'
     | '/api/favicon'
     | '/_app/@{$workspaceSlug}/_layout'
@@ -436,6 +462,7 @@ export interface FileRouteTypes {
     | '/api/og/project/$workspaceSlug/$projectSlug'
     | '/_app/@{$workspaceSlug}/_layout/$projectSlug/'
     | '/_app/workspaces/$workspaceSlug/projects/'
+    | '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/inbox'
     | '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings'
     | '/_app/@{$workspaceSlug}/_layout/~/_manage/members'
     | '/_app/@{$workspaceSlug}/_layout/~/_manage/settings'
@@ -453,6 +480,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WidgetDotjsRoute: typeof WidgetDotjsRoute
   ApiFaviconRoute: typeof ApiFaviconRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiOgProjectWorkspaceSlugProjectSlugRoute: typeof ApiOgProjectWorkspaceSlugProjectSlugRoute
@@ -494,6 +522,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/widget.js': {
+      id: '/widget.js'
+      path: '/widget.js'
+      fullPath: '/widget.js'
+      preLoaderRoute: typeof WidgetDotjsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/dashboard': {
@@ -629,6 +664,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOgProjectWorkspaceSlugProjectSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/inbox': {
+      id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/inbox'
+      path: '/$projectSlug/~/inbox'
+      fullPath: '/@{$workspaceSlug}/$projectSlug/~/inbox'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRouteImport
+      parentRoute: typeof AppAtChar123workspaceSlugChar125LayoutRoute
+    }
     '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings': {
       id: '/_app/@{$workspaceSlug}/_layout/$projectSlug/~/settings'
       path: '/$projectSlug/~/settings'
@@ -720,6 +762,7 @@ interface AppAtChar123workspaceSlugChar125LayoutRouteChildren {
   AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugRoadmapRoute
   AppAtChar123workspaceSlugChar125LayoutChar126ManageRoute: typeof AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteWithChildren
   AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute
+  AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute
   AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute: typeof AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute
 }
 
@@ -737,6 +780,8 @@ const AppAtChar123workspaceSlugChar125LayoutRouteChildren: AppAtChar123workspace
       AppAtChar123workspaceSlugChar125LayoutChar126ManageRouteWithChildren,
     AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute:
       AppAtChar123workspaceSlugChar125LayoutProjectSlugIndexRoute,
+    AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute:
+      AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126InboxRoute,
     AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute:
       AppAtChar123workspaceSlugChar125LayoutProjectSlugChar126SettingsRoute,
   }
@@ -812,6 +857,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WidgetDotjsRoute: WidgetDotjsRoute,
   ApiFaviconRoute: ApiFaviconRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiOgProjectWorkspaceSlugProjectSlugRoute:

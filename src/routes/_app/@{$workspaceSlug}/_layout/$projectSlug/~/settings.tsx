@@ -4,6 +4,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import DangerZoneAction from "@/components/core/DangerZoneAction";
 import Page from "@/components/layout/Page";
 import SectionContainer from "@/components/layout/SectionContainer";
+import FeedbackIntake from "@/components/project/FeedbackIntake";
 import ProjectAvatar from "@/components/project/ProjectAvatar";
 import ProjectFeatures from "@/components/project/ProjectFeatures";
 import ProjectTags from "@/components/project/ProjectTags";
@@ -126,6 +127,14 @@ function ProjectSettingsPage() {
         <ProjectFeatures />
 
         <StatusTemplateManager />
+
+        {project?.rowId && (
+          <FeedbackIntake
+            projectId={project.rowId}
+            workspaceSlug={workspaceSlug}
+            projectSlug={projectSlug}
+          />
+        )}
 
         <SectionContainer
           title={app.projectSettingsPage.dangerZone.title}

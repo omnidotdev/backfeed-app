@@ -1,0 +1,9 @@
+query FeedbackIntake($projectId: UUID!) {
+  project(rowId: $projectId) {
+    rowId
+    intakeKey
+  }
+  signals(condition: { projectId: $projectId, status: "pending" }) {
+    totalCount
+  }
+}

@@ -1910,12 +1910,23 @@ export type Mutation = {
   deleteUser?: Maybe<DeleteUserPayload>;
   /** Deletes a single `Vote` using a unique key. */
   deleteVote?: Maybe<DeleteVotePayload>;
+  /** Take pending feedback out of the inbox. False when it is no longer pending. */
+  dismissSignal: Scalars['Boolean']['output'];
   ingestSignal?: Maybe<IngestSignalPayload>;
   /** Mark all the current user's notifications read. Returns the number updated. */
   markAllNotificationsRead: Scalars['Int']['output'];
   /** Mark the given notifications (the current user's) read. Returns the number updated. */
   markNotificationsRead: Scalars['Int']['output'];
   promoteSignalToPost?: Maybe<PromoteSignalToPostPayload>;
+  /** Turn off feedback intake for a project. */
+  removeIntakeKey: Scalars['Boolean']['output'];
+  /** Put dismissed feedback back in the inbox. False when it is not dismissed. */
+  restoreSignal: Scalars['Boolean']['output'];
+  /**
+   * Turn on feedback intake for a project, or replace its key. Returns the new
+   * key; the old one stops working.
+   */
+  rotateIntakeKey: Scalars['String']['output'];
   /** Update the current user's email notification settings. */
   setNotificationPreference?: Maybe<NotificationPreference>;
   /** Updates a single `Attachment` using a unique key and a patch. */
@@ -2106,6 +2117,12 @@ export type MutationDeleteVoteArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
+export type MutationDismissSignalArgs = {
+  signalId: Scalars['UUID']['input'];
+};
+
+
+/** The root mutation type which contains root level fields which mutate data. */
 export type MutationIngestSignalArgs = {
   input: IngestSignalInput;
 };
@@ -2120,6 +2137,24 @@ export type MutationMarkNotificationsReadArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationPromoteSignalToPostArgs = {
   input: PromoteSignalToPostInput;
+};
+
+
+/** The root mutation type which contains root level fields which mutate data. */
+export type MutationRemoveIntakeKeyArgs = {
+  projectId: Scalars['UUID']['input'];
+};
+
+
+/** The root mutation type which contains root level fields which mutate data. */
+export type MutationRestoreSignalArgs = {
+  signalId: Scalars['UUID']['input'];
+};
+
+
+/** The root mutation type which contains root level fields which mutate data. */
+export type MutationRotateIntakeKeyArgs = {
+  projectId: Scalars['UUID']['input'];
 };
 
 
@@ -3968,6 +4003,7 @@ export type Project = {
   description?: Maybe<Scalars['String']['output']>;
   image?: Maybe<Scalars['String']['output']>;
   inboundEmailKey?: Maybe<Scalars['String']['output']>;
+  intakeKey?: Maybe<Scalars['String']['output']>;
   isPublic: Scalars['Boolean']['output'];
   name: Scalars['String']['output'];
   nextPostNumber: Scalars['Int']['output'];
@@ -4157,6 +4193,8 @@ export type ProjectDistinctCountAggregates = {
   image?: Maybe<Scalars['BigInt']['output']>;
   /** Distinct count of inboundEmailKey across the matching connection */
   inboundEmailKey?: Maybe<Scalars['BigInt']['output']>;
+  /** Distinct count of intakeKey across the matching connection */
+  intakeKey?: Maybe<Scalars['BigInt']['output']>;
   /** Distinct count of isPublic across the matching connection */
   isPublic?: Maybe<Scalars['BigInt']['output']>;
   /** Distinct count of name across the matching connection */
@@ -5383,6 +5421,8 @@ export type ProjectVarianceSampleAggregates = {
 };
 
 export type PromoteSignalToPostInput = {
+  /** Text for the post. Defaults to what the person wrote. */
+  description?: InputMaybe<Scalars['String']['input']>;
   signalId: Scalars['UUID']['input'];
   title?: InputMaybe<Scalars['String']['input']>;
 };
@@ -5391,6 +5431,8 @@ export type PromoteSignalToPostPayload = {
   __typename?: 'PromoteSignalToPostPayload';
   description?: Maybe<Scalars['String']['output']>;
   id: Scalars['UUID']['output'];
+  /** Whether the feedback joined an existing post instead of creating one. */
+  merged: Scalars['Boolean']['output'];
   projectId: Scalars['UUID']['output'];
   source?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
@@ -8426,13 +8468,7 @@ export enum UserOrderBy {
 /** Represents an update to a `User`. Fields that are set will be updated. */
 export type UserPatch = {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  email?: InputMaybe<Scalars['String']['input']>;
-  identityProviderId?: InputMaybe<Scalars['UUID']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  username?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Vote = {
@@ -8993,6 +9029,41 @@ export type UpdateProjectStatusConfigMutationVariables = Exact<{
 
 export type UpdateProjectStatusConfigMutation = { __typename?: 'Mutation', updateProjectStatusConfig?: { __typename?: 'UpdateProjectStatusConfigPayload', clientMutationId?: string | null, projectStatusConfig?: { __typename?: 'ProjectStatusConfig', rowId: string, projectId: string, statusTemplateId: string, customColor?: string | null, customDescription?: string | null, isEnabled?: boolean | null, isDefault?: boolean | null, sortOrder?: number | null } | null } | null };
 
+export type DismissSignalMutationVariables = Exact<{
+  signalId: Scalars['UUID']['input'];
+}>;
+
+
+export type DismissSignalMutation = { __typename?: 'Mutation', dismissSignal: boolean };
+
+export type PromoteSignalMutationVariables = Exact<{
+  input: PromoteSignalToPostInput;
+}>;
+
+
+export type PromoteSignalMutation = { __typename?: 'Mutation', promoteSignalToPost?: { __typename?: 'PromoteSignalToPostPayload', id: string, merged: boolean } | null };
+
+export type RemoveIntakeKeyMutationVariables = Exact<{
+  projectId: Scalars['UUID']['input'];
+}>;
+
+
+export type RemoveIntakeKeyMutation = { __typename?: 'Mutation', removeIntakeKey: boolean };
+
+export type RestoreSignalMutationVariables = Exact<{
+  signalId: Scalars['UUID']['input'];
+}>;
+
+
+export type RestoreSignalMutation = { __typename?: 'Mutation', restoreSignal: boolean };
+
+export type RotateIntakeKeyMutationVariables = Exact<{
+  projectId: Scalars['UUID']['input'];
+}>;
+
+
+export type RotateIntakeKeyMutation = { __typename?: 'Mutation', rotateIntakeKey: string };
+
 export type CreateStatusTemplateMutationVariables = Exact<{
   input: CreateStatusTemplateInput;
 }>;
@@ -9079,6 +9150,21 @@ export type FeedbackByNumberQueryVariables = Exact<{
 
 
 export type FeedbackByNumberQuery = { __typename?: 'Query', postByProjectIdAndNumber?: { __typename?: 'Post', rowId: string, number?: number | null, title?: string | null, description?: string | null, statusUpdatedAt: Date, createdAt: Date, updatedAt: Date, project?: { __typename?: 'Project', rowId: string, name: string, slug: string, prefix?: string | null, organizationId: string } | null, statusTemplate?: { __typename?: 'StatusTemplate', rowId: string, name: string, displayName: string, description?: string | null, color?: string | null } | null, user?: { __typename?: 'User', rowId: string, identityProviderId: string, username?: string | null, avatarUrl?: string | null } | null, attachments: { __typename?: 'AttachmentConnection', nodes: Array<{ __typename?: 'Attachment', rowId: string, url: string, mimeType: string, kind: string, width?: number | null, height?: number | null, fileSize?: number | null, lqip?: string | null } | null> }, comments: { __typename?: 'CommentConnection', totalCount: number }, commentsWithReplies: { __typename?: 'CommentConnection', totalCount: number }, upvotes: { __typename?: 'VoteConnection', totalCount: number }, userUpvotes: { __typename?: 'VoteConnection', nodes: Array<{ __typename?: 'Vote', rowId: string } | null> }, downvotes: { __typename?: 'VoteConnection', totalCount: number }, userDownvotes: { __typename?: 'VoteConnection', nodes: Array<{ __typename?: 'Vote', rowId: string } | null> }, postTags: { __typename?: 'PostTagConnection', nodes: Array<{ __typename?: 'PostTag', tag?: { __typename?: 'Tag', rowId: string, name: string, color?: string | null } | null } | null> } } | null };
+
+export type FeedbackInboxQueryVariables = Exact<{
+  projectId: Scalars['UUID']['input'];
+  status: Scalars['String']['input'];
+}>;
+
+
+export type FeedbackInboxQuery = { __typename?: 'Query', signals?: { __typename?: 'SignalConnection', totalCount: number, nodes: Array<{ __typename?: 'Signal', rowId: string, source: string, type?: string | null, rawContent: string, sourceMetadata?: any | null, createdAt: Date } | null> } | null };
+
+export type FeedbackIntakeQueryVariables = Exact<{
+  projectId: Scalars['UUID']['input'];
+}>;
+
+
+export type FeedbackIntakeQuery = { __typename?: 'Query', project?: { __typename?: 'Project', rowId: string, intakeKey?: string | null } | null, signals?: { __typename?: 'SignalConnection', totalCount: number } | null };
 
 export type MyNotificationPreferenceQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -9544,6 +9630,34 @@ export const UpdateProjectStatusConfigDocument = gql`
   }
 }
     `;
+export const DismissSignalDocument = gql`
+    mutation DismissSignal($signalId: UUID!) {
+  dismissSignal(signalId: $signalId)
+}
+    `;
+export const PromoteSignalDocument = gql`
+    mutation PromoteSignal($input: PromoteSignalToPostInput!) {
+  promoteSignalToPost(input: $input) {
+    id
+    merged
+  }
+}
+    `;
+export const RemoveIntakeKeyDocument = gql`
+    mutation RemoveIntakeKey($projectId: UUID!) {
+  removeIntakeKey(projectId: $projectId)
+}
+    `;
+export const RestoreSignalDocument = gql`
+    mutation RestoreSignal($signalId: UUID!) {
+  restoreSignal(signalId: $signalId)
+}
+    `;
+export const RotateIntakeKeyDocument = gql`
+    mutation RotateIntakeKey($projectId: UUID!) {
+  rotateIntakeKey(projectId: $projectId)
+}
+    `;
 export const CreateStatusTemplateDocument = gql`
     mutation CreateStatusTemplate($input: CreateStatusTemplateInput!) {
   createStatusTemplate(input: $input) {
@@ -9665,6 +9779,36 @@ export const FeedbackByNumberDocument = gql`
   }
 }
     ${FeedbackFragmentDoc}`;
+export const FeedbackInboxDocument = gql`
+    query FeedbackInbox($projectId: UUID!, $status: String!) {
+  signals(
+    first: 50
+    orderBy: [CREATED_AT_DESC]
+    condition: {projectId: $projectId, status: $status}
+  ) {
+    totalCount
+    nodes {
+      rowId
+      source
+      type
+      rawContent
+      sourceMetadata
+      createdAt
+    }
+  }
+}
+    `;
+export const FeedbackIntakeDocument = gql`
+    query FeedbackIntake($projectId: UUID!) {
+  project(rowId: $projectId) {
+    rowId
+    intakeKey
+  }
+  signals(condition: {projectId: $projectId, status: "pending"}) {
+    totalCount
+  }
+}
+    `;
 export const MyNotificationPreferenceDocument = gql`
     query MyNotificationPreference {
   myNotificationPreference {
@@ -10040,6 +10184,21 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     UpdateProjectStatusConfig(variables: UpdateProjectStatusConfigMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<UpdateProjectStatusConfigMutation> {
       return withWrapper((wrappedRequestHeaders) => client.request<UpdateProjectStatusConfigMutation>({ document: UpdateProjectStatusConfigDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'UpdateProjectStatusConfig', 'mutation', variables);
     },
+    DismissSignal(variables: DismissSignalMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<DismissSignalMutation> {
+      return withWrapper((wrappedRequestHeaders) => client.request<DismissSignalMutation>({ document: DismissSignalDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'DismissSignal', 'mutation', variables);
+    },
+    PromoteSignal(variables: PromoteSignalMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<PromoteSignalMutation> {
+      return withWrapper((wrappedRequestHeaders) => client.request<PromoteSignalMutation>({ document: PromoteSignalDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'PromoteSignal', 'mutation', variables);
+    },
+    RemoveIntakeKey(variables: RemoveIntakeKeyMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RemoveIntakeKeyMutation> {
+      return withWrapper((wrappedRequestHeaders) => client.request<RemoveIntakeKeyMutation>({ document: RemoveIntakeKeyDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RemoveIntakeKey', 'mutation', variables);
+    },
+    RestoreSignal(variables: RestoreSignalMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RestoreSignalMutation> {
+      return withWrapper((wrappedRequestHeaders) => client.request<RestoreSignalMutation>({ document: RestoreSignalDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RestoreSignal', 'mutation', variables);
+    },
+    RotateIntakeKey(variables: RotateIntakeKeyMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RotateIntakeKeyMutation> {
+      return withWrapper((wrappedRequestHeaders) => client.request<RotateIntakeKeyMutation>({ document: RotateIntakeKeyDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RotateIntakeKey', 'mutation', variables);
+    },
     CreateStatusTemplate(variables: CreateStatusTemplateMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<CreateStatusTemplateMutation> {
       return withWrapper((wrappedRequestHeaders) => client.request<CreateStatusTemplateMutation>({ document: CreateStatusTemplateDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'CreateStatusTemplate', 'mutation', variables);
     },
@@ -10072,6 +10231,12 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     },
     FeedbackByNumber(variables: FeedbackByNumberQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<FeedbackByNumberQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<FeedbackByNumberQuery>({ document: FeedbackByNumberDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'FeedbackByNumber', 'query', variables);
+    },
+    FeedbackInbox(variables: FeedbackInboxQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<FeedbackInboxQuery> {
+      return withWrapper((wrappedRequestHeaders) => client.request<FeedbackInboxQuery>({ document: FeedbackInboxDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'FeedbackInbox', 'query', variables);
+    },
+    FeedbackIntake(variables: FeedbackIntakeQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<FeedbackIntakeQuery> {
+      return withWrapper((wrappedRequestHeaders) => client.request<FeedbackIntakeQuery>({ document: FeedbackIntakeDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'FeedbackIntake', 'query', variables);
     },
     MyNotificationPreference(variables?: MyNotificationPreferenceQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<MyNotificationPreferenceQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<MyNotificationPreferenceQuery>({ document: MyNotificationPreferenceDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'MyNotificationPreference', 'query', variables);

@@ -1,0 +1,17 @@
+query FeedbackInbox($projectId: UUID!, $status: String!) {
+  signals(
+    first: 50
+    orderBy: [CREATED_AT_DESC]
+    condition: { projectId: $projectId, status: $status }
+  ) {
+    totalCount
+    nodes {
+      rowId
+      source
+      type
+      rawContent
+      sourceMetadata
+      createdAt
+    }
+  }
+}
