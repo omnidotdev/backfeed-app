@@ -6,6 +6,7 @@
  */
 (() => {
   const INTAKE_URL = __INTAKE_URL__;
+  const MATCHES_URL = __MATCHES_URL__;
   const HOME_URL = __HOME_URL__;
 
   const script = document.currentScript;
@@ -54,10 +55,26 @@
     }
     .row button:disabled { opacity: .6; cursor: default; }
     [role=status] { margin: 0; font-size: 14px; }
+    [role=status] a { color: inherit; font-weight: 600; }
+    .matches { padding: 12px; border-radius: 8px; background: #f4f4f5; font-size: 14px; }
+    .matches p { margin: 0 0 4px; font-weight: 600; }
+    .matches ul { margin: 0; padding: 0; list-style: none; }
+    .matches a {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 44px; color: inherit; text-decoration: none;
+    }
+    .matches a:hover span:first-child { text-decoration: underline; }
+    .matches span:first-child { overflow-wrap: anywhere; }
+    .vote {
+      flex: none; padding: 6px 12px; border: 1px solid #71717a;
+      border-radius: 8px; font-weight: 600;
+    }
+    [hidden] { display: none !important; }
     .credit { margin: 12px 0 0; font-size: 12px; color: #52525b; }
     .credit a { color: inherit; }
     @media (prefers-color-scheme: dark) {
       dialog, select, textarea { background: #18181b; color: #fafafa; }
+      .matches { background: #27272a; }
       .open, .row button[type=submit] { background: #fafafa; color: #18181b; }
       .credit { color: #a1a1aa; }
     }
@@ -103,6 +120,14 @@
     autocomplete: "off",
     "aria-hidden": "true",
   });
+  // Ideas already on the board, so a repeat can become a vote
+  const matchList = el("ul");
+  const matches = el(
+    "div",
+    { className: "matches", hidden: true, "aria-live": "polite" },
+    el("p", { textContent: "Already suggested? Vote for it" }),
+    matchList,
+  );
   const status = el("p", { role: "status" });
   const cancel = el("button", { type: "button", textContent: "Cancel" });
   const submit = el("button", { type: "submit", textContent: "Send" });
@@ -111,6 +136,7 @@
     { method: "post" },
     el("label", {}, "What kind of feedback is it?", type),
     el("label", {}, "Your feedback", message),
+    matches,
     trap,
     status,
     el("div", { className: "row" }, cancel, submit),
@@ -158,9 +184,72 @@
   }
 
   cancel.onclick = () => dialog.close();
-  message.oninput = () => {
-    messageId = null;
+
+  /** A write to Backfeed: no cookies, and no address of the page it came from */
+  const request = (body) => ({
+    method: "POST",
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    headers: { "content-type": "application/json", "x-backfeed-key": key },
+    body: JSON.stringify(body),
+  });
+
+  /** Open one of the board's pages in a new tab, keeping the visitor's page */
+  const boardLink = (href, ...children) =>
+    el("a", { href, target: "_blank", rel: "noopener" }, ...children);
+
+  const showMatches = (found) => {
+    matchList.replaceChildren(
+      ...found.map(({ title, url }) =>
+        el(
+          "li",
+          {},
+          boardLink(
+            url,
+            el("span", { textContent: title }),
+            el("span", { className: "vote", textContent: "Vote" }),
+          ),
+        ),
+      ),
+    );
+    matches.hidden = !found.length;
   };
+
+  // Whether this text was already compared with the board
+  let isCompared = false;
+
+  const resetMatches = () => {
+    isCompared = false;
+    submit.textContent = "Send";
+    showMatches([]);
+  };
+
+  /**
+   * Look for the same idea on the board. This runs on send, never while typing,
+   * so nothing leaves the page before its writer means it to. It only helps, so
+   * a failure finds nothing
+   */
+  const findMatches = async () => {
+    // Praise and questions are not votable
+    if (type.value !== "feedback" && type.value !== "bug") return [];
+
+    try {
+      const response = await fetch(
+        MATCHES_URL,
+        request({ draft: message.value }),
+      );
+      return response.ok ? (await response.json()).matches : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const onEdit = () => {
+    messageId = null;
+    resetMatches();
+  };
+  message.oninput = onEdit;
+  type.onchange = onEdit;
 
   form.onsubmit = async (event) => {
     event.preventDefault();
@@ -172,25 +261,40 @@
     messageId ??= `widget-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
     try {
-      const response = await fetch(INTAKE_URL, {
-        method: "POST",
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        headers: { "content-type": "application/json", "x-backfeed-key": key },
-        body: JSON.stringify({
+      if (!isCompared) {
+        const found = await findMatches();
+        isCompared = true;
+        if (found.length) {
+          showMatches(found);
+          submit.textContent = "Send anyway";
+          status.textContent = "";
+          return;
+        }
+      }
+
+      const response = await fetch(
+        INTAKE_URL,
+        request({
           message: message.value,
           type: type.value,
           pageUrl: `${location.origin}${location.pathname}`,
           externalId: messageId,
           website: trap.value || undefined,
         }),
-      });
+      );
       if (!response.ok) throw new Error();
+      const { boardUrl } = await response.json();
 
       form.reset();
       messageId = null;
+      resetMatches();
       cancel.textContent = "Close";
-      status.textContent = "Thanks! Your feedback was sent.";
+      status.replaceChildren(
+        "Thanks! Your feedback was sent.",
+        ...(boardUrl
+          ? [" ", boardLink(boardUrl, "See and vote on other ideas")]
+          : []),
+      );
     } catch {
       status.textContent = "That did not send. Please try again.";
     } finally {

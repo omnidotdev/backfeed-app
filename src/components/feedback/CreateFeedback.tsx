@@ -42,6 +42,7 @@ import {
 } from "@/lib/options/projects";
 import { createPostTag, projectTagsQueryKey } from "@/lib/options/tags";
 import useDialogStore, { DialogType } from "@/lib/store/useDialogStore";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import resolveDefaultStatus from "@/lib/util/defaultStatus";
 import toaster from "@/lib/util/toaster";
 
@@ -346,11 +347,12 @@ const CreateFeedback = () => {
               }),
             };
           },
-          error: {
-            title: app.projectPage.projectFeedback.action.error.title,
-            description:
-              app.projectPage.projectFeedback.action.error.description,
-          },
+          error: (error) =>
+            contentCheckToastFor(error, "text") ?? {
+              title: app.projectPage.projectFeedback.action.error.title,
+              description:
+                app.projectPage.projectFeedback.action.error.description,
+            },
         },
       );
     },

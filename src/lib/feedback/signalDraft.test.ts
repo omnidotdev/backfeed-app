@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import {
   MAX_POST_TITLE_LENGTH,
+  isFlagged,
   pageUrlOf,
   suggestDescription,
   suggestTitle,
@@ -9,6 +10,13 @@ import {
 } from "./signalDraft";
 
 describe("feedback to post", () => {
+  test("only feedback marked by the check is hidden at first", () => {
+    expect(isFlagged({ flagged: true })).toBe(true);
+    expect(isFlagged({ flagged: "true" })).toBe(false);
+    expect(isFlagged({ pageUrl: "https://example.com" })).toBe(false);
+    expect(isFlagged(null)).toBe(false);
+  });
+
   test("short feedback becomes the title alone", () => {
     expect(suggestTitle(" Add dark mode ")).toBe("Add dark mode");
     expect(suggestDescription(" Add dark mode ")).toBe("");

@@ -15,6 +15,9 @@ const renderWidget = ({
     .replace("__INTAKE_URL__", () =>
       JSON.stringify(`${apiUrl}/intake/feedback`),
     )
+    .replace("__MATCHES_URL__", () =>
+      JSON.stringify(`${apiUrl}/intake/matches`),
+    )
     .replace("__HOME_URL__", () => JSON.stringify(homeUrl));
 
 export default renderWidget;
