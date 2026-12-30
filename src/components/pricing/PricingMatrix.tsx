@@ -70,6 +70,11 @@ export const PRICING_MATRIX_ROWS: FeatureRow[] = [
     values: { free: true, pro: true, team: true },
   },
   {
+    id: "feedbackWidget",
+    label: labels.feedbackWidget,
+    values: { free: true, pro: true, team: true },
+  },
+  {
     id: "emailCapture",
     label: labels.emailCapture,
     comingSoon: true,

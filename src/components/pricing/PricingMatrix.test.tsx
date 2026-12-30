@@ -39,6 +39,8 @@ describe("PricingMatrix", () => {
     expect(free("unlimitedFeedback")).toBe(true);
     expect(freeFeatures).toContain("Feedback boards with voting");
     expect(free("feedbackBoards")).toBe(true);
+    expect(freeFeatures).toContain("Feedback widget for your website");
+    expect(free("feedbackWidget")).toBe(true);
     expect(freeFeatures).toContain("Email feedback capture (coming soon)");
     expect(free("emailCapture")).toBe(true);
   });

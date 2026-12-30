@@ -11,6 +11,7 @@ export const FREE_PRODUCT_DETAILS = {
     { name: "Up to 2 projects" },
     { name: "Unlimited feedback submissions" },
     { name: "Feedback boards with voting" },
+    { name: "Feedback widget for your website" },
     { name: "Email feedback capture (coming soon)" },
     { name: "Unlimited members" },
   ],
