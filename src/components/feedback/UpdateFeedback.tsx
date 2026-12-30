@@ -33,6 +33,7 @@ import useMentionCandidates from "@/lib/hooks/useMentionCandidates";
 import { feedbackByIdOptions } from "@/lib/options/feedback";
 import { projectIssueRefsOptions } from "@/lib/options/issueReferences";
 import { projectParticipantsOptions } from "@/lib/options/mentionableUsers";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import toaster from "@/lib/util/toaster";
 
 import type { EditorApi } from "@omnidotdev/thornberry/rich-text-editor";
@@ -131,10 +132,8 @@ const UpdateFeedback = ({ feedback, triggerProps, ...rest }: Props) => {
   };
 
   const { mutateAsync: updateFeedback, isPending } = useUpdatePostMutation({
-    onSettled: async () => {
-      reset();
-
-      return Promise.all([
+    onSettled: async () =>
+      Promise.all([
         queryClient.invalidateQueries({
           queryKey: ["Posts.infinite"],
         }),
@@ -144,8 +143,7 @@ const UpdateFeedback = ({ feedback, triggerProps, ...rest }: Props) => {
             userId: session?.user?.rowId,
           }).queryKey,
         }),
-      ]);
-    },
+      ]),
     onSuccess: () => {
       reset();
       onClose();
@@ -204,7 +202,12 @@ const UpdateFeedback = ({ feedback, triggerProps, ...rest }: Props) => {
             setUploaderKey((key) => key + 1);
           }
         }),
-        updatePostDetails.action,
+        {
+          ...updatePostDetails.action,
+          error: (error) =>
+            contentCheckToastFor(error, "text") ??
+            updatePostDetails.action.error,
+        },
       ),
   });
 

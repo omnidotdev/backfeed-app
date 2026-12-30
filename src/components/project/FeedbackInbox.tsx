@@ -19,8 +19,9 @@ import {
   usePromoteSignalMutation,
   useRestoreSignalMutation,
 } from "@/generated/graphql";
-import { pageUrlOf } from "@/lib/feedback/signalDraft";
+import { isFlagged, pageUrlOf } from "@/lib/feedback/signalDraft";
 import { feedbackInboxOptions } from "@/lib/options/feedbackInbox";
+import { contentCheckToastFor } from "@/lib/util/contentCheck";
 import toaster from "@/lib/util/toaster";
 
 import type { FeedbackInboxQuery } from "@/generated/graphql";
@@ -105,11 +106,13 @@ const FeedbackInbox = ({ projectId }: Props) => {
       // The board and its counts changed too
       queryClient.invalidateQueries();
     },
-    onError: () => {
-      toaster.error({
-        title: "Could not add it to the board",
-        description: "Please try again.",
-      });
+    onError: (error) => {
+      toaster.error(
+        contentCheckToastFor(error, "text") ?? {
+          title: "Could not add it to the board",
+          description: "Please try again.",
+        },
+      );
       refresh();
     },
   });
@@ -159,6 +162,9 @@ const FeedbackInbox = ({ projectId }: Props) => {
                         {TYPE_LABELS[signal.type] ?? signal.type}
                       </Badge>
                     )}
+                    {isFlagged(signal.sourceMetadata) && (
+                      <Badge variant="destructive">May be offensive</Badge>
+                    )}
                     <span>{dayjs(signal.createdAt).fromNow()}</span>
                     {pageUrl && (
                       <a
@@ -172,9 +178,20 @@ const FeedbackInbox = ({ projectId }: Props) => {
                     )}
                   </div>
 
-                  <p className="whitespace-pre-wrap break-words text-sm">
-                    {signal.rawContent}
-                  </p>
+                  {isFlagged(signal.sourceMetadata) ? (
+                    <details className="text-sm">
+                      <summary className="cursor-pointer text-foreground-subtle">
+                        Show message
+                      </summary>
+                      <p className="mt-2 whitespace-pre-wrap break-words">
+                        {signal.rawContent}
+                      </p>
+                    </details>
+                  ) : (
+                    <p className="whitespace-pre-wrap break-words text-sm">
+                      {signal.rawContent}
+                    </p>
+                  )}
 
                   <div className="flex justify-end gap-2">
                     {status === "pending" ? (

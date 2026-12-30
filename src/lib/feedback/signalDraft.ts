@@ -38,6 +38,10 @@ export const toPostDescription = (text: string): string => {
   return `<p>${escaped}</p>`;
 };
 
+/** Whether the text was marked as possibly offensive when it came in */
+export const isFlagged = (metadata: unknown): boolean =>
+  (metadata as { flagged?: unknown } | null)?.flagged === true;
+
 /** Page a widget sent feedback from, when it is a web address */
 export const pageUrlOf = (metadata: unknown): string | null => {
   const url = (metadata as { pageUrl?: unknown } | null)?.pageUrl;
