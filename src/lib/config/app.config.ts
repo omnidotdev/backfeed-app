@@ -661,6 +661,7 @@ const app = {
         projects: "Projects",
         unlimitedFeedback: "Unlimited feedback submissions",
         feedbackBoards: "Feedback boards with voting",
+        feedbackWidget: "Feedback widget for your website",
         emailCapture: "Email feedback capture",
         members: "Members",
         aiDuplicateDetection: "AI duplicate detection",
