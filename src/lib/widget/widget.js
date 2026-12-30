@@ -47,14 +47,15 @@
     .trap { position: absolute; left: -9999px; }
     .row { display: flex; justify-content: flex-end; gap: 8px; }
     .row button {
-      min-height: 44px; padding: 0 16px; border-radius: 8px;
+      min-width: 88px; min-height: 44px; padding: 0 16px; border-radius: 8px;
       border: 1px solid #71717a; background: transparent; color: inherit;
     }
     .row button[type=submit] {
       border-color: #18181b; background: #18181b; color: #fff; font-weight: 600;
     }
     .row button:disabled { opacity: .6; cursor: default; }
-    [role=status] { margin: 0; font-size: 14px; }
+    /* Room for the two-line thanks, so the form never jumps on send */
+    [role=status] { margin: 0; font-size: 14px; line-height: 1.3; min-height: 2.6em; }
     [role=status] a { color: inherit; font-weight: 600; }
     .matches { padding: 12px; border-radius: 8px; background: #f4f4f5; font-size: 14px; }
     .matches p { margin: 0 0 4px; font-weight: 600; }
