@@ -1,5 +1,35 @@
 # @omnidotdev/backfeed-app
 
+## 0.3.0
+
+### Minor Changes
+
+- [#317](https://github.com/omnidotdev/backfeed-app/pull/317) [`573718d`](https://github.com/omnidotdev/backfeed-app/commit/573718da287960951c01ba88423fa7d809bd5317) Thanks [@coopbri](https://github.com/coopbri)! - Comments and images that don't pass Omni's content check now say so plainly, with a next step and a link to contact support, in a message that stays until you close it.
+
+- [#321](https://github.com/omnidotdev/backfeed-app/pull/321) [`fd4a868`](https://github.com/omnidotdev/backfeed-app/commit/fd4a868f164096f19fc2607e7a0744bc965ac06a) Thanks [@coopbri](https://github.com/coopbri)! - Add a feedback widget to your own website from Project Settings. What people send lands in a private inbox, where admins add it to the board or dismiss it.
+
+- [#323](https://github.com/omnidotdev/backfeed-app/pull/323) [`bc25869`](https://github.com/omnidotdev/backfeed-app/commit/bc25869437666b24297fc5f22c2f40e9dac06046) Thanks [@coopbri](https://github.com/coopbri)! - Feedback that may be offensive is marked in the inbox and stays hidden until you open it. A post that doesn't pass the content check now says so, and keeps what you wrote.
+
+- [#323](https://github.com/omnidotdev/backfeed-app/pull/323) [`bc25869`](https://github.com/omnidotdev/backfeed-app/commit/bc25869437666b24297fc5f22c2f40e9dac06046) Thanks [@coopbri](https://github.com/coopbri)! - The feedback widget now shows matching ideas from your public board before it sends one, so people can vote instead. After sending, it links to the board.
+
+### Patch Changes
+
+- [#325](https://github.com/omnidotdev/backfeed-app/pull/325) [`ea80bf2`](https://github.com/omnidotdev/backfeed-app/commit/ea80bf298e87c08e1136a7ea8ee59ab05c2854f0) Thanks [@coopbri](https://github.com/coopbri)! - Pages no longer flicker while loading when the account menu shows your email.
+
+- [#316](https://github.com/omnidotdev/backfeed-app/pull/316) [`5d94224`](https://github.com/omnidotdev/backfeed-app/commit/5d94224bf1d4e7cc7774e521548843d5907df985) Thanks [@coopbri](https://github.com/coopbri)! - Self-hosted installs no longer trust a client-sent `cf-connecting-ip` header for sign-in rate limits and session IPs. Set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` when the app runs behind Cloudflare.
+
+- [#314](https://github.com/omnidotdev/backfeed-app/pull/314) [`9601bb9`](https://github.com/omnidotdev/backfeed-app/commit/9601bb97d29d569678617cf36cb202b91a57b168) Thanks [@coopbri](https://github.com/coopbri)! - The pricing page now lists feedback boards with voting on every plan, and marks email feedback capture as coming soon.
+
+- [#311](https://github.com/omnidotdev/backfeed-app/pull/311) [`3415ac6`](https://github.com/omnidotdev/backfeed-app/commit/3415ac6856c8c7dc8ce078b609e4c89393929f09) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#309](https://github.com/omnidotdev/backfeed-app/pull/309) [`38218f9`](https://github.com/omnidotdev/backfeed-app/commit/38218f9bc9b8bc3d0d9efa89b120197daf42df9b) Thanks [@coopbri](https://github.com/coopbri)! - When a comment or reply is not allowed, the error now says so instead of showing a generic message.
+
+- [#313](https://github.com/omnidotdev/backfeed-app/pull/313) [`bc42465`](https://github.com/omnidotdev/backfeed-app/commit/bc42465a582eb94ed66948ecbe8ced0833186f6b) Thanks [@coopbri](https://github.com/coopbri)! - The pricing table now shows AI duplicate detection as available on Pro and Team, with auto-tagging, sentiment and a larger Team allowance marked coming soon, and the FAQ no longer mentions PayPal.
+
+- [#322](https://github.com/omnidotdev/backfeed-app/pull/322) [`f609d9b`](https://github.com/omnidotdev/backfeed-app/commit/f609d9b8a9a98011ba5aef4b2d0da43527033b3c) Thanks [@coopbri](https://github.com/coopbri)! - The pricing page lists the feedback widget, which every plan includes.
+
+- [#324](https://github.com/omnidotdev/backfeed-app/pull/324) [`ececc02`](https://github.com/omnidotdev/backfeed-app/commit/ececc0292a3c6349320eb5a10cb449fe8ce75d6a) Thanks [@coopbri](https://github.com/coopbri)! - The feedback form keeps its size when you send, so nothing on it jumps
+
 ## 0.2.4
 
 ### Patch Changes
